@@ -1,0 +1,11 @@
+{% if is_paginated %}
+<div style="display:flex;justify-content:center;gap:0.5rem;margin-top:1rem;">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-sm btn-primary">قبلی</a>
+    {% endif %}
+    <span style="padding:0.25rem 0.75rem;background:#3498db;color:#fff;border-radius:4px;font-size:0.85rem;">صفحه {{ page_obj.number }} از {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}" class="btn btn-sm btn-primary">بعدی</a>
+    {% endif %}
+</div>
+{% endif %}

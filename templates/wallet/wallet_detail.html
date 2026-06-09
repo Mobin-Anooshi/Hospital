@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}کیف پول — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>موجودی کیف پول</h2>
+    <p style="font-size: 2rem; font-weight: bold; color: #27ae60; margin: 0.5rem 0;">{{ balance }}</p>
+</div>
+
+<div class="card">
+    <h2>تاریخچه تراکنش‌ها</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>تاریخ</th>
+                <th>نوع</th>
+                <th>وضعیت</th>
+                <th>مبلغ</th>
+                <th>توضیحات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tx in transactions %}
+            <tr>
+                <td>{{ tx.created_at|date:"Y-m-d H:i" }}</td>
+                <td>{{ tx.get_transaction_type_display|default:"—" }}</td>
+                <td>
+                    {% if tx.payment_status == 'ACCEPTED' %}
+                    <span class="badge badge-success">{{ tx.get_payment_status_display }}</span>
+                    {% elif tx.payment_status == 'REJECTED' %}
+                    <span class="badge badge-danger">{{ tx.get_payment_status_display }}</span>
+                    {% else %}
+                    <span class="badge badge-warning">{{ tx.get_payment_status_display }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ tx.amount }}</td>
+                <td>{{ tx.description|default:"—" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">تراکنشی یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

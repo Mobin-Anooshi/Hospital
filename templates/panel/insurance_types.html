@@ -1,0 +1,32 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}انواع بیمه{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>انواع بیمه</h2>
+        <a href="{% url 'panel:insurance_type_add' %}" class="btn btn-success">افزودن نوع بیمه</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>عنوان</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for it in insurance_types %}
+            <tr>
+                <td>{{ it.title }}</td>
+                <td class="actions">
+                    <a href="{% url 'panel:insurance_type_edit' it.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="2">هیچ نوع بیمه‌ای یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

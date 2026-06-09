@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}مدیریت ظرفیت — پزشک{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>📊 مدیریت ظرفیت</h2>
+    <form method="post" style="max-width: 500px; margin-bottom: 2rem;">
+        {% csrf_token %}
+
+        <label for="id_dr_specialist">تخصص پزشک</label>
+        {{ form.dr_specialist }}
+        {% if form.dr_specialist.errors %}<p class="field-error">{{ form.dr_specialist.errors.0 }}</p>{% endif %}
+
+        <label for="id_date">تاریخ</label>
+        {{ form.date }}
+        {% if form.date.errors %}<p class="field-error">{{ form.date.errors.0 }}</p>{% endif %}
+
+        <label for="id_week_day">روز هفته</label>
+        {{ form.week_day }}
+        {% if form.week_day.errors %}<p class="field-error">{{ form.week_day.errors.0 }}</p>{% endif %}
+
+        <label for="id_start_hour">ساعت شروع</label>
+        {{ form.start_hour }}
+        {% if form.start_hour.errors %}<p class="field-error">{{ form.start_hour.errors.0 }}</p>{% endif %}
+
+        <label for="id_end_hour">ساعت پایان</label>
+        {{ form.end_hour }}
+        {% if form.end_hour.errors %}<p class="field-error">{{ form.end_hour.errors.0 }}</p>{% endif %}
+
+        <label for="id_remained_capacity">ظرفیت باقیمانده</label>
+        {{ form.remained_capacity }}
+        {% if form.remained_capacity.errors %}<p class="field-error">{{ form.remained_capacity.errors.0 }}</p>{% endif %}
+
+        <label for="id_visit_type">نوع ویزیت</label>
+        {{ form.visit_type }}
+        {% if form.visit_type.errors %}<p class="field-error">{{ form.visit_type.errors.0 }}</p>{% endif %}
+
+        {% if form.non_field_errors %}
+        <div style="color:#e74c3c;margin-bottom:1rem;">
+            {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary">افزودن ظرفیت</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>ظرفیت فعلی</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>تاریخ</th>
+                <th>روز</th>
+                <th>شروع</th>
+                <th>پایان</th>
+                <th>نوع</th>
+                <th>ظرفیت</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in availabilities %}
+            <tr>
+                <td>{{ a.date }}</td>
+                <td>{{ a.get_week_day_display }}</td>
+                <td>{{ a.start_hour }}</td>
+                <td>{{ a.end_hour }}</td>
+                <td>{{ a.get_visit_type_display }}</td>
+                <td>{{ a.remained_capacity }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:1.5rem;">ظرفیتی تنظیم نشده است.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
+</style>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}خروج — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 420px; margin: 3rem auto; text-align: center;">
+    <h2>خروج از حساب</h2>
+    <p style="margin: 1rem 0;">با موفقیت از حساب کاربری خود خارج شدید.</p>
+    <a href="{% url 'accounts:login' %}" class="btn btn-primary">ورود مجدد</a>
+</div>
+{% endblock %}

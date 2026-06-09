@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد پزشک — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>داشبورد پزشک</h2>
+    <div style="display: flex; gap: 0.75rem; margin: 1rem 0; flex-wrap: wrap;">
+        <a href="{% url 'appointments:doctor_timings' %}" class="btn btn-primary">⏰ مدیریت زمان‌بندی</a>
+        <a href="{% url 'appointments:doctor_availability' %}" class="btn btn-primary">📊 مدیریت ظرفیت</a>
+        <a href="{% url 'appointments:doctor_secretaries' %}" class="btn btn-primary">👩‍💼 مدیریت منشی‌ها</a>
+        <a href="{% url 'appointments:doctor_reports' %}" class="btn btn-success">📈 گزارشات</a>
+        <a href="{% url 'appointments:doctor_patient_history' %}" class="btn" style="background:#8e44ad;color:white;">🔍 سوابق بیمار</a>
+    </div>
+</div>
+
+<!-- Section A: امروز -->
+<div class="card">
+    <h3>🗓 امروز — {{ today }}</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ساعت</th>
+                <th>نام بیمار</th>
+                <th>شماره تماس</th>
+                <th>کد ملی</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slot in today_slots %}
+            <tr>
+                <td>{{ slot.start_hour|time:"H:i" }} - {{ slot.end_hour|time:"H:i" }}</td>
+                <td>{{ slot.patient_name|default:"—" }}</td>
+                <td>{{ slot.patient_phone_number|default:"—" }}</td>
+                <td>{{ slot.patient_identity|default:"—" }}</td>
+                <td>
+                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}
+                    <span class="badge" style="background:#2980b9;color:white;">رزرو شده</span>
+                    {% elif slot.status == 'WAITING_FOR_VISIT' %}
+                    <span class="badge" style="background:#e67e22;color:white;">در انتظار ویزیت</span>
+                    {% elif slot.status == 'VISITED' %}
+                    <span class="badge" style="background:#27ae60;color:white;">ویزیت شده</span>
+                    {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}
+                    <span class="badge" style="background:#e74c3c;color:white;">لغو شده</span>
+                    {% elif slot.status == 'ABSENT' %}
+                    <span class="badge" style="background:#95a5a6;color:white;">غیبت</span>
+                    {% else %}
+                    <span class="badge badge-warning">{{ slot.get_status_display }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
+                    <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm" style="background:#27ae60;color:white;">✓ ویزیت</button>
+                    </form>
+                    <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو</button>
+                    </form>
+                    <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-sm" style="background:#f39c12;color:white;">تعویق</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:1.5rem;">نوبت رزرو شده‌ای برای امروز وجود ندارد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Section B: همه نوبت‌ها -->
+<div class="card">
+    <h3>📋 همه نوبت‌ها</h3>
+    <form method="get" class="filters">
+        <div>
+            <label>تاریخ</label>
+            <input type="date" name="date" value="{{ request.GET.date }}" class="form-control" style="width:160px;">
+        </div>
+        <div>
+            <label>وضعیت</label>
+            <select name="status" class="form-control" style="width:180px;">
+                <option value="">همه وضعیت‌ها</option>
+                <option value="RESERVED" {% if request.GET.status == 'RESERVED' %}selected{% endif %}>رزرو شده</option>
+                <option value="RESERVED_BY_PAY" {% if request.GET.status == 'RESERVED_BY_PAY' %}selected{% endif %}>رزرو شده (پرداخت)</option>
+                <option value="WAITING_FOR_VISIT" {% if request.GET.status == 'WAITING_FOR_VISIT' %}selected{% endif %}>در انتظار ویزیت</option>
+                <option value="VISITED" {% if request.GET.status == 'VISITED' %}selected{% endif %}>ویزیت شده</option>
+                <option value="CANCEL" {% if request.GET.status == 'CANCEL' %}selected{% endif %}>لغو شده</option>
+                <option value="CANCEL_BY_DOCTOR" {% if request.GET.status == 'CANCEL_BY_DOCTOR' %}selected{% endif %}>لغو توسط پزشک</option>
+                <option value="ABSENT" {% if request.GET.status == 'ABSENT' %}selected{% endif %}>غایب</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">فیلتر</button>
+        <a href="{% url 'appointments:doctor_dashboard' %}" class="btn btn-outline btn-sm">پاک کردن</a>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>تاریخ</th>
+                <th>ساعت</th>
+                <th>نام بیمار</th>
+                <th>شماره تماس</th>
+                <th>کد ملی</th>
+                <th>وضعیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for slot in all_slots %}
+            <tr>
+                <td>{{ slot.date }}</td>
+                <td>{{ slot.start_hour|time:"H:i" }} - {{ slot.end_hour|time:"H:i" }}</td>
+                <td>{{ slot.patient_name|default:"—" }}</td>
+                <td>{{ slot.patient_phone_number|default:"—" }}</td>
+                <td>{{ slot.patient_identity|default:"—" }}</td>
+                <td>
+                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}
+                    <span class="badge" style="background:#2980b9;color:white;">رزرو شده</span>
+                    {% elif slot.status == 'WAITING_FOR_VISIT' %}
+                    <span class="badge" style="background:#e67e22;color:white;">در انتظار ویزیت</span>
+                    {% elif slot.status == 'VISITED' %}
+                    <span class="badge" style="background:#27ae60;color:white;">ویزیت شده</span>
+                    {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}
+                    <span class="badge" style="background:#e74c3c;color:white;">لغو شده</span>
+                    {% elif slot.status == 'ABSENT' %}
+                    <span class="badge" style="background:#95a5a6;color:white;">غیبت</span>
+                    {% else %}
+                    <span class="badge badge-warning">{{ slot.get_status_display }}</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
+                    <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm" style="background:#27ae60;color:white;">✓ ویزیت</button>
+                    </form>
+                    <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو</button>
+                    </form>
+                    <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-sm" style="background:#f39c12;color:white;">تعویق</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:1.5rem;">نوبت رزرو شده‌ای یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "his_sync/base_his.html" %}
+
+{% block title %}بستری‌های HIS{% endblock %}
+
+{% block his_content %}
+<div class="card">
+    <h2>بستری‌های HIS</h2>
+    <form method="get" class="filters">
+        <div>
+            <label>کد ملی</label>
+            <input type="text" name="national_number" value="{{ request.GET.national_number }}" class="form-control" style="width:200px;">
+        </div>
+        <div>
+            <label>شناسه HIS</label>
+            <input type="text" name="his_id" value="{{ request.GET.his_id }}" class="form-control" style="width:200px;">
+        </div>
+        <button type="submit" class="btn btn-primary">جستجو</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>شناسه HIS</th>
+                <th>کد ملی</th>
+                <th>کد</th>
+                <th>کد تخت</th>
+                <th>تاریخ ارجاع</th>
+                <th>کد بیماری</th>
+                <th>زمان ثبت</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.his_id }}</td>
+                <td>{{ r.national_number|default:"—" }}</td>
+                <td>{{ r.code|default:"—" }}</td>
+                <td>{{ r.bed_code|default:"—" }}</td>
+                <td>{{ r.referral_date|default:"—" }}</td>
+                <td>{{ r.disease_code|default:"—" }}</td>
+                <td>{{ r.created_at|date:"Y/m/d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">رکوردی یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% include "his_sync/_pagination.html" %}
+</div>
+{% endblock %}

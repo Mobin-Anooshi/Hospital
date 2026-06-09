@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ hospital.title }} — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ hospital.title }}</h2>
+    <p><strong>آدرس:</strong> {{ hospital.address }}</p>
+    <p><strong>تلفن:</strong> {{ hospital.phone_number }}</p>
+    <p><strong>وب‌سایت:</strong> {% if hospital.website %}<a href="{{ hospital.website }}" target="_blank">{{ hospital.website }}</a>{% else %}—{% endif %}</p>
+    <p><strong>هزینه ویزیت:</strong> {{ hospital.visit_reserve_fee }}</p>
+</div>
+
+<div class="card">
+    <h2>کلینیک‌ها و پزشکان</h2>
+    {% for clinic in clinics %}
+    <h3 style="margin-top: 1rem;">{{ clinic.title }}</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>پزشک</th>
+                <th>تخصص</th>
+                <th>امتیاز</th>
+                <th>مدت ویزیت</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sc in clinic.specialist_clinics.all %}
+            {% for ds in sc.doctor_specialists.all %}
+            <tr>
+                <td>دکتر {{ ds.doctor.get_full_name|default:ds.doctor.email }}</td>
+                <td>{{ sc.specialist.speciality }}</td>
+                <td>{{ ds.average_rate|floatformat:1 }} ({{ ds.rate_count }})</td>
+                <td>{{ ds.visit_length }} دقیقه</td>
+                <td><a href="{% url 'appointments:doctor_detail' ds.pk %}" class="btn btn-primary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;">مشاهده</a></td>
+            </tr>
+            {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% empty %}
+    <p>کلینیکی یافت نشد.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}ثبت‌نام — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 480px; margin: 3rem auto;">
+    <h2>ثبت‌نام</h2>
+    <form method="post">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+        <ul class="messages">
+            {% for error in form.non_field_errors %}
+            <li class="error">{{ error }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <label for="id_email">ایمیل</label>
+        {{ form.email }}
+        {% if form.email.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.email.errors.0 }}</p>{% endif %}
+
+        <label for="id_phone_number">شماره تلفن</label>
+        {{ form.phone_number }}
+        {% if form.phone_number.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.phone_number.errors.0 }}</p>{% endif %}
+
+        <label for="id_first_name">نام</label>
+        {{ form.first_name }}
+        {% if form.first_name.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.first_name.errors.0 }}</p>{% endif %}
+
+        <label for="id_last_name">نام خانوادگی</label>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.last_name.errors.0 }}</p>{% endif %}
+
+        <label for="id_password1">رمز عبور</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.password1.errors.0 }}</p>{% endif %}
+
+        <label for="id_password2">تکرار رمز عبور</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.password2.errors.0 }}</p>{% endif %}
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">ثبت‌نام</button>
+    </form>
+    <p style="margin-top: 1rem; text-align: center; font-size: 0.9rem;">
+        قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'accounts:login' %}">ورود</a>
+    </p>
+</div>
+{% endblock %}

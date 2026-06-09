@@ -1,0 +1,49 @@
+{% extends "his_sync/base_his.html" %}
+
+{% block title %}PACS HIS{% endblock %}
+
+{% block his_content %}
+<div class="card">
+    <h2>داده‌های PACS HIS</h2>
+    <form method="get" class="filters">
+        <div>
+            <label>کد ملی</label>
+            <input type="text" name="national_no" value="{{ request.GET.national_no }}" class="form-control" style="width:200px;">
+        </div>
+        <div>
+            <label>کد پذیرش</label>
+            <input type="text" name="reception_code" value="{{ request.GET.reception_code }}" class="form-control" style="width:200px;">
+        </div>
+        <button type="submit" class="btn btn-primary">جستجو</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>کد PACS</th>
+                <th>کد پذیرش</th>
+                <th>نام کامل</th>
+                <th>کد ملی</th>
+                <th>تاریخ تولد</th>
+                <th>تاریخ پذیرش</th>
+                <th>زمان ثبت</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.pacs_code|default:"—" }}</td>
+                <td>{{ r.reception_code }}</td>
+                <td>{{ r.full_name|default:"—" }}</td>
+                <td>{{ r.national_no|default:"—" }}</td>
+                <td>{{ r.birth_date|default:"—" }}</td>
+                <td>{{ r.reception_date|default:"—" }}</td>
+                <td>{{ r.created_at|date:"Y/m/d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">رکوردی یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% include "his_sync/_pagination.html" %}
+</div>
+{% endblock %}

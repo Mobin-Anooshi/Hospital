@@ -1,0 +1,73 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{{ action }} بیمارستان{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px;">
+    <h2>{{ action }} بیمارستان</h2>
+    <form method="post">
+        {% csrf_token %}
+        <h3 style="margin: 1rem 0 0.5rem; color: #7f8c8d; font-size: 0.9rem;">اطلاعات آدرس</h3>
+        <label for="{{ address_form.street.id_for_label }}">خیابان</label>
+        {{ address_form.street }}
+        {% if address_form.street.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ address_form.street.errors.0 }}</p>{% endif %}
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem;">
+            <div>
+                <label for="{{ address_form.city.id_for_label }}">شهر</label>
+                {{ address_form.city }}
+            </div>
+            <div>
+                <label for="{{ address_form.state.id_for_label }}">استان</label>
+                {{ address_form.state }}
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem;">
+            <div>
+                <label for="{{ address_form.postal_code.id_for_label }}">کد پستی</label>
+                {{ address_form.postal_code }}
+            </div>
+            <div>
+                <label for="{{ address_form.country.id_for_label }}">کشور</label>
+                {{ address_form.country }}
+            </div>
+        </div>
+
+        <label for="{{ address_form.detail.id_for_label }}">توضیحات آدرس</label>
+        {{ address_form.detail }}
+
+        <h3 style="margin: 1.5rem 0 0.5rem; color: #7f8c8d; font-size: 0.9rem;">اطلاعات بیمارستان</h3>
+        <label for="{{ hospital_form.title.id_for_label }}">نام بیمارستان</label>
+        {{ hospital_form.title }}
+        {% if hospital_form.title.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ hospital_form.title.errors.0 }}</p>{% endif %}
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem;">
+            <div>
+                <label for="{{ hospital_form.phone_number.id_for_label }}">تلفن</label>
+                {{ hospital_form.phone_number }}
+            </div>
+            <div>
+                <label for="{{ hospital_form.visit_reserve_fee.id_for_label }}">هزینه ویزیت</label>
+                {{ hospital_form.visit_reserve_fee }}
+            </div>
+        </div>
+
+        <label for="{{ hospital_form.website.id_for_label }}">وب‌سایت</label>
+        {{ hospital_form.website }}
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem;">
+            <div>
+                <label for="{{ hospital_form.logo_url.id_for_label }}">لوگو (URL)</label>
+                {{ hospital_form.logo_url }}
+            </div>
+            <div>
+                <label for="{{ hospital_form.domain_url.id_for_label }}">دامنه (URL)</label>
+                {{ hospital_form.domain_url }}
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 1rem;">ذخیره</button>
+    </form>
+</div>
+{% endblock %}

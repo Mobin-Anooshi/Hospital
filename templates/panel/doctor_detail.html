@@ -1,0 +1,16 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}جزئیات پزشک{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>دکتر {{ dr.doctor.get_full_name|default:dr.doctor.email }}</h2>
+    <p><strong>ایمیل:</strong> {{ dr.doctor.email }}</p>
+    <p><strong>تخصص:</strong> {{ dr.specialist_clinic.specialist.speciality }}</p>
+    <p><strong>کلینیک:</strong> {{ dr.specialist_clinic.clinic.title }}</p>
+    <p><strong>بیمارستان:</strong> {{ dr.specialist_clinic.clinic.hospital.title }}</p>
+    <p><strong>امتیاز:</strong> {{ dr.average_rate|floatformat:1 }} از ۵ ({{ dr.rate_count }} نظر)</p>
+    <p><strong>مدت ویزیت:</strong> {{ dr.visit_length }} دقیقه</p>
+    <p><strong>تعداد نظرات:</strong> {{ dr.comment_count }}</p>
+</div>
+{% endblock %}

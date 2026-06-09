@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}تعویق نوبت{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px;">
+    <h2>تعویق نوبت</h2>
+    <p style="color: #888; margin-bottom: 1rem;">
+        نوبت فعلی: {{ slot.date }} ساعت {{ slot.start_hour|time:"H:i" }} - {{ slot.end_hour|time:"H:i" }}
+        ({{ slot.patient_name|default:"بیمار" }})
+    </p>
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.new_date.id_for_label }}">تاریخ جدید</label>
+        {{ form.new_date }}
+        {% if form.new_date.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.new_date.errors.0 }}</p>{% endif %}
+
+        <label for="{{ form.new_start_hour.id_for_label }}">ساعت شروع</label>
+        {{ form.new_start_hour }}
+        {% if form.new_start_hour.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.new_start_hour.errors.0 }}</p>{% endif %}
+
+        <label for="{{ form.new_end_hour.id_for_label }}">ساعت پایان</label>
+        {{ form.new_end_hour }}
+        {% if form.new_end_hour.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.new_end_hour.errors.0 }}</p>{% endif %}
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 0.5rem;">ذخیره</button>
+    </form>
+</div>
+{% endblock %}

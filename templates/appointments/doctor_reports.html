@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}گزارشات پزشک — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>گزارشات ماهانه — {{ month_label }}</h2>
+    <a href="{% url 'appointments:doctor_dashboard' %}" class="btn btn-primary" style="margin-bottom: 1rem;">بازگشت به داشبورد</a>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total }}</div>
+        <div class="stat-label">کل نوبت‌های ماه</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" style="color:#27ae60;">{{ visited }}</div>
+        <div class="stat-label">ویزیت شده</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" style="color:#e74c3c;">{{ cancelled }}</div>
+        <div class="stat-label">لغو شده</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number" style="color:#2980b9;">{{ visited_count }}</div>
+        <div class="stat-label">تعداد ویزیت این ماه</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>خلاصه هفتگی</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>هفته</th>
+                <th>کل نوبت</th>
+                <th>ویزیت شده</th>
+                <th>لغو شده</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for w in weeks %}
+            <tr>
+                <td>{{ w.label }}</td>
+                <td>{{ w.total }}</td>
+                <td style="color:#27ae60;">{{ w.visited }}</td>
+                <td style="color:#e74c3c;">{{ w.cancelled }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">داده‌ای یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

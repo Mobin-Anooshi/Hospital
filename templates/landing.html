@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 3rem 1rem;">
+    <h1 style="font-size: 2.5rem; color: #2c3e50; margin-bottom: 1rem;">به سامانه نوبت‌دهی بیمارستان قیاسی خوش آمدید</h1>
+    <p style="font-size: 1.1rem; color: #7f8c8d; margin-bottom: 2rem;">رزرو آنلاین نوبت از پزشکان متخصص و فوق‌تخصص</p>
+    <a href="{% url 'appointments:doctor_list' %}" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1.1rem;">جستجوی پزشکان</a>
+    <a href="{% url 'accounts:register' %}" class="btn btn-success" style="padding: 0.75rem 2rem; font-size: 1.1rem; margin-right: 1rem;">ثبت‌نام</a>
+</div>
+
+<div class="card" style="margin-top: 2rem;">
+    <h2 style="text-align: center; margin-bottom: 1.5rem;">امکانات سامانه</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+        <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏥</div>
+            <h3>بیمارستان‌ها</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">مشاهده لیست بیمارستان‌ها و کلینیک‌های وابسته</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">👨‍⚕️</div>
+            <h3>پزشکان</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">جستجو در میان پزشکان متخصص و فوق‌تخصص</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
+            <h3>نوبت‌دهی آنلاین</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">رزرو نوبت به‌صورت آنلاین و بدون نیاز به مراجعه حضوری</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💳</div>
+            <h3>کیف پول الکترونیکی</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">پرداخت آسان هزینه ویزیت از طریق کیف پول</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
+            <h3>بیمه</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">ثبت و مدیریت اطلاعات بیمه‌ای</p>
+        </div>
+        <div style="text-align: center; padding: 1.5rem;">
+            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+            <h3>نظرسنجی</h3>
+            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">ثبت نظر و ارزیابی پزشکان پس از ویزیت</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

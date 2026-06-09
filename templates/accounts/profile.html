@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}پروفایل — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="profile-grid">
+    <!-- Card 1: اطلاعات شخصی -->
+    <div class="card">
+        <h2>👤 اطلاعات شخصی</h2>
+
+        <!-- Read-only phone -->
+        <div class="profile-field">
+            <label>شماره موبایل</label>
+            <span class="profile-readonly">{{ user.phone_number|default:"—" }}</span>
+        </div>
+
+        <form method="post" action="{% url 'accounts:profile' %}">
+            {% csrf_token %}
+
+            <label for="id_first_name">نام</label>
+            {{ form.first_name }}
+            {% if form.first_name.errors %}<p class="field-error">{{ form.first_name.errors.0 }}</p>{% endif %}
+
+            <label for="id_last_name">نام خانوادگی</label>
+            {{ form.last_name }}
+            {% if form.last_name.errors %}<p class="field-error">{{ form.last_name.errors.0 }}</p>{% endif %}
+
+            <label for="id_national_id">کد ملی</label>
+            {{ form.national_id }}
+            {% if form.national_id.errors %}<p class="field-error">{{ form.national_id.errors.0 }}</p>{% endif %}
+
+            <label for="id_gender">جنسیت</label>
+            {{ form.gender }}
+            {% if form.gender.errors %}<p class="field-error">{{ form.gender.errors.0 }}</p>{% endif %}
+
+            <label for="id_user_type">نوع کاربر</label>
+            {{ form.user_type }}
+            {% if form.user_type.errors %}<p class="field-error">{{ form.user_type.errors.0 }}</p>{% endif %}
+
+            {% if form.non_field_errors %}
+            <div style="color:#e74c3c;margin-bottom:1rem;">
+                {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-success" style="width:100%;margin-top:0.5rem;">💾 ذخیره تغییرات</button>
+        </form>
+    </div>
+
+    <!-- Card 2: تغییر رمز عبور -->
+    <div class="card">
+        <h2>🔐 تغییر رمز عبور</h2>
+        <form method="post" action="{% url 'accounts:change_password' %}">
+            {% csrf_token %}
+
+            <label for="id_current_password">رمز عبور فعلی</label>
+            {{ pw_form.current_password }}
+            {% if pw_form.current_password.errors %}<p class="field-error">{{ pw_form.current_password.errors.0 }}</p>{% endif %}
+
+            <label for="id_new_password1">رمز عبور جدید</label>
+            {{ pw_form.new_password1 }}
+            {% if pw_form.new_password1.errors %}<p class="field-error">{{ pw_form.new_password1.errors.0 }}</p>{% endif %}
+
+            <label for="id_new_password2">تکرار رمز عبور جدید</label>
+            {{ pw_form.new_password2 }}
+            {% if pw_form.new_password2.errors %}<p class="field-error">{{ pw_form.new_password2.errors.0 }}</p>{% endif %}
+
+            {% if pw_form.non_field_errors %}
+            <div style="color:#e74c3c;margin-bottom:1rem;">
+                {% for err in pw_form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">🔑 تغییر رمز</button>
+        </form>
+    </div>
+</div>
+
+<style>
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    align-items: start;
+}
+@media (max-width: 768px) {
+    .profile-grid { grid-template-columns: 1fr; }
+}
+.profile-field { margin-bottom: 0.75rem; }
+.profile-field label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.profile-readonly {
+    display: inline-block;
+    background: #f0f4f8;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+    direction: ltr;
+    text-align: left;
+}
+.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
+</style>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}سینک HIS — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+    <a href="{% url 'his_sync:reception_list' %}" class="btn btn-primary">📋 پذیرش‌ها</a>
+    <a href="{% url 'his_sync:drug_list' %}" class="btn btn-primary">💊 داروها</a>
+    <a href="{% url 'his_sync:given_service_list' %}" class="btn btn-primary">🩺 خدمات ارائه‌شده</a>
+    <a href="{% url 'his_sync:marco_pacs_list' %}" class="btn btn-primary">🖼️ PACS</a>
+    <a href="{% url 'his_sync:bedridden_list' %}" class="btn btn-primary">🛏️ بستری‌ها</a>
+    <a href="{% url 'his_sync:service_types_list' %}" class="btn btn-primary">📂 انواع خدمات</a>
+</div>
+{% block his_content %}{% endblock %}
+{% endblock %}

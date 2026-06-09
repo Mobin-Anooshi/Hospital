@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}پنل مدیریت{% endblock %} — بیمارستان قیاسی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Vazirmatn', 'Tahoma', sans-serif; background: #f0f2f5; color: #333; direction: rtl; text-align: right; display: flex; min-height: 100vh; }
+        .sidebar { width: 240px; background: #1a252f; color: #ecf0f1; flex-shrink: 0; display: flex; flex-direction: column; }
+        .sidebar .brand { padding: 1.25rem 1rem; font-size: 1.1rem; font-weight: bold; border-bottom: 1px solid #2c3e50; text-align: center; }
+        .sidebar .brand a { color: #ecf0f1; text-decoration: none; }
+        .sidebar nav { flex: 1; padding: 0.5rem 0; }
+        .sidebar nav a { display: block; padding: 0.65rem 1.25rem; color: #bdc3c7; text-decoration: none; font-size: 0.9rem; border-right: 3px solid transparent; }
+        .sidebar nav a:hover { background: #2c3e50; color: #fff; }
+        .sidebar nav a.active { background: #2c3e50; color: #3498db; border-right-color: #3498db; }
+        .sidebar .sidebar-section { padding: 0.75rem 1.25rem 0.25rem; font-size: 0.75rem; text-transform: uppercase; color: #7f8c8d; letter-spacing: 0.5px; }
+        .main { flex: 1; display: flex; flex-direction: column; }
+        .topbar { background: #fff; padding: 0.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .topbar .user-info { font-size: 0.9rem; color: #555; }
+        .topbar .user-info strong { color: #2c3e50; }
+        .topbar a { color: #e74c3c; text-decoration: none; font-size: 0.85rem; }
+        .content { flex: 1; padding: 1.5rem; }
+        .card { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); padding: 1.25rem; margin-bottom: 1rem; }
+        .card h2 { margin-bottom: 1rem; color: #2c3e50; font-size: 1.15rem; }
+        .card h3 { margin-bottom: 0.75rem; color: #34495e; font-size: 1rem; }
+        .btn { display: inline-block; padding: 0.45rem 1rem; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem; text-decoration: none; font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+        .btn-primary { background: #3498db; color: #fff; }
+        .btn-success { background: #27ae60; color: #fff; }
+        .btn-danger { background: #e74c3c; color: #fff; }
+        .btn-warning { background: #f39c12; color: #fff; }
+        .btn:hover { opacity: 0.85; }
+        .btn-sm { padding: 0.25rem 0.65rem; font-size: 0.8rem; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 0.65rem 0.75rem; text-align: right; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+        th { background: #f8f9fa; font-weight: 600; color: #2c3e50; }
+        .form-control { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; font-size: 0.9rem; margin-bottom: 0.75rem; font-family: 'Vazirmatn', 'Tahoma', sans-serif; }
+        label { display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.85rem; color: #555; }
+        .messages { list-style: none; margin-bottom: 1rem; }
+        .messages li { padding: 0.65rem 1rem; border-radius: 4px; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .messages .success { background: #d4edda; color: #155724; }
+        .messages .error { background: #f8d7da; color: #721c24; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .stat-card { background: #fff; border-radius: 8px; padding: 1.25rem; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .stat-card .stat-number { font-size: 2rem; font-weight: bold; color: #3498db; }
+        .stat-card .stat-label { font-size: 0.85rem; color: #7f8c8d; margin-top: 0.25rem; }
+        .filters { display: flex; gap: 0.75rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: flex-end; }
+        .filters label { font-size: 0.8rem; }
+        .filters select, .filters input { padding: 0.4rem; border: 1px solid #ddd; border-radius: 4px; font-family: 'Vazirmatn', 'Tahoma', sans-serif; font-size: 0.85rem; }
+        .actions { display: flex; gap: 0.5rem; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand"><a href="{% url 'panel:dashboard' %}">🏥 پنل مدیریت</a></div>
+        <nav>
+            <a href="{% url 'panel:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">📊 داشبورد</a>
+
+            <div class="sidebar-section">بیمارستان</div>
+            <a href="{% url 'panel:hospitals' %}" class="{% if 'hospital' in request.resolver_match.url_name %}active{% endif %}">🏨 بیمارستان‌ها</a>
+
+            <div class="sidebar-section">پزشکان</div>
+            <a href="{% url 'panel:doctors' %}" class="{% if 'doctor' in request.resolver_match.url_name %}active{% endif %}">👨‍⚕️ پزشکان</a>
+            <a href="{% url 'panel:doctor_add' %}" class="{% if request.resolver_match.url_name == 'doctor_add' %}active{% endif %}">➕ افزودن دکتر</a>
+            <a href="{% url 'panel:specialist_list' %}" class="{% if 'specialist' in request.resolver_match.url_name %}active{% endif %}">🩺 متخصصین</a>
+            <a href="{% url 'panel:clinics' %}" class="{% if 'clinic' in request.resolver_match.url_name %}active{% endif %}">🏢 کلینیک‌ها</a>
+            <a href="{% url 'panel:slots' %}" class="{% if 'slot' in request.resolver_match.url_name %}active{% endif %}">📅 نوبت‌ها</a>
+
+            <div class="sidebar-section">تنظیمات</div>
+            <a href="{% url 'panel:insurance_types' %}" class="{% if 'insurance' in request.resolver_match.url_name %}active{% endif %}">🛡️ انواع بیمه</a>
+            <a href="{% url 'panel:polls' %}" class="{% if 'poll' in request.resolver_match.url_name %}active{% endif %}">📝 نظرسنجی</a>
+
+            <div class="sidebar-section">سینک HIS</div>
+            <a href="{% url 'panel:his_dashboard' %}" class="{% if 'his' in request.resolver_match.url_name %}active{% endif %}">🔄 داشبورد HIS</a>
+
+            <div class="sidebar-section">منشی‌ها</div>
+            <a href="{% url 'panel:secretary_list' %}" class="{% if 'secretary' in request.resolver_match.url_name %}active{% endif %}">👩‍💼 مدیریت منشی‌ها</a>
+        </nav>
+    </aside>
+
+    <div class="main">
+        <div class="topbar">
+            <div class="user-info">
+                خوش آمدید، <strong>{{ request.user.get_full_name|default:request.user.email }}</strong>
+            </div>
+            <a href="{% url 'accounts:logout' %}">خروج</a>
+        </div>
+
+        <div class="content">
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</body>
+</html>

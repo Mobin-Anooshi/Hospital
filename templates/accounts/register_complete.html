@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}تکمیل ثبت‌نام — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <div class="auth-header">
+        <div class="auth-icon">✅</div>
+        <h2>تکمیل ثبت‌نام</h2>
+        <p style="color:var(--text-light);font-size:0.85rem;">اطلاعات خود را وارد کنید</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+
+        <label for="id_first_name">نام <span class="required-star">*</span></label>
+        {{ form.first_name }}
+        {% if form.first_name.errors %}<p class="field-error">{{ form.first_name.errors.0 }}</p>{% endif %}
+
+        <label for="id_last_name">نام خانوادگی <span class="required-star">*</span></label>
+        {{ form.last_name }}
+        {% if form.last_name.errors %}<p class="field-error">{{ form.last_name.errors.0 }}</p>{% endif %}
+
+        <label for="id_username">نام کاربری <span class="required-star">*</span></label>
+        {{ form.username }}
+        {% if form.username.errors %}<p class="field-error">{{ form.username.errors.0 }}</p>{% endif %}
+
+        <label for="id_password1">رمز عبور <span class="required-star">*</span></label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}<p class="field-error">{{ form.password1.errors.0 }}</p>{% endif %}
+
+        <label for="id_password2">تکرار رمز عبور <span class="required-star">*</span></label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}<p class="field-error">{{ form.password2.errors.0 }}</p>{% endif %}
+
+        {% if form.non_field_errors %}
+        <div style="color:#e74c3c;margin-bottom:1rem;">
+            {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-success auth-btn">ثبت‌نام</button>
+    </form>
+</div>
+
+<style>
+.auth-card { max-width: 440px; margin: 2rem auto; padding: 2rem; }
+.auth-header { text-align: center; margin-bottom: 1.5rem; }
+.auth-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+.auth-header h2 { color: var(--primary); margin-bottom: 0.25rem; }
+.auth-btn { width: 100%; padding: 0.7rem; font-size: 1rem; margin-top: 0.5rem; }
+.required-star { color: #e74c3c; }
+.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
+</style>
+{% endblock %}

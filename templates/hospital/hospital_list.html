@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}بیمارستان‌ها — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>بیمارستان‌ها</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>نام</th>
+                <th>آدرس</th>
+                <th>تلفن</th>
+                <th>هزینه ویزیت</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for hospital in hospitals %}
+            <tr>
+                <td><a href="{% url 'hospital:detail' hospital.pk %}">{{ hospital.title }}</a></td>
+                <td>{{ hospital.address }}</td>
+                <td>{{ hospital.phone_number }}</td>
+                <td>{{ hospital.visit_reserve_fee }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="4">هیچ بیمارستانی یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

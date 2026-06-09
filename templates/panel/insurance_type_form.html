@@ -1,0 +1,17 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{{ action }} نوع بیمه{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px;">
+    <h2>{{ action }} نوع بیمه</h2>
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.title.id_for_label }}">عنوان</label>
+        {{ form.title }}
+        {% if form.title.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.title.errors.0 }}</p>{% endif %}
+
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 0.5rem;">ذخیره</button>
+    </form>
+</div>
+{% endblock %}

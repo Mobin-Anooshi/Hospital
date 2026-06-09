@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}بیمه — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2>بیمه‌های من</h2>
+        <a href="{% url 'insurance:add' %}" class="btn btn-success">افزودن بیمه</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>نوع</th>
+                <th>شماره</th>
+                <th>فرانشیز</th>
+                <th>تاریخ شروع</th>
+                <th>تاریخ پایان</th>
+                <th>وضعیت</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ins in insurances %}
+            <tr>
+                <td>{{ ins.insurance_type.title }}</td>
+                <td>{{ ins.insurance_number }}</td>
+                <td>{{ ins.franchise }}</td>
+                <td>{{ ins.start_date|default:"—" }}</td>
+                <td>{{ ins.end_date|default:"—" }}</td>
+                <td>
+                    {% if ins.status == 'ACTIVE' %}
+                    <span class="badge badge-success">{{ ins.get_status_display }}</span>
+                    {% else %}
+                    <span class="badge badge-danger">{{ ins.get_status_display }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">هیچ بیمه‌ای ثبت نشده است. <a href="{% url 'insurance:add' %}">افزودن بیمه</a>.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

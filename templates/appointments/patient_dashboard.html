@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}داشبورد بیمار — بیمارستان قیاسی{% endblock %}
+
+{% block content %}
+<!-- Welcome -->
+<div class="card" style="text-align: center; padding: 2rem;">
+    <h2>خوش آمدید، {{ user.get_full_name|default:user.email }}</h2>
+    <p style="color: var(--text-light); margin-top: 0.5rem;">از داشبورد شخصی خود استفاده کنید</p>
+</div>
+
+<!-- Stats -->
+<div class="stats-row">
+    <div class="stat-box stat-upcoming">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">{{ upcoming_count }}</div>
+        <div class="stat-label">نوبت‌های آینده</div>
+    </div>
+    <div class="stat-box stat-visited">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value">{{ visited_count }}</div>
+        <div class="stat-label">ویزیت شده</div>
+    </div>
+    <div class="stat-box stat-cancelled">
+        <div class="stat-icon">❌</div>
+        <div class="stat-value">{{ cancelled_count }}</div>
+        <div class="stat-label">لغو شده</div>
+    </div>
+</div>
+
+<!-- Quick actions -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+    <a href="{% url 'appointments:doctor_list' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem;">
+        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">🔍</div>
+        <h3 style="font-size: 0.95rem;">رزرو نوبت</h3>
+    </a>
+    <a href="{% url 'insurance:list' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem;">
+        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">🛡️</div>
+        <h3 style="font-size: 0.95rem;">بیمه من</h3>
+    </a>
+    <a href="{% url 'wallet:detail' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem;">
+        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">💳</div>
+        <h3 style="font-size: 0.95rem;">کیف پول</h3>
+    </a>
+    <a href="{% url 'accounts:patient_history' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem; border-top: 3px solid #8e44ad;">
+        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">📋</div>
+        <h3 style="font-size: 0.95rem;">سوابق پزشکی من</h3>
+    </a>
+</div>
+
+<!-- Appointments as cards -->
+<div class="card">
+    <h2>نوبت‌های من</h2>
+    {% for appt in appointments %}
+    <div class="appt-card">
+        <div class="appt-card-top">
+            <div class="appt-doc">
+                <span class="appt-avatar">👨‍⚕️</span>
+                <div>
+                    <strong>دکتر {{ appt.dr_specialist.doctor.get_full_name|default:appt.dr_specialist.doctor.email }}</strong>
+                    <div class="appt-spec">{{ appt.dr_specialist.specialist_clinic.specialist.speciality }}</div>
+                </div>
+            </div>
+            <span class="appt-status badge
+                {% if appt.status == 'AVAILABLE' %}badge-info
+                {% elif appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}badge-primary
+                {% elif appt.status == 'WAITING_FOR_VISIT' %}badge-warning
+                {% elif appt.status == 'VISITED' %}badge-success
+                {% elif appt.status == 'CANCEL' or appt.status == 'CANCEL_BY_DOCTOR' %}badge-danger
+                {% elif appt.status == 'ABSENT' %}badge-warning
+                {% else %}badge-info{% endif %}">
+                {{ appt.get_status_display }}
+            </span>
+        </div>
+        <div class="appt-card-bottom">
+            <span class="appt-datetime">📅 {{ appt.date }} &nbsp; 🕐 {{ appt.start_hour|time:"H:i" }} — {{ appt.end_hour|time:"H:i" }}</span>
+            {% if appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}
+            <form method="post" action="{% url 'appointments:patient_cancel_slot' appt.pk %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو نوبت</button>
+            </form>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: var(--text-light); text-align: center; padding: 1.5rem;">نوبتی وجود ندارد. <a href="{% url 'appointments:doctor_list' %}" style="color: var(--accent);">جستجوی پزشکان</a> برای رزرو نوبت.</p>
+    {% endfor %}
+</div>
+
+<style>
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+@media (max-width: 560px) {
+    .stats-row { grid-template-columns: 1fr; }
+}
+.stat-box {
+    background: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.stat-upcoming { border-top: 3px solid var(--primary); }
+.stat-visited { border-top: 3px solid var(--accent); }
+.stat-cancelled { border-top: 3px solid #e74c3c; }
+.stat-icon { font-size: 1.5rem; margin-bottom: 0.35rem; }
+.stat-value { font-size: 1.75rem; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem; }
+
+/* Appointment cards */
+.appt-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    transition: box-shadow 0.15s;
+}
+.appt-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.appt-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.appt-doc { display: flex; align-items: center; gap: 0.6rem; }
+.appt-avatar { font-size: 1.5rem; flex-shrink: 0; }
+.appt-spec { font-size: 0.8rem; color: var(--text-light); margin-top: 0.15rem; }
+.appt-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.appt-datetime { font-size: 0.85rem; color: var(--text-light); }
+</style>
+{% endblock %}

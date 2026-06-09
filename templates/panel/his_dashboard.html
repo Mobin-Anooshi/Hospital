@@ -1,0 +1,46 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}داشبورد سینک HIS{% endblock %}
+
+{% block content %}
+<h2 style="margin-bottom:1rem;">سینک سیستم اطلاعات بیمارستان (HIS)</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ reception_count }}</div>
+        <div class="stat-label">پذیرش‌ها</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ drug_count }}</div>
+        <div class="stat-label">داروها</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ service_count }}</div>
+        <div class="stat-label">خدمات ارائه‌شده</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ pacs_count }}</div>
+        <div class="stat-label">داده‌های PACS</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ bedridden_count }}</div>
+        <div class="stat-label">بستری‌ها</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ service_type_count }}</div>
+        <div class="stat-label">انواع خدمات</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>لینک‌های سریع</h3>
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:0.5rem;">
+        <a href="{% url 'his_sync:reception_list' %}" class="btn btn-primary">مشاهده پذیرش‌ها</a>
+        <a href="{% url 'his_sync:drug_list' %}" class="btn btn-primary">مشاهده داروها</a>
+        <a href="{% url 'his_sync:given_service_list' %}" class="btn btn-primary">مشاهده خدمات</a>
+        <a href="{% url 'his_sync:marco_pacs_list' %}" class="btn btn-primary">مشاهده PACS</a>
+        <a href="{% url 'his_sync:bedridden_list' %}" class="btn btn-primary">مشاهده بستری‌ها</a>
+        <a href="{% url 'his_sync:service_types_list' %}" class="btn btn-primary">مشاهده انواع خدمات</a>
+    </div>
+</div>
+{% endblock %}

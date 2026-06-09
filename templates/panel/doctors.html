@@ -1,0 +1,35 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}پزشکان{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="margin-bottom: 1rem;">پزشکان</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>پزشک</th>
+                <th>تخصص</th>
+                <th>کلینیک</th>
+                <th>بیمارستان</th>
+                <th>امتیاز</th>
+                <th>عملیات</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ds in doctors %}
+            <tr>
+                <td>{{ ds.doctor.get_full_name|default:ds.doctor.email }}</td>
+                <td>{{ ds.specialist_clinic.specialist.speciality }}</td>
+                <td>{{ ds.specialist_clinic.clinic.title }}</td>
+                <td>{{ ds.specialist_clinic.clinic.hospital.title }}</td>
+                <td>{{ ds.average_rate|floatformat:1 }} ({{ ds.rate_count }})</td>
+                <td><a href="{% url 'panel:doctor_detail' ds.pk %}" class="btn btn-primary btn-sm">مشاهده</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">هیچ پزشکی یافت نشد.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

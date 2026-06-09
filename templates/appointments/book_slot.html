@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}رزرو نوبت — دکتر {{ dr_specialist.doctor.get_full_name|default:dr_specialist.doctor.email }}{% endblock %}
+
+{% block content %}
+<!-- Doctor Info Header -->
+<div class="card booking-header">
+    <div class="booking-doc-info">
+        <span class="booking-avatar">👨‍⚕️</span>
+        <div>
+            <h2>رزرو نوبت — دکتر {{ dr_specialist.doctor.get_full_name|default:dr_specialist.doctor.email }}</h2>
+            <div class="booking-meta">
+                <span>{{ dr_specialist.specialist_clinic.specialist.speciality }}</span>
+                <span class="sep">|</span>
+                <span>{{ dr_specialist.specialist_clinic.clinic.title }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Available Slots Selection -->
+<form method="post">
+    {% csrf_token %}
+
+    <div class="card">
+        <h2>انتخاب زمان</h2>
+        {% if available_slots %}
+            {% regroup available_slots by date as date_list %}
+            {% for date_group in date_list %}
+            <div class="slot-date-group">
+                <div class="slot-date-header">
+                    <span class="date-day">{{ date_group.list.0.get_week_day_display }}</span>
+                    <span class="date-value">{{ date_group.grouper }}</span>
+                </div>
+                <div class="slot-radio-group">
+                    {% for slot in date_group.list %}
+                    <label class="slot-radio">
+                        <input type="radio" name="slot" value="{{ slot.pk }}" {% if forloop.first and forloop.parentloop.first %}checked{% endif %}>
+                        <span class="slot-radio-label">
+                            🕐 {{ slot.start_hour|time:"H:i" }} — {{ slot.end_hour|time:"H:i" }}
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            {% if form.slot.errors %}<p class="field-error">{{ form.slot.errors.0 }}</p>{% endif %}
+        {% else %}
+        <p class="empty-slots">در حال حاضر زمان موجودی وجود ندارد.</p>
+        {% endif %}
+    </div>
+
+    <!-- Patient Info -->
+    {% if available_slots %}
+    <div class="card">
+        <h2>اطلاعات بیمار</h2>
+
+        <label for="id_patient_name">نام و نام خانوادگی بیمار <span class="required-star">*</span></label>
+        <input type="text" name="patient_name" id="id_patient_name" class="form-control" placeholder="مثال: علی محمدی" value="{{ form.patient_name.value|default:'' }}">
+        {% if form.patient_name.errors %}<p class="field-error">{{ form.patient_name.errors.0 }}</p>{% endif %}
+
+        <label for="id_patient_phone_number">شماره تماس <span class="required-star">*</span></label>
+        <input type="text" name="patient_phone_number" id="id_patient_phone_number" class="form-control" placeholder="مثال: 09121234567" value="{{ form.patient_phone_number.value|default:'' }}">
+        {% if form.patient_phone_number.errors %}<p class="field-error">{{ form.patient_phone_number.errors.0 }}</p>{% endif %}
+
+        <label for="id_patient_identity">کد ملی</label>
+        <input type="text" name="patient_identity" id="id_patient_identity" class="form-control" placeholder="اختیاری" value="{{ form.patient_identity.value|default:'' }}">
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success btn-lg">✓ رزرو نوبت</button>
+        <a href="{% url 'appointments:doctor_detail' dr_specialist.pk %}" class="btn btn-outline">انصراف</a>
+    </div>
+    {% endif %}
+</form>
+
+<style>
+.booking-header { padding: 1.5rem; }
+.booking-doc-info { display: flex; align-items: center; gap: 1rem; }
+.booking-avatar { font-size: 2.5rem; flex-shrink: 0; }
+.booking-doc-info h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.35rem; }
+.booking-meta { font-size: 0.85rem; color: var(--text-light); }
+.booking-meta .sep { margin: 0 0.4rem; opacity: 0.5; }
+
+/* Slot radio buttons */
+.slot-date-group { margin-bottom: 1.25rem; }
+.slot-date-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary); }
+.date-day { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+.date-value { color: var(--text-light); font-size: 0.85rem; }
+.slot-radio-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.slot-radio { cursor: pointer; }
+.slot-radio input { display: none; }
+.slot-radio-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    border: 2px solid var(--border);
+    background: #fff;
+    transition: all 0.15s;
+    font-weight: 500;
+}
+.slot-radio input:checked + .slot-radio-label {
+    border-color: var(--accent);
+    background: #e8f8f0;
+    color: var(--accent);
+}
+.slot-radio-label:hover { border-color: var(--accent); }
+
+.required-star { color: #e74c3c; }
+.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.5rem; margin-bottom: 0.75rem; }
+
+.form-actions { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+.btn-lg { padding: 0.7rem 2rem; font-size: 1rem; }
+.empty-slots { color: var(--text-light); padding: 1rem 0; }
+</style>
+{% endblock %}
