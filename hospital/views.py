@@ -5,6 +5,8 @@ from hospital.models import Hospital
 
 
 class HospitalListView(LoginRequiredMixin, ListView):
+    """List all hospitals."""
+
     model = Hospital
     template_name = "hospital/hospital_list.html"
     context_object_name = "hospitals"
@@ -14,6 +16,8 @@ class HospitalListView(LoginRequiredMixin, ListView):
 
 
 class HospitalDetailView(LoginRequiredMixin, DetailView):
+    """Show a single hospital and its clinics (with specialists/doctors)."""
+
     model = Hospital
     template_name = "hospital/hospital_detail.html"
     context_object_name = "hospital"

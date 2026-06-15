@@ -12,6 +12,7 @@ urlpatterns = [
     path("patient/slots/<uuid:pk>/cancel/", views.PatientCancelSlotView.as_view(), name="patient_cancel_slot"),
     path("doctor/", views.DoctorDashboardView.as_view(), name="doctor_dashboard"),
     path("doctor/timings/", views.DoctorTimingsView.as_view(), name="doctor_timings"),
+    path("doctor/visit-room/", views.DoctorVisitRoomView.as_view(), name="doctor_visit_room"),
     path("doctor/timings/<uuid:pk>/delete/", views.DeleteDrTimingView.as_view(), name="delete_timing"),
     path("doctor/availability/", views.DoctorAvailabilityView.as_view(), name="doctor_availability"),
     path("doctor/secretaries/", views.DoctorSecretariesView.as_view(), name="doctor_secretaries"),
@@ -25,4 +26,5 @@ urlpatterns = [
     path("secretary/slots/<uuid:pk>/postpone/", views.SecretaryPostponeSlotView.as_view(), name="secretary_postpone_slot"),
     path("doctor/slots/<uuid:pk>/visited/", views.MarkVisitedView.as_view(), name="mark_visited"),
     path("secretary/slots/<uuid:pk>/visited/", views.SecretaryMarkVisitedView.as_view(), name="secretary_mark_visited"),
+    path("patient-profile/<uuid:slot_id>/", views.PatientProfileView.as_view(), name="patient_profile"),
 ]

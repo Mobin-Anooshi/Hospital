@@ -163,18 +163,39 @@ class PatientHistoryView(PatientRequiredMixin, View):
             return redirect("accounts:profile")
 
         existing = HisSyncRequest.objects.filter(
-            user=request.user, status=HisSyncRequest.SyncStatus.PENDING
+            user=request.user, status__in=["PENDING", "PROCESSING"]
         ).exists()
         if existing:
-            messages.warning(request, "یک درخواست در حال پردازش است.")
+            messages.warning(request, "یک درخواست در حال پردازش است. لطفاً صبر کنید.")
             return redirect("accounts:patient_history")
 
-        HisSyncRequest.objects.create(
+        from his_sync.his_client import HISApiClient
+
+        sync_request = HisSyncRequest.objects.create(
             user=request.user,
             national_id=national_id,
-            status=HisSyncRequest.SyncStatus.PENDING,
+            status=HisSyncRequest.SyncStatus.PROCESSING,
         )
-        messages.success(request, "درخواست دریافت سوابق ارسال شد. لطفاً چند لحظه صبر کنید.")
+
+        last_sync = HisSyncRequest.objects.filter(
+            user=request.user,
+            status=HisSyncRequest.SyncStatus.COMPLETED,
+        ).order_by("-completed_at").first()
+        last_sync_date = last_sync.completed_at if last_sync else None
+
+        client = HISApiClient()
+        results = client.sync_all_for_patient(national_id, last_sync_date=last_sync_date)
+
+        if results["reception"] or results["marcopacs"]:
+            sync_request.status = HisSyncRequest.SyncStatus.COMPLETED
+            sync_request.completed_at = timezone.now()
+            sync_request.save()
+            messages.success(request, "سوابق پزشکی با موفقیت دریافت شد. اطلاعات در حال به‌روزرسانی است.")
+        else:
+            sync_request.status = HisSyncRequest.SyncStatus.FAILED
+            sync_request.save()
+            messages.error(request, "خطا در دریافت سوابق. لطفاً دوباره تلاش کنید.")
+
         return redirect("accounts:patient_history")
 
     def _get_history_context(self, national_id):

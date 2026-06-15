@@ -1,144 +1,231 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}داشبورد بیمار — بیمارستان قیاسی{% endblock %}
+{% block title %}داشبورد بیمار — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
 <!-- Welcome -->
-<div class="card" style="text-align: center; padding: 2rem;">
-    <h2>خوش آمدید، {{ user.get_full_name|default:user.email }}</h2>
-    <p style="color: var(--text-light); margin-top: 0.5rem;">از داشبورد شخصی خود استفاده کنید</p>
-</div>
+
 
 <!-- Stats -->
 <div class="stats-row">
-    <div class="stat-box stat-upcoming">
+    <div class="stat-card stat-upcoming">
         <div class="stat-icon">📅</div>
         <div class="stat-value">{{ upcoming_count }}</div>
         <div class="stat-label">نوبت‌های آینده</div>
     </div>
-    <div class="stat-box stat-visited">
+    <div class="stat-card stat-visited">
         <div class="stat-icon">✅</div>
         <div class="stat-value">{{ visited_count }}</div>
-        <div class="stat-label">ویزیت شده</div>
+        <div class="stat-label">تعداد ویزیت های قبلی</div>
     </div>
-    <div class="stat-box stat-cancelled">
+    <div class="stat-card stat-cancelled">
         <div class="stat-icon">❌</div>
         <div class="stat-value">{{ cancelled_count }}</div>
-        <div class="stat-label">لغو شده</div>
+        <div class="stat-label">تعداد نوبت های لغو شده</div>
     </div>
 </div>
 
 <!-- Quick actions -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
-    <a href="{% url 'appointments:doctor_list' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem;">
-        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">🔍</div>
-        <h3 style="font-size: 0.95rem;">رزرو نوبت</h3>
+<div class="actions-grid">
+    <a href="{% url 'appointments:doctor_list' %}" class="action-card">
+        <div class="action-icon">🔍</div>
+        <h3>رزرو نوبت</h3>
+        <p>جستجو در میان پزشکان و رزرو نوبت جدید</p>
+        <span class="action-arrow">←</span>
     </a>
-    <a href="{% url 'insurance:list' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem;">
-        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">🛡️</div>
-        <h3 style="font-size: 0.95rem;">بیمه من</h3>
+    <a href="{% url 'insurance:list' %}" class="action-card">
+        <div class="action-icon">🛡️</div>
+        <h3>بیمه من</h3>
+        <p>مشاهده و مدیریت اطلاعات بیمه‌ای</p>
+        <span class="action-arrow">←</span>
     </a>
-    <a href="{% url 'wallet:detail' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem;">
-        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">💳</div>
-        <h3 style="font-size: 0.95rem;">کیف پول</h3>
+    <a href="{% url 'wallet:detail' %}" class="action-card">
+        <div class="action-icon">💳</div>
+        <h3>کیف پول</h3>
+        <p>مشاهده موجودی و تاریخچه تراکنش‌ها</p>
+        <span class="action-arrow">←</span>
     </a>
-    <a href="{% url 'accounts:patient_history' %}" class="card" style="text-decoration: none; color: var(--text); text-align: center; padding: 1.25rem; border-top: 3px solid #8e44ad;">
-        <div style="font-size: 1.75rem; margin-bottom: 0.4rem;">📋</div>
-        <h3 style="font-size: 0.95rem;">سوابق پزشکی من</h3>
+    <a href="{% url 'accounts:patient_history' %}" class="action-card accent-purple">
+        <div class="action-icon">📋</div>
+        <h3>سوابق پزشکی من</h3>
+        <p>مشاهده پذیرش‌ها، داروها و خدمات دریافتی</p>
+        <span class="action-arrow">←</span>
     </a>
 </div>
 
-<!-- Appointments as cards -->
+<!-- Appointments -->
 <div class="card">
     <h2>نوبت‌های من</h2>
-    {% for appt in appointments %}
-    <div class="appt-card">
-        <div class="appt-card-top">
-            <div class="appt-doc">
-                <span class="appt-avatar">👨‍⚕️</span>
-                <div>
-                    <strong>دکتر {{ appt.dr_specialist.doctor.get_full_name|default:appt.dr_specialist.doctor.email }}</strong>
-                    <div class="appt-spec">{{ appt.dr_specialist.specialist_clinic.specialist.speciality }}</div>
-                </div>
-            </div>
-            <span class="appt-status badge
-                {% if appt.status == 'AVAILABLE' %}badge-info
-                {% elif appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}badge-primary
-                {% elif appt.status == 'WAITING_FOR_VISIT' %}badge-warning
-                {% elif appt.status == 'VISITED' %}badge-success
-                {% elif appt.status == 'CANCEL' or appt.status == 'CANCEL_BY_DOCTOR' %}badge-danger
-                {% elif appt.status == 'ABSENT' %}badge-warning
-                {% else %}badge-info{% endif %}">
-                {{ appt.get_status_display }}
-            </span>
+
+    <!-- Desktop table -->
+    <div class="hide-mobile">
+        {% if appointments %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>پزشک</th>
+                        <th>تخصص</th>
+                        <th>تاریخ</th>
+                        <th>ساعت</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appt in appointments %}
+                    <tr>
+                        <td><strong>دکتر {{ appt.dr_specialist.doctor|display_name }}</strong></td>
+                        <td>{{ appt.dr_specialist.specialist_clinic.specialist.speciality }}</td>
+                        <td>{{ appt.date|to_shamsi_date }}</td>
+                        <td>{{ appt.start_hour|time:"H:i" }} — {{ appt.end_hour|time:"H:i" }}</td>
+                        <td>
+                            <span class="badge
+                                {% if appt.status == 'AVAILABLE' %}badge-available
+                                {% elif appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}badge-reserved
+                                {% elif appt.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                                {% elif appt.status == 'VISITED' %}badge-visited
+                                {% elif appt.status == 'CANCEL' or appt.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                                {% elif appt.status == 'ABSENT' %}badge-absent
+                                {% endif %}">
+                                {{ appt.status|visit_status_persian }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}
+                            <form method="post" action="{% url 'appointments:patient_cancel_slot' appt.pk %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
         </div>
-        <div class="appt-card-bottom">
-            <span class="appt-datetime">📅 {{ appt.date }} &nbsp; 🕐 {{ appt.start_hour|time:"H:i" }} — {{ appt.end_hour|time:"H:i" }}</span>
-            {% if appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}
-            <form method="post" action="{% url 'appointments:patient_cancel_slot' appt.pk %}" style="display:inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو نوبت</button>
-            </form>
-            {% endif %}
-        </div>
+        {% else %}
+        <p class="empty-msg">نوبتی وجود ندارد. <a href="{% url 'appointments:doctor_list' %}">جستجوی پزشکان</a> برای رزرو نوبت.</p>
+        {% endif %}
     </div>
-    {% empty %}
-    <p style="color: var(--text-light); text-align: center; padding: 1.5rem;">نوبتی وجود ندارد. <a href="{% url 'appointments:doctor_list' %}" style="color: var(--accent);">جستجوی پزشکان</a> برای رزرو نوبت.</p>
-    {% endfor %}
+
+    <!-- Mobile cards -->
+    <div class="hide-desktop">
+        {% for appt in appointments %}
+        <div class="appt-card">
+            <div class="appt-card-top">
+                <div class="appt-doc">
+                    <span class="appt-avatar">👨‍⚕️</span>
+                    <div>
+                        <strong>دکتر {{ appt.dr_specialist.doctor|display_name }}</strong>
+                        <div class="appt-spec">{{ appt.dr_specialist.specialist_clinic.specialist.speciality }}</div>
+                    </div>
+                </div>
+                <span class="badge
+                    {% if appt.status == 'AVAILABLE' %}badge-available
+                    {% elif appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}badge-reserved
+                    {% elif appt.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                    {% elif appt.status == 'VISITED' %}badge-visited
+                    {% elif appt.status == 'CANCEL' or appt.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                    {% elif appt.status == 'ABSENT' %}badge-absent
+                    {% endif %}">
+                    {{ appt.status|visit_status_persian }}
+                </span>
+            </div>
+            <div class="appt-card-bottom">
+                <span class="appt-datetime">📅 {{ appt.date|to_shamsi_date }} &nbsp; 🕐 {{ appt.start_hour|time:"H:i" }} — {{ appt.end_hour|time:"H:i" }}</span>
+                {% if appt.status == 'RESERVED' or appt.status == 'RESERVED_BY_PAY' %}
+                <form method="post" action="{% url 'appointments:patient_cancel_slot' appt.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="empty-msg">نوبتی وجود ندارد. <a href="{% url 'appointments:doctor_list' %}">جستجوی پزشکان</a> برای رزرو نوبت.</p>
+        {% endfor %}
+    </div>
 </div>
 
 <style>
-.stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-@media (max-width: 560px) {
-    .stats-row { grid-template-columns: 1fr; }
-}
-.stat-box {
+/* ============================================================
+   Patient Dashboard
+   ============================================================ */
+.welcome-card { text-align: center; padding: 2rem; }
+
+/* Stats */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+@media (max-width: 560px) { .stats-row { grid-template-columns: 1fr; } }
+.stat-card {
     background: var(--card-bg);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 1.25rem;
     text-align: center;
     border: 1px solid var(--border);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
 }
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
 .stat-upcoming { border-top: 3px solid var(--primary); }
 .stat-visited { border-top: 3px solid var(--accent); }
-.stat-cancelled { border-top: 3px solid #e74c3c; }
-.stat-icon { font-size: 1.5rem; margin-bottom: 0.35rem; }
-.stat-value { font-size: 1.75rem; font-weight: 700; color: var(--text); }
-.stat-label { font-size: 0.8rem; color: var(--text-light); margin-top: 0.2rem; }
+.stat-cancelled { border-top: 3px solid var(--danger); }
+.stat-icon { font-size: 1.75rem; margin-bottom: 0.35rem; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
 
-/* Appointment cards */
+/* Action cards */
+.actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+@media (max-width: 560px) { .actions-grid { grid-template-columns: 1fr; } }
+.action-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.action-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.action-card:hover .action-arrow { transform: translateX(-4px); }
+.action-icon { font-size: 1.75rem; margin-bottom: 0.2rem; }
+.action-card h3 { font-size: 1rem; color: var(--primary); font-weight: 600; }
+.action-card p { font-size: 0.82rem; color: var(--text-muted); }
+.action-arrow {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    transition: var(--transition);
+}
+.accent-purple { border-top: 3px solid #8e44ad; }
+
+/* Appointment cards (mobile) */
 .appt-card {
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius);
     padding: 1rem 1.25rem;
     margin-bottom: 0.75rem;
-    transition: box-shadow 0.15s;
+    transition: var(--transition);
 }
-.appt-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-.appt-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 0.6rem;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
+.appt-card:hover { box-shadow: var(--shadow); }
+.appt-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem; }
 .appt-doc { display: flex; align-items: center; gap: 0.6rem; }
 .appt-avatar { font-size: 1.5rem; flex-shrink: 0; }
-.appt-spec { font-size: 0.8rem; color: var(--text-light); margin-top: 0.15rem; }
-.appt-card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-.appt-datetime { font-size: 0.85rem; color: var(--text-light); }
+.appt-spec { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+.appt-card-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.appt-datetime { font-size: 0.85rem; color: var(--text-muted); }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1.5rem; }
+
+/* Responsive helpers */
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
 </style>
 {% endblock %}

@@ -4,6 +4,8 @@ from appointments.models import DrSecretary
 
 
 class PatientRequiredMixin(UserPassesTestMixin):
+    """Allow access to patients, secretaries, and anyone whose only role is not 'doctor'."""
+
     def test_func(self):
         u = self.request.user
         if not u.is_authenticated:
@@ -19,6 +21,8 @@ class PatientRequiredMixin(UserPassesTestMixin):
 
 
 class DoctorRequiredMixin(UserPassesTestMixin):
+    """Allow access only to users with the 'doctor' role (or staff)."""
+
     def test_func(self):
         u = self.request.user
         if not u.is_authenticated:
@@ -31,6 +35,8 @@ class DoctorRequiredMixin(UserPassesTestMixin):
 
 
 class SecretaryRequiredMixin(UserPassesTestMixin):
+    """Allow access only to users with an active 'secretary' assignment."""
+
     def test_func(self):
         u = self.request.user
         if not u.is_authenticated:

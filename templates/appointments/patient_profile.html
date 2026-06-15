@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+{% load shamsi_tags %}
+
+{% block title %}پروفایل بیمار — {{ slot.patient_name }}{% endblock %}
+
+{% block content %}
+<!-- Patient info card -->
+<div class="card">
+    <h2>👤 پروفایل بیمار</h2>
+    <div class="profile-grid">
+        <div class="profile-item">
+            <label>نام بیمار</label>
+            <span>{{ slot.patient_name|default:"—" }}</span>
+        </div>
+        <div class="profile-item">
+            <label>شماره تماس</label>
+            <span>{{ slot.patient_phone_number|default:"—" }}</span>
+        </div>
+        <div class="profile-item">
+            <label>تاریخ نوبت</label>
+            <span>{{ slot.date|to_shamsi_date }}</span>
+        </div>
+        <div class="profile-item">
+            <label>ساعت</label>
+            <span>{{ slot.start_hour|time_persian }} — {{ slot.end_hour|time_persian }}</span>
+        </div>
+        <div class="profile-item">
+            <label>وضعیت</label>
+            <span class="badge
+                {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}badge-reserved
+                {% elif slot.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                {% elif slot.status == 'VISITED' %}badge-visited
+                {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                {% elif slot.status == 'ABSENT' %}badge-absent
+                {% endif %}">
+                {{ slot.status|visit_status_persian }}
+            </span>
+        </div>
+        <div class="profile-item">
+            <label>پزشک</label>
+            <span>دکتر {{ slot.dr_specialist.doctor.get_full_name }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- National ID + HIS sync -->
+<div class="card">
+    <h3>🔍 دریافت سوابق از HIS</h3>
+    <form method="post" class="his-form">
+        {% csrf_token %}
+        <div style="display:flex;gap:0.75rem;align-items:flex-end;flex-wrap:wrap;">
+            <div>
+                <label for="national_id">کد ملی بیمار</label>
+                <input type="text" name="national_id" id="national_id"
+                       value="{{ national_id }}"
+                       placeholder="کد ملی ۱۰ رقمی"
+                       class="form-control" style="width:220px;">
+            </div>
+            <button type="submit" class="btn btn-primary">📥 دریافت سوابق از HIS</button>
+        </div>
+    </form>
+</div>
+
+<!-- Action buttons (if status allows) -->
+{% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
+<div class="card">
+    <h3>⚡ عملیات نوبت</h3>
+    <div class="actions">
+        {% if is_doctor %}
+        <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-success">✓ تکمیل ویزیت</button>
+        </form>
+        {% endif %}
+        <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger" onclick="return confirm('مطمئنید؟')">لغو نوبت</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<!-- HIS History sections -->
+{% if history %}
+<div class="card">
+    <h3>📋 سوابق پزشکی بیمار</h3>
+
+    <!-- Receptions -->
+    <div class="history-section">
+        <h4 class="history-toggle" onclick="toggleSection('receptions')">
+            🏥 پذیرش‌ها ({{ history.receptions|length|to_persian_digits }})
+        </h4>
+        <div id="receptions" class="history-content">
+            {% if history.receptions %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>تاریخ</th><th>کد پذیرش</th><th>بیمارستان</th></tr></thead>
+                    <tbody>
+                        {% for r in history.receptions %}
+                        <tr>
+                            <td>{{ r.reception_date|to_shamsi_date }}</td>
+                            <td>{{ r.reception_id|to_persian_digits }}</td>
+                            <td>{{ r.hospital_name|default:"—" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-msg">پذیرشی یافت نشد.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- PACS -->
+    <div class="history-section">
+        <h4 class="history-toggle" onclick="toggleSection('pacs')">
+            🖼️ تصویربرداری ({{ history.pacs|length|to_persian_digits }})
+        </h4>
+        <div id="pacs" class="history-content">
+            {% if history.pacs %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>تاریخ</th><th>نوع</th><th>نتیجه</th></tr></thead>
+                    <tbody>
+                        {% for p in history.pacs %}
+                        <tr>
+                            <td>{{ p.reception_date|to_shamsi_date }}</td>
+                            <td>{{ p.service_name|default:"—" }}</td>
+                            <td>{{ p.result|default:"—"|truncatechars:80 }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-msg">تصویربرداری‌ای یافت نشد.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Bedridden -->
+    <div class="history-section">
+        <h4 class="history-toggle" onclick="toggleSection('bedridden')">
+            🛏️ بستری‌ها ({{ history.bedridden|length|to_persian_digits }})
+        </h4>
+        <div id="bedridden" class="history-content">
+            {% if history.bedridden %}
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>تاریخ</th><th>بیمارستان</th><th>بخش</th></tr></thead>
+                    <tbody>
+                        {% for b in history.bedridden %}
+                        <tr>
+                            <td>{{ b.admission_date|to_shamsi_date }}</td>
+                            <td>{{ b.hospital_name|default:"—" }}</td>
+                            <td>{{ b.section_name|default:"—" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-msg">بستری‌ای یافت نشد.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% elif national_id %}
+<div class="card">
+    <p class="empty-msg">سابقه‌ای برای این بیمار در سیستم HIS یافت نشد.</p>
+</div>
+{% endif %}
+
+<!-- Back button -->
+<div style="margin-top: 1rem;">
+    <a href="{% url 'appointments:doctor_visit_room' %}" class="btn btn-outline">← بازگشت به اتاق ویزیت</a>
+</div>
+
+<style>
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+}
+.profile-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.profile-item label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+.profile-item span {
+    font-size: 0.95rem;
+}
+.his-form { margin-top: 0.5rem; }
+.history-section { margin-top: 1rem; border-top: 1px solid var(--border); padding-top: 0.75rem; }
+.history-toggle {
+    cursor: pointer;
+    color: var(--primary);
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    user-select: none;
+}
+.history-toggle:hover { color: var(--primary-light); }
+.history-content { padding: 0.5rem 0; }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1rem; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+</style>
+
+<script>
+function toggleSection(id) {
+    var el = document.getElementById(id);
+    if (el.style.display === 'none') {
+        el.style.display = 'block';
+    } else {
+        el.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

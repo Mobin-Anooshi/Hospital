@@ -4,31 +4,37 @@
 
 {% block content %}
 <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h2>کلینیک‌ها</h2>
-        <a href="{% url 'panel:clinic_add' %}" class="btn btn-success">افزودن کلینیک</a>
+    <div class="card-header-row">
+        <h2>🏢 کلینیک‌ها</h2>
+        <a href="{% url 'panel:clinic_add' %}" class="btn btn-success">+ افزودن کلینیک</a>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th>نام کلینیک</th>
-                <th>بیمارستان</th>
-                <th>عملیات</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for clinic in clinics %}
-            <tr>
-                <td>{{ clinic.title }}</td>
-                <td>{{ clinic.hospital.title }}</td>
-                <td class="actions">
-                    <a href="{% url 'panel:clinic_edit' clinic.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="3">هیچ کلینیکی یافت نشد.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>نام کلینیک</th>
+                    <th>بیمارستان</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for clinic in clinics %}
+                <tr>
+                    <td><strong>{{ clinic.title }}</strong></td>
+                    <td>{{ clinic.hospital.title }}</td>
+                    <td class="actions">
+                        <a href="{% url 'panel:clinic_edit' clinic.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3" style="text-align:center;color:var(--text-muted);padding:1.5rem;">هیچ کلینیکی یافت نشد.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
+
+<style>
+.card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+</style>
 {% endblock %}

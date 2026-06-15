@@ -2,6 +2,7 @@ from datetime import date
 
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView, View
 
 from appointments.models import (
@@ -28,6 +29,7 @@ from panel.forms import (
     AddressForm,
     ClinicForm,
     CreateDoctorForm,
+    DrTimingForm,
     HospitalForm,
     InsuranceTypeForm,
     PollQuestionForm,
@@ -42,6 +44,8 @@ from panel.mixins import PanelAccessMixin
 # ---------------------------------------------------------------------------
 
 class DashboardView(PanelAccessMixin, View):
+    """Main admin panel dashboard with summary counts."""
+
     def get(self, request, *args, **kwargs):
         today = date.today()
         hospitals_count = Hospital.objects.count()
@@ -79,6 +83,8 @@ class DashboardView(PanelAccessMixin, View):
 # ---------------------------------------------------------------------------
 
 class HospitalListView(PanelAccessMixin, ListView):
+    """List all hospitals."""
+
     model = Hospital
     template_name = "panel/hospitals.html"
     context_object_name = "hospitals"
@@ -88,6 +94,8 @@ class HospitalListView(PanelAccessMixin, ListView):
 
 
 class HospitalCreateView(PanelAccessMixin, View):
+    """Create a new hospital along with its address."""
+
     def get(self, request, *args, **kwargs):
         address_form = AddressForm()
         hospital_form = HospitalForm()
@@ -115,6 +123,8 @@ class HospitalCreateView(PanelAccessMixin, View):
 
 
 class HospitalUpdateView(PanelAccessMixin, View):
+    """Edit an existing hospital and its address."""
+
     def get(self, request, pk):
         hospital = get_object_or_404(Hospital, pk=pk)
         address_form = AddressForm(instance=hospital.address) if hospital.address else AddressForm()
@@ -144,6 +154,8 @@ class HospitalUpdateView(PanelAccessMixin, View):
 
 
 class HospitalDeleteView(PanelAccessMixin, View):
+    """Delete a hospital (POST only)."""
+
     def post(self, request, pk):
         hospital = get_object_or_404(Hospital, pk=pk)
         hospital.delete()
@@ -156,6 +168,8 @@ class HospitalDeleteView(PanelAccessMixin, View):
 # ---------------------------------------------------------------------------
 
 class DoctorListView(PanelAccessMixin, ListView):
+    """List all doctor-specialist profiles."""
+
     model = DrSpecialist
     template_name = "panel/doctors.html"
     context_object_name = "doctors"
@@ -169,6 +183,8 @@ class DoctorListView(PanelAccessMixin, ListView):
 
 
 class DoctorDetailView(PanelAccessMixin, View):
+    """Show a single doctor's detail page."""
+
     def get(self, request, pk):
         dr_specialist = get_object_or_404(
             DrSpecialist.objects.select_related(
@@ -184,6 +200,8 @@ class DoctorDetailView(PanelAccessMixin, View):
 
 
 class CreateDoctorView(PanelAccessMixin, View):
+    """Create a new doctor user and their specialist profile."""
+
     def get(self, request, *args, **kwargs):
         form = CreateDoctorForm()
         return render(request, "panel/doctor_form.html", {"form": form})
@@ -237,12 +255,16 @@ class CreateDoctorView(PanelAccessMixin, View):
 # ---------------------------------------------------------------------------
 
 class SpecialistListView(PanelAccessMixin, ListView):
+    """List all medical specialties."""
+
     model = Specialist
     template_name = "panel/specialists.html"
     context_object_name = "specialists"
 
 
 class CreateSpecialistView(PanelAccessMixin, CreateView):
+    """Create a new medical specialty."""
+
     model = Specialist
     form_class = SpecialistForm
     template_name = "panel/specialist_form.html"
@@ -265,6 +287,8 @@ class CreateSpecialistView(PanelAccessMixin, CreateView):
 # ---------------------------------------------------------------------------
 
 class ClinicListView(PanelAccessMixin, ListView):
+    """List all clinics."""
+
     model = Clinic
     template_name = "panel/clinics.html"
     context_object_name = "clinics"
@@ -274,6 +298,8 @@ class ClinicListView(PanelAccessMixin, ListView):
 
 
 class ClinicCreateView(PanelAccessMixin, CreateView):
+    """Create a new clinic."""
+
     model = Clinic
     form_class = ClinicForm
     template_name = "panel/clinic_form.html"
@@ -292,6 +318,8 @@ class ClinicCreateView(PanelAccessMixin, CreateView):
 
 
 class ClinicUpdateView(PanelAccessMixin, UpdateView):
+    """Edit an existing clinic."""
+
     model = Clinic
     form_class = ClinicForm
     template_name = "panel/clinic_form.html"
@@ -314,6 +342,8 @@ class ClinicUpdateView(PanelAccessMixin, UpdateView):
 # ---------------------------------------------------------------------------
 
 class SlotListView(PanelAccessMixin, ListView):
+    """List visit slots with optional date/status/doctor filters."""
+
     model = DrVisitTimeSlots
     template_name = "panel/slots.html"
     context_object_name = "slots"
@@ -344,12 +374,16 @@ class SlotListView(PanelAccessMixin, ListView):
 # ---------------------------------------------------------------------------
 
 class InsuranceTypeListView(PanelAccessMixin, ListView):
+    """List all insurance types."""
+
     model = InsuranceType
     template_name = "panel/insurance_types.html"
     context_object_name = "insurance_types"
 
 
 class InsuranceTypeCreateView(PanelAccessMixin, CreateView):
+    """Create a new insurance type."""
+
     model = InsuranceType
     form_class = InsuranceTypeForm
     template_name = "panel/insurance_type_form.html"
@@ -368,6 +402,8 @@ class InsuranceTypeCreateView(PanelAccessMixin, CreateView):
 
 
 class InsuranceTypeUpdateView(PanelAccessMixin, UpdateView):
+    """Edit an existing insurance type."""
+
     model = InsuranceType
     form_class = InsuranceTypeForm
     template_name = "panel/insurance_type_form.html"
@@ -390,6 +426,8 @@ class InsuranceTypeUpdateView(PanelAccessMixin, UpdateView):
 # ---------------------------------------------------------------------------
 
 class PollListView(PanelAccessMixin, ListView):
+    """List all poll questions."""
+
     model = PollQuestions
     template_name = "panel/polls.html"
     context_object_name = "polls"
@@ -399,6 +437,8 @@ class PollListView(PanelAccessMixin, ListView):
 
 
 class PollCreateView(PanelAccessMixin, CreateView):
+    """Create a new poll question."""
+
     model = PollQuestions
     form_class = PollQuestionForm
     template_name = "panel/poll_form.html"
@@ -421,6 +461,8 @@ class PollCreateView(PanelAccessMixin, CreateView):
 # ---------------------------------------------------------------------------
 
 class HisDashboardView(PanelAccessMixin, View):
+    """Admin dashboard showing counts of synced HIS records."""
+
     def get(self, request, *args, **kwargs):
         return render(request, "panel/his_dashboard.html", {
             "reception_count": PatientReception.objects.count(),
@@ -437,6 +479,8 @@ class HisDashboardView(PanelAccessMixin, View):
 # ---------------------------------------------------------------------------
 
 class SecretaryListView(PanelAccessMixin, ListView):
+    """List all doctor-secretary assignments."""
+
     model = DrSecretary
     template_name = "panel/secretaries.html"
     context_object_name = "secretaries"
@@ -449,6 +493,8 @@ class SecretaryListView(PanelAccessMixin, ListView):
 
 
 class CreateSecretaryView(PanelAccessMixin, View):
+    """Create a new secretary user and assign them to a doctor."""
+
     def get(self, request, *args, **kwargs):
         form = SecretaryForm()
         return render(request, "panel/secretary_form.html", {"form": form})
@@ -457,32 +503,154 @@ class CreateSecretaryView(PanelAccessMixin, View):
         form = SecretaryForm(request.POST)
         if form.is_valid():
             from accounts.models import User, Role
-            email = form.cleaned_data["email"]
-            first_name = form.cleaned_data["first_name"]
-            last_name = form.cleaned_data["last_name"]
-            phone_number = form.cleaned_data["phone_number"]
-            password = form.cleaned_data["password"]
-            dr_specialist = form.cleaned_data["dr_specialist"]
+            cd = form.cleaned_data
 
             user, created = User.objects.get_or_create(
-                email=email,
+                email=cd["user_email"],
                 defaults={
-                    "first_name": first_name,
-                    "last_name": last_name,
-                    "phone_number": phone_number,
+                    "first_name": cd["first_name"],
+                    "last_name": cd["last_name"],
+                    "phone_number": cd["phone_number"],
+                    "is_active": True,
                 },
             )
             if created:
-                user.set_password(password)
+                user.set_password(cd["password"])
                 user.save()
 
-            DrSecretary.objects.get_or_create(
-                dr_specialist=dr_specialist,
+            # Assign secretary role
+            secretary_role, _ = Role.objects.get_or_create(name="secretary")
+            user.roles.add(secretary_role)
+
+            # Remove patient role if exists
+            patient_role = Role.objects.filter(name="patient").first()
+            if patient_role:
+                user.roles.remove(patient_role)
+
+            # Create DrSecretary
+            dr_sec, sec_created = DrSecretary.objects.get_or_create(
+                dr_specialist=cd["dr_specialist"],
                 secretary=user,
                 defaults={"is_active": True},
             )
-            role, _ = Role.objects.get_or_create(name="secretary")
-            user.roles.add(role)
-            messages.success(request, f"منشی {first_name} {last_name} برای دکتر {dr_specialist.doctor.get_full_name()} اضافه شد.")
+            if not sec_created:
+                dr_sec.is_active = True
+                dr_sec.save()
+
+            messages.success(
+                request,
+                f"منشی {user.get_full_name()} با موفقیت به دکتر "
+                f"{cd['dr_specialist'].doctor.get_full_name()} اختصاص یافت.",
+            )
             return redirect("panel:secretary_list")
         return render(request, "panel/secretary_form.html", {"form": form})
+
+
+# ---------------------------------------------------------------------------
+# Timing management (admin panel)
+# ---------------------------------------------------------------------------
+
+class TimingListView(PanelAccessMixin, View):
+    """لیست برنامه‌های هفتگی همه پزشکان"""
+
+    def get(self, request):
+        from appointments.models import DrTiming
+
+        timings = DrTiming.objects.filter(is_used=True).select_related(
+            'dr_specialist__doctor',
+            'dr_specialist__specialist_clinic__specialist'
+        ).order_by('dr_specialist__doctor__first_name', 'week_day')
+
+        form = DrTimingForm()
+
+        return render(request, 'panel/timings.html', {
+            'timings': timings,
+            'form': form,
+            'today': date.today(),
+        })
+
+    def post(self, request):
+        from appointments.models import DrTiming
+        from appointments.scheduling import generate_slots_for_timing
+
+        if 'cancel_timing' in request.POST:
+            timing_id = request.POST.get('timing_id')
+            try:
+                timing = DrTiming.objects.get(pk=timing_id)
+                _cancel_timing_and_slots(timing)
+                messages.success(request, "برنامه با موفقیت لغو شد.")
+            except DrTiming.DoesNotExist:
+                messages.error(request, "برنامه یافت نشد.")
+            return redirect('panel:timings')
+
+        form = DrTimingForm(request.POST)
+        if form.is_valid():
+            cd = form.cleaned_data
+            timing, created = DrTiming.objects.update_or_create(
+                dr_specialist=cd['dr_specialist'],
+                week_day=cd['week_day'],
+                defaults={
+                    'start_hour': cd['start_hour'].strftime('%H:%M'),
+                    'end_hour': cd['end_hour'].strftime('%H:%M'),
+                    'visit_duration_minutes': cd['visit_duration_minutes'],
+                    'weeks_ahead': cd['weeks_ahead'],
+                    'is_used': True,
+                    'last_generated_date': None,
+                }
+            )
+            count = generate_slots_for_timing(timing)
+            messages.success(
+                request,
+                f"برنامه برای دکتر {cd['dr_specialist'].doctor.get_full_name()} "
+                f"ثبت شد. {count} نوبت جدید ایجاد شد."
+            )
+            return redirect('panel:timings')
+
+        from appointments.models import DrTiming
+        timings = DrTiming.objects.filter(is_used=True).select_related(
+            'dr_specialist__doctor', 'dr_specialist__specialist_clinic__specialist'
+        )
+        return render(request, 'panel/timings.html', {'timings': timings, 'form': form})
+
+
+def _cancel_timing_and_slots(timing):
+    """Helper: cancel a timing and all its future slots"""
+    from appointments.models import DrVisitTimeSlots, VisitStatus, NobatCancelHistory
+    from datetime import date
+
+    DrVisitTimeSlots.objects.filter(
+        dr_specialist=timing.dr_specialist,
+        date__gte=date.today(),
+        status=VisitStatus.AVAILABLE,
+        week_day=timing.week_day,
+    ).delete()
+
+    reserved = DrVisitTimeSlots.objects.filter(
+        dr_specialist=timing.dr_specialist,
+        date__gte=date.today(),
+        status__in=[VisitStatus.RESERVED, VisitStatus.WAITING_FOR_VISIT, VisitStatus.RESERVED_BY_PAY],
+        week_day=timing.week_day,
+    )
+    for slot in reserved:
+        NobatCancelHistory.objects.create(
+            dr_visit_time_slot=slot,
+            cancel_time=timezone.now()
+        )
+        slot.status = VisitStatus.CANCEL_BY_DOCTOR
+        slot.save()
+
+    timing.is_used = False
+    timing.timeslots_created = False
+    timing.save()
+
+
+class RunScheduleExtensionView(PanelAccessMixin, View):
+    def post(self, request):
+        from appointments.scheduling import extend_all_timings
+        result = extend_all_timings()
+        messages.success(
+            request,
+            f"تمدید انجام شد: {result['timings_extended']} برنامه، "
+            f"{result['slots_created']} نوبت جدید ایجاد شد."
+        )
+        return redirect('panel:dashboard')

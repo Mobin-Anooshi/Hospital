@@ -246,6 +246,18 @@ class DrTiming(UUIDModel, TimeStampedModel):
     )
     start_hour = models.CharField(max_length=10)
     end_hour = models.CharField(max_length=10)
+    visit_duration_minutes = models.PositiveIntegerField(
+        default=15,
+        verbose_name="مدت زمان هر ویزیت (دقیقه)",
+    )
+    weeks_ahead = models.PositiveIntegerField(
+        default=2,
+        verbose_name="تعداد هفته‌های از پیش تولید شده",
+    )
+    last_generated_date = models.DateField(
+        null=True, blank=True,
+        verbose_name="آخرین تاریخ تولید شده",
+    )
     timeslots_created = models.BooleanField(default=False)
     is_used = models.BooleanField(default=True)
 

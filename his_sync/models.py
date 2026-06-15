@@ -131,6 +131,8 @@ class PatientReception(UUIDModel, TimeStampedModel):
 
 
 class HisSyncRequest(UUIDModel, TimeStampedModel):
+    """Tracks a patient's request to sync their data from the HIS API."""
+
     class SyncStatus(models.TextChoices):
         PENDING = "PENDING", "در انتظار"
         PROCESSING = "PROCESSING", "در حال پردازش"

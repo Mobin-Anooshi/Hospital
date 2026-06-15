@@ -1,14 +1,17 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}رزرو نوبت — دکتر {{ dr_specialist.doctor.get_full_name|default:dr_specialist.doctor.email }}{% endblock %}
+{% block title %}رزرو نوبت — دکتر {{ dr_specialist.doctor|display_name }}{% endblock %}
 
 {% block content %}
 <!-- Doctor Info Header -->
 <div class="card booking-header">
     <div class="booking-doc-info">
-        <span class="booking-avatar">👨‍⚕️</span>
+        <div class="booking-avatar">
+            {{ dr_specialist.doctor.first_name.0|default:"👨‍⚕️" }}{{ dr_specialist.doctor.last_name.0|default:"" }}
+        </div>
         <div>
-            <h2>رزرو نوبت — دکتر {{ dr_specialist.doctor.get_full_name|default:dr_specialist.doctor.email }}</h2>
+            <h2>رزرو نوبت — دکتر {{ dr_specialist.doctor|display_name }}</h2>
             <div class="booking-meta">
                 <span>{{ dr_specialist.specialist_clinic.specialist.speciality }}</span>
                 <span class="sep">|</span>
@@ -23,14 +26,14 @@
     {% csrf_token %}
 
     <div class="card">
-        <h2>انتخاب زمان</h2>
+        <h2>🕐 انتخاب زمان</h2>
         {% if available_slots %}
             {% regroup available_slots by date as date_list %}
             {% for date_group in date_list %}
             <div class="slot-date-group">
                 <div class="slot-date-header">
-                    <span class="date-day">{{ date_group.list.0.get_week_day_display }}</span>
-                    <span class="date-value">{{ date_group.grouper }}</span>
+                    <span class="date-day">{{ date_group.list.0.get_week_day_display|weekday_persian }}</span>
+                    <span class="date-value">{{ date_group.grouper|to_shamsi_date }}</span>
                 </div>
                 <div class="slot-radio-group">
                     {% for slot in date_group.list %}
@@ -53,7 +56,7 @@
     <!-- Patient Info -->
     {% if available_slots %}
     <div class="card">
-        <h2>اطلاعات بیمار</h2>
+        <h2>👤 اطلاعات بیمار</h2>
 
         <label for="id_patient_name">نام و نام خانوادگی بیمار <span class="required-star">*</span></label>
         <input type="text" name="patient_name" id="id_patient_name" class="form-control" placeholder="مثال: علی محمدی" value="{{ form.patient_name.value|default:'' }}">
@@ -75,29 +78,43 @@
 </form>
 
 <style>
+/* ============================================================
+   Book Slot
+   ============================================================ */
 .booking-header { padding: 1.5rem; }
 .booking-doc-info { display: flex; align-items: center; gap: 1rem; }
-.booking-avatar { font-size: 2.5rem; flex-shrink: 0; }
+.booking-avatar {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
 .booking-doc-info h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.35rem; }
-.booking-meta { font-size: 0.85rem; color: var(--text-light); }
+.booking-meta { font-size: 0.85rem; color: var(--text-muted); }
 .booking-meta .sep { margin: 0 0.4rem; opacity: 0.5; }
 
 /* Slot radio buttons */
 .slot-date-group { margin-bottom: 1.25rem; }
 .slot-date-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary); }
 .date-day { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
-.date-value { color: var(--text-light); font-size: 0.85rem; }
+.date-value { color: var(--text-muted); font-size: 0.85rem; }
 .slot-radio-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .slot-radio { cursor: pointer; }
 .slot-radio input { display: none; }
 .slot-radio-label {
     display: inline-block;
     padding: 0.5rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-size: 0.85rem;
     border: 2px solid var(--border);
     background: #fff;
-    transition: all 0.15s;
+    transition: var(--transition);
     font-weight: 500;
 }
 .slot-radio input:checked + .slot-radio-label {
@@ -107,11 +124,7 @@
 }
 .slot-radio-label:hover { border-color: var(--accent); }
 
-.required-star { color: #e74c3c; }
-.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.5rem; margin-bottom: 0.75rem; }
-
 .form-actions { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; }
-.btn-lg { padding: 0.7rem 2rem; font-size: 1rem; }
-.empty-slots { color: var(--text-light); padding: 1rem 0; }
+.empty-slots { color: var(--text-muted); padding: 1rem 0; }
 </style>
 {% endblock %}

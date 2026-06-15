@@ -1,29 +1,53 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
 {% block title %}تعویق نوبت{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width: 500px;">
-    <h2>تعویق نوبت</h2>
-    <p style="color: #888; margin-bottom: 1rem;">
-        نوبت فعلی: {{ slot.date }} ساعت {{ slot.start_hour|time:"H:i" }} - {{ slot.end_hour|time:"H:i" }}
-        ({{ slot.patient_name|default:"بیمار" }})
-    </p>
+    <h2>⏰ تعویق نوبت</h2>
+
+    <div class="postpone-current">
+        <p><strong>نوبت فعلی:</strong></p>
+        <p>📅 {{ slot.date|to_shamsi_date }} 🕐 {{ slot.start_hour|time:"H:i" }} — {{ slot.end_hour|time:"H:i" }}</p>
+        <p>👤 {{ slot.patient_name|default:"بیمار" }}</p>
+    </div>
+
     <form method="post">
         {% csrf_token %}
-        <label for="{{ form.new_date.id_for_label }}">تاریخ جدید</label>
+
+        <label for="{{ form.new_date.id_for_label }}">تاریخ جدید <span class="required-star">*</span></label>
         {{ form.new_date }}
-        {% if form.new_date.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.new_date.errors.0 }}</p>{% endif %}
+        {% if form.new_date.errors %}<p class="field-error">{{ form.new_date.errors.0 }}</p>{% endif %}
 
-        <label for="{{ form.new_start_hour.id_for_label }}">ساعت شروع</label>
+        <label for="{{ form.new_start_hour.id_for_label }}">ساعت شروع <span class="required-star">*</span></label>
         {{ form.new_start_hour }}
-        {% if form.new_start_hour.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.new_start_hour.errors.0 }}</p>{% endif %}
+        {% if form.new_start_hour.errors %}<p class="field-error">{{ form.new_start_hour.errors.0 }}</p>{% endif %}
 
-        <label for="{{ form.new_end_hour.id_for_label }}">ساعت پایان</label>
+        <label for="{{ form.new_end_hour.id_for_label }}">ساعت پایان <span class="required-star">*</span></label>
         {{ form.new_end_hour }}
-        {% if form.new_end_hour.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.new_end_hour.errors.0 }}</p>{% endif %}
+        {% if form.new_end_hour.errors %}<p class="field-error">{{ form.new_end_hour.errors.0 }}</p>{% endif %}
 
-        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 0.5rem;">ذخیره</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-warning btn-lg">ذخیره تعویق</button>
+            <a href="{% url 'appointments:doctor_dashboard' %}" class="btn btn-outline">انصراف</a>
+        </div>
     </form>
 </div>
+
+<style>
+/* ============================================================
+   Postpone Slot
+   ============================================================ */
+.postpone-current {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.postpone-current p { margin-bottom: 0.35rem; color: var(--text-muted); }
+.postpone-current p:first-child { color: var(--text); margin-bottom: 0.5rem; }
+.form-actions { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+</style>
 {% endblock %}

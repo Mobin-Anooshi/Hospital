@@ -1,10 +1,11 @@
 {% extends "panel/base_panel.html" %}
+{% load shamsi_tags %}
 
 {% block title %}جزئیات پزشک{% endblock %}
 
 {% block content %}
 <div class="card">
-    <h2>دکتر {{ dr.doctor.get_full_name|default:dr.doctor.email }}</h2>
+    <h2>دکتر {{ dr.doctor|display_name }}</h2>
     <p><strong>ایمیل:</strong> {{ dr.doctor.email }}</p>
     <p><strong>تخصص:</strong> {{ dr.specialist_clinic.specialist.speciality }}</p>
     <p><strong>کلینیک:</strong> {{ dr.specialist_clinic.clinic.title }}</p>

@@ -29,7 +29,7 @@ class Command(BaseCommand):
             defaults={"detail": "پلاک ۱"},
         )
         hospital, _ = Hospital.objects.get_or_create(
-            title="بیمارستان قیاسی",
+            title="بیمارستان غیاثی",
             defaults={
                 "address": address,
                 "phone_number": "02112345678",

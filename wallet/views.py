@@ -8,6 +8,8 @@ from wallet.models import Wallet
 
 
 class WalletDetailView(PatientRequiredMixin, View):
+    """Show the patient's wallet balance and accepted transactions."""
+
     def get(self, request, *args, **kwargs):
         wallets = Wallet.objects.filter(
             owner=request.user,

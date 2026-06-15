@@ -1,0 +1,2 @@
+# اضافه کردن به crontab: crontab -e
+0 1 * * * cd /path/to/project/hospital_project && /path/to/venv/bin/python3.10 manage.py extend_schedules >> /var/log/hospital_extend.log 2>&1

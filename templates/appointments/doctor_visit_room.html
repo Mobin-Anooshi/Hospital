@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% load shamsi_tags %}
+
+{% block title %}اتاق ویزیت — داشبورد پزشک{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>🏥 اتاق ویزیت — {{ today|to_shamsi }}</h2>
+    <p class="form-hint">لیست بیماران امروز که نوبت فعال دارند.</p>
+
+    <!-- Search form -->
+    <form method="get" class="search-form">
+        <input type="text" name="q" value="{{ request.GET.q }}"
+               placeholder="جستجوی بیمار با نام یا شماره تماس...">
+        <button type="submit" class="btn btn-primary btn-sm">جستجو</button>
+        {% if request.GET.q %}
+        <a href="{% url 'appointments:doctor_visit_room' %}" class="btn btn-outline btn-sm">پاک کردن</a>
+        {% endif %}
+    </form>
+
+    {% if has_today %}
+    {# Today's patients #}
+    {% if patients %}
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ساعت</th>
+                        <th>نام بیمار</th>
+                        <th>تلفن</th>
+                        <th>کد ملی</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in patients %}
+                    <tr>
+                        <td>{{ p.start|time_persian }} — {{ p.end|time_persian }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.phone|to_persian_digits }}</td>
+                        <td>{{ p.identity|to_persian_digits }}</td>
+                        <td>
+                            <span class="badge
+                                {% if p.status == 'RESERVED' or p.status == 'RESERVED_BY_PAY' %}badge-reserved
+                                {% elif p.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                                {% elif p.status == 'VISITED' %}badge-visited
+                                {% endif %}">
+                                {{ p.status|visit_status_persian }}
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{% url 'appointments:patient_profile' p.slot_id %}" class="btn btn-outline btn-sm">
+                                👤 پروفایل
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="hide-desktop">
+        {% for p in patients %}
+        <div class="appt-card">
+            <div class="appt-card-top">
+                <div class="appt-doc">
+                    <span class="appt-avatar">🧑</span>
+                    <div>
+                        <strong>{{ p.start|time_persian }} — {{ p.end|time_persian }}</strong>
+                        <div class="appt-spec">{{ p.name }} · {{ p.phone|to_persian_digits }}</div>
+                    </div>
+                </div>
+                <span class="badge
+                    {% if p.status == 'RESERVED' or p.status == 'RESERVED_BY_PAY' %}badge-reserved
+                    {% elif p.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                    {% elif p.status == 'VISITED' %}badge-visited
+                    {% endif %}">
+                    {{ p.status|visit_status_persian }}
+                </span>
+            </div>
+            <div class="appt-card-bottom">
+                <a href="{% url 'appointments:patient_profile' p.slot_id %}" class="btn btn-outline btn-sm">
+                    👤 مشاهده پروفایل بیمار
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-msg">هیچ بیمار فعالی برای امروز ثبت نشده است.</p>
+    {% endif %}
+
+    {% elif upcoming_patients %}
+    {# Fallback: upcoming reserved slots #}
+    <p class="form-hint" style="color:var(--warning);">امروز نوبتی ندارید — نوبت‌های آینده:</p>
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>تاریخ</th>
+                        <th>ساعت</th>
+                        <th>نام بیمار</th>
+                        <th>تلفن</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in upcoming_patients %}
+                    <tr>
+                        <td>{{ p.date|to_shamsi_date }}</td>
+                        <td>{{ p.start|time_persian }} — {{ p.end|time_persian }}</td>
+                        <td>{{ p.name }}</td>
+                        <td>{{ p.phone|to_persian_digits }}</td>
+                        <td>
+                            <span class="badge
+                                {% if p.status == 'RESERVED' or p.status == 'RESERVED_BY_PAY' %}badge-reserved
+                                {% elif p.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                                {% elif p.status == 'VISITED' %}badge-visited
+                                {% endif %}">
+                                {{ p.status|visit_status_persian }}
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            <a href="{% url 'appointments:patient_profile' p.slot_id %}" class="btn btn-outline btn-sm">
+                                👤 پروفایل
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="hide-desktop">
+        {% for p in upcoming_patients %}
+        <div class="appt-card">
+            <div class="appt-card-top">
+                <div class="appt-doc">
+                    <span class="appt-avatar">📅</span>
+                    <div>
+                        <strong>{{ p.date|to_shamsi_date }} — {{ p.start|time_persian }}</strong>
+                        <div class="appt-spec">{{ p.name }} · {{ p.phone|to_persian_digits }}</div>
+                    </div>
+                </div>
+                <span class="badge
+                    {% if p.status == 'RESERVED' or p.status == 'RESERVED_BY_PAY' %}badge-reserved
+                    {% elif p.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                    {% elif p.status == 'VISITED' %}badge-visited
+                    {% endif %}">
+                    {{ p.status|visit_status_persian }}
+                </span>
+            </div>
+            <div class="appt-card-bottom">
+                <a href="{% url 'appointments:patient_profile' p.slot_id %}" class="btn btn-outline btn-sm">
+                    👤 پروفایل
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% else %}
+    <p class="empty-msg">هیچ بیمار فعالی برای امروز یا آینده ثبت نشده است.</p>
+    {% endif %}
+</div>
+
+<style>
+.form-hint { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
+.search-form {
+    display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap;
+}
+.search-form input {
+    flex: 1; min-width: 200px; padding: 0.45rem 0.75rem;
+    border: 1px solid var(--border); border-radius: 6px;
+    font-family: 'Vazirmatn', 'Tahoma', sans-serif; font-size: 0.9rem;
+}
+.appt-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 0.75rem; transition: var(--transition); }
+.appt-card:hover { box-shadow: var(--shadow); }
+.appt-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem; }
+.appt-doc { display: flex; align-items: center; gap: 0.6rem; }
+.appt-avatar { font-size: 1.5rem; flex-shrink: 0; }
+.appt-spec { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+.appt-card-bottom { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1.5rem; }
+.actions-cell { white-space: nowrap; }
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
+</style>
+{% endblock %}

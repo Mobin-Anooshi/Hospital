@@ -1,38 +1,41 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}مدیریت ظرفیت — پزشک{% endblock %}
+{% block title %}ظرفیت نوبت‌دهی — داشبورد پزشک{% endblock %}
 
 {% block content %}
 <div class="card">
     <h2>📊 مدیریت ظرفیت</h2>
+    <p class="form-hint">حداکثر تعداد نوبت‌های قابل رزرو برای هر بازه زمانی را مشخص کنید.</p>
+
     <form method="post" style="max-width: 500px; margin-bottom: 2rem;">
         {% csrf_token %}
 
-        <label for="id_dr_specialist">تخصص پزشک</label>
+        <label for="id_dr_specialist">تخصص پزشک <span class="required-star">*</span></label>
         {{ form.dr_specialist }}
         {% if form.dr_specialist.errors %}<p class="field-error">{{ form.dr_specialist.errors.0 }}</p>{% endif %}
 
-        <label for="id_date">تاریخ</label>
+        <label for="id_date">تاریخ <span class="required-star">*</span></label>
         {{ form.date }}
         {% if form.date.errors %}<p class="field-error">{{ form.date.errors.0 }}</p>{% endif %}
 
-        <label for="id_week_day">روز هفته</label>
+        <label for="id_week_day">روز هفته <span class="required-star">*</span></label>
         {{ form.week_day }}
         {% if form.week_day.errors %}<p class="field-error">{{ form.week_day.errors.0 }}</p>{% endif %}
 
-        <label for="id_start_hour">ساعت شروع</label>
+        <label for="id_start_hour">ساعت شروع <span class="required-star">*</span></label>
         {{ form.start_hour }}
         {% if form.start_hour.errors %}<p class="field-error">{{ form.start_hour.errors.0 }}</p>{% endif %}
 
-        <label for="id_end_hour">ساعت پایان</label>
+        <label for="id_end_hour">ساعت پایان <span class="required-star">*</span></label>
         {{ form.end_hour }}
         {% if form.end_hour.errors %}<p class="field-error">{{ form.end_hour.errors.0 }}</p>{% endif %}
 
-        <label for="id_remained_capacity">ظرفیت باقیمانده</label>
+        <label for="id_remained_capacity">ظرفیت باقیمانده <span class="required-star">*</span></label>
         {{ form.remained_capacity }}
         {% if form.remained_capacity.errors %}<p class="field-error">{{ form.remained_capacity.errors.0 }}</p>{% endif %}
 
-        <label for="id_visit_type">نوع ویزیت</label>
+        <label for="id_visit_type">نوع ویزیت <span class="required-star">*</span></label>
         {{ form.visit_type }}
         {% if form.visit_type.errors %}<p class="field-error">{{ form.visit_type.errors.0 }}</p>{% endif %}
 
@@ -42,41 +45,77 @@
         </div>
         {% endif %}
 
-        <button type="submit" class="btn btn-primary">افزودن ظرفیت</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-lg">افزودن ظرفیت</button>
+            <a href="{% url 'appointments:doctor_dashboard' %}" class="btn btn-outline">انصراف</a>
+        </div>
     </form>
 </div>
 
+{% if availabilities %}
 <div class="card">
-    <h2>ظرفیت فعلی</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>تاریخ</th>
-                <th>روز</th>
-                <th>شروع</th>
-                <th>پایان</th>
-                <th>نوع</th>
-                <th>ظرفیت</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for a in availabilities %}
-            <tr>
-                <td>{{ a.date }}</td>
-                <td>{{ a.get_week_day_display }}</td>
-                <td>{{ a.start_hour }}</td>
-                <td>{{ a.end_hour }}</td>
-                <td>{{ a.get_visit_type_display }}</td>
-                <td>{{ a.remained_capacity }}</td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:1.5rem;">ظرفیتی تنظیم نشده است.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <h3>📋 ظرفیت فعلی</h3>
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>تاریخ</th><th>روز</th><th>شروع</th><th>پایان</th><th>نوع</th><th>ظرفیت</th></tr></thead>
+                <tbody>
+                    {% for a in availabilities %}
+                    <tr>
+                        <td>{{ a.date|to_shamsi_date }}</td>
+                        <td>{{ a.get_week_day_display|weekday_persian }}</td>
+                        <td>{{ a.start_hour }}</td>
+                        <td>{{ a.end_hour }}</td>
+                        <td>{{ a.get_visit_type_display }}</td>
+                        <td>{{ a.remained_capacity }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="hide-desktop">
+        {% for a in availabilities %}
+        <div class="timing-card">
+            <div class="timing-info">
+                <strong>{{ a.date|to_shamsi_date }} — {{ a.get_week_day_display|weekday_persian }}</strong>
+                <span>{{ a.start_hour }} — {{ a.end_hour }} · {{ a.get_visit_type_display }}</span>
+            </div>
+            <span class="capacity-badge">{{ a.remained_capacity }}</span>
+        </div>
+        {% endfor %}
+    </div>
 </div>
+{% endif %}
 
 <style>
-.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
+/* ============================================================
+   Doctor Availability
+   ============================================================ */
+.form-hint { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
+.form-actions { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+
+.timing-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+}
+.timing-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.capacity-badge {
+    padding: 0.2rem 0.75rem;
+    background: #e8f4fd;
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
 </style>
 {% endblock %}

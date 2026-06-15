@@ -1,83 +1,72 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}مدیریت زمان‌بندی — پزشک{% endblock %}
+{% block title %}برنامه هفتگی — داشبورد پزشک{% endblock %}
 
 {% block content %}
 <div class="card">
-    <h2>⏰ مدیریت زمان‌بندی هفتگی</h2>
-    <p style="color:var(--text-light);font-size:0.85rem;margin-bottom:1rem;">
-        زمان‌بندی هفتگی خود را تعیین کنید. پس از ذخیره، نوبت‌های خودکار برای ۲ هفته آینده ایجاد می‌شوند.
+    <h2>🕐 برنامه هفتگی مطب</h2>
+    <p class="form-hint">
+        ℹ️ برنامه هفتگی شما توسط مدیریت تعریف می‌شود. برای تغییر برنامه با مدیریت تماس بگیرید.
     </p>
-    <form method="post" style="max-width: 500px; margin-bottom: 2rem;">
-        {% csrf_token %}
-
-        <label for="id_dr_specialist">تخصص پزشک</label>
-        {{ form.dr_specialist }}
-        {% if form.dr_specialist.errors %}<p class="field-error">{{ form.dr_specialist.errors.0 }}</p>{% endif %}
-
-        <label for="id_week_day">روز هفته</label>
-        {{ form.week_day }}
-        {% if form.week_day.errors %}<p class="field-error">{{ form.week_day.errors.0 }}</p>{% endif %}
-
-        <label for="id_start_hour">ساعت شروع</label>
-        {{ form.start_hour }}
-        {% if form.start_hour.errors %}<p class="field-error">{{ form.start_hour.errors.0 }}</p>{% endif %}
-
-        <label for="id_end_hour">ساعت پایان</label>
-        {{ form.end_hour }}
-        {% if form.end_hour.errors %}<p class="field-error">{{ form.end_hour.errors.0 }}</p>{% endif %}
-
-        <label style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; cursor: pointer;">
-            {{ form.is_used }} <span>فعال</span>
-        </label>
-        {% if form.is_used.errors %}<p class="field-error">{{ form.is_used.errors.0 }}</p>{% endif %}
-
-        {% if form.non_field_errors %}
-        <div style="color:#e74c3c;margin-bottom:1rem;">
-            {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
-        </div>
-        {% endif %}
-
-        <button type="submit" class="btn btn-primary">ذخیره زمان‌بندی</button>
-    </form>
 </div>
 
+{% if timings %}
 <div class="card">
-    <h2>زمان‌بندی فعلی</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>تخصص / کلینیک</th>
-                <th>روز</th>
-                <th>شروع</th>
-                <th>پایان</th>
-                <th>فعال</th>
-                <th>عملیات</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for t in timings %}
-            <tr>
-                <td>{{ t.dr_specialist }}</td>
-                <td>{{ t.get_week_day_display }}</td>
-                <td>{{ t.start_hour }}</td>
-                <td>{{ t.end_hour }}</td>
-                <td>{% if t.is_used %}<span class="badge badge-success">بله</span>{% else %}<span class="badge badge-danger">خیر</span>{% endif %}</td>
-                <td>
-                    <form method="post" action="{% url 'appointments:delete_timing' t.pk %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از حذف این زمان‌بندی مطمئن هستید؟')">حذف</button>
-                    </form>
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:1.5rem;">زمان‌بندی تنظیم نشده است.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <h3>📋 برنامه هفتگی فعلی</h3>
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>روز هفته</th>
+                        <th>از ساعت</th>
+                        <th>تا ساعت</th>
+                        <th>مدت ویزیت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in timings %}
+                    <tr>
+                        <td>{{ t.week_day|weekday_persian }}</td>
+                        <td>{{ t.start_hour }}</td>
+                        <td>{{ t.end_hour }}</td>
+                        <td>{{ t.visit_duration_minutes|to_persian_digits }} دقیقه</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="hide-desktop">
+        {% for t in timings %}
+        <div class="timing-card">
+            <div class="timing-info">
+                <strong>{{ t.week_day|weekday_persian }}</strong>
+                <span>{{ t.start_hour }} — {{ t.end_hour }}</span>
+                <span>مدت ویزیت: {{ t.visit_duration_minutes|to_persian_digits }} دقیقه</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
 </div>
+{% else %}
+<div class="card">
+    <p class="empty-msg">برنامه هفتگی‌ای برای شما تعریف نشده است. لطفاً با مدیریت تماس بگیرید.</p>
+</div>
+{% endif %}
 
 <style>
-.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
+.form-hint { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem; }
+.timing-card {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 1rem; border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 0.5rem;
+}
+.timing-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1.5rem; }
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
 </style>
 {% endblock %}

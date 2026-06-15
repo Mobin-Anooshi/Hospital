@@ -1,0 +1,16 @@
+[Unit]
+Description=Hospital Qiyasi Django App
+After=network.target postgresql.service
+
+[Service]
+User=YOUR_USER
+Group=www-data
+WorkingDirectory=/path/to/project/hospital_project
+Environment="PATH=/path/to/venv/bin"
+EnvironmentFile=/path/to/project/hospital_project/.env
+ExecStart=/path/to/venv/bin/gunicorn hospital_project.wsgi:application -c gunicorn_config.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6040 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$FbdFXyQQuQNVsTS19LiNrR$TFBsJqqsT2aTnSCzzeayeQ57zgCTS1N0OObwTX9xLHo=",
+    "last_login": "2026-06-05T09:46:43.986Z",
+    "email": "mobinanooshi2003@email.com",
+    "phone_number": "",
+    "first_name": "",
+    "last_name": "",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": true,
+    "is_superuser": true,
+    "created_at": "2026-06-05T09:12:40.098Z",
+    "updated_at": "2026-06-05T09:12:40.098Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$gNHTAGgqEhXs9Ah7jR0TaY$X45Imx68w6Zz+Z79VY7uZfpFsXhe5ZFBQ4HnwfORvwM=",
+    "last_login": "2026-06-06T10:03:04.586Z",
+    "email": "mobin1@email.com",
+    "phone_number": "09921682373",
+    "first_name": "مبین",
+    "last_name": "انوشی",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-05T09:16:39.213Z",
+    "updated_at": "2026-06-05T09:16:39.213Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$AlFvbsGEfA5SLL7TNtFDUo$ekUk5Dm6OWOHmxS/4jjLAHoj7/0m8E2y4yLbDinAWHo=",
+    "last_login": null,
+    "email": "me.anooshi@gmail.cocom",
+    "phone_number": "",
+    "first_name": "",
+    "last_name": "",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": true,
+    "is_superuser": true,
+    "created_at": "2026-06-06T10:07:06.756Z",
+    "updated_at": "2026-06-06T10:07:06.756Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$VknVR801Ixwp447EGgzGfX$R29tdXWg3Cr26S9AWpiU/OMxo1MKygth1ITwJRnwEBc=",
+    "last_login": "2026-06-06T11:19:52.601Z",
+    "email": "a@b.co",
+    "phone_number": "",
+    "first_name": "",
+    "last_name": "",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": true,
+    "is_superuser": true,
+    "created_at": "2026-06-06T10:09:43.951Z",
+    "updated_at": "2026-06-06T10:09:43.951Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$UyyuvmFksqz7woxJInQHXU$fhtiy/Z6bipgX8OGjZaJpWk4QBdaemJ/MGkVtOivj2U=",
+    "last_login": "2026-06-06T12:17:57Z",
+    "email": "ali@email.com",
+    "phone_number": "09125412020",
+    "first_name": "علی",
+    "last_name": "عبادی",
+    "national_id": "",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T11:23:23.698Z",
+    "updated_at": "2026-06-06T13:22:06.910Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$fPYFPsFgPwBEj3TdQxENKW$BN/aLHAWPS5dG6YH3KokaXaSjXwOxNU+VDxQ2jaRb0c=",
+    "last_login": "2026-06-08T19:06:22.113Z",
+    "email": "mobin2@email.com",
+    "phone_number": "09125412020",
+    "first_name": "مبین2",
+    "last_name": "انوشی2",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T14:18:23.553Z",
+    "updated_at": "2026-06-06T14:18:23.828Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$3lG7qx1AetTnxdCZetHYA6$6/06AuTo2Q+IVwGQu6y4e7dfQ0+yam6RyNOy4nYqQhU=",
+    "last_login": null,
+    "email": "doctor1@test.com",
+    "phone_number": "09121234567",
+    "first_name": "علی",
+    "last_name": "احمدی",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T15:14:30.841Z",
+    "updated_at": "2026-06-06T15:14:31.151Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$STP1My7ehLm1qKtd90QF7f$FiKhWPUB3PTETjAm8+Q8dbxflzoneF1rutw5XVCTNKM=",
+    "last_login": null,
+    "email": "doctor2@test.com",
+    "phone_number": "09121234567",
+    "first_name": "مریم",
+    "last_name": "رضایی",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T15:14:31.236Z",
+    "updated_at": "2026-06-06T15:14:31.551Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$IDM6wy1LdbRMR9xBQT0rqq$Dr7Sdrm5Mk7hkrUV9M60D2H1RfJ2umAb+T9urJcM9wo=",
+    "last_login": null,
+    "email": "doctor3@test.com",
+    "phone_number": "09121234567",
+    "first_name": "حسن",
+    "last_name": "محمدی",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T15:14:31.636Z",
+    "updated_at": "2026-06-06T15:14:31.959Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$4PpgzwSFrQUSODvIY8oRfr$KlGcNBUS400RygwJ+1dVOkpapEnsdI38dpiVHjUPf08=",
+    "last_login": null,
+    "email": "patient@test.com",
+    "phone_number": "09120000000",
+    "first_name": "بیمار",
+    "last_name": "نمونه",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T15:14:32.796Z",
+    "updated_at": "2026-06-06T15:14:33.123Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$5rkfpS97UCnKRfO5gVD2oo$4ucMUk4kz2b6TVYpmkoXMJmHvmlO+M0hou2fegBMsoQ=",
+    "last_login": "2026-06-14T17:01:14.050Z",
+    "email": "mobin3@email.com",
+    "phone_number": "09921682373",
+    "first_name": "مبین",
+    "last_name": "انوشی",
+    "national_id": "4271594555",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-06T15:29:59.013Z",
+    "updated_at": "2026-06-08T19:07:35.124Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$j4Q0IW7vq3iB7fmdx8Ud1d$ctCnTSnzHWHQRuUgaUd3u4ZsUDvOoW640VV60y9afnc=",
+    "last_login": "2026-06-08T12:56:33.863Z",
+    "email": "mobin4@email.com",
+    "phone_number": "09921682373",
+    "first_name": "مبین",
+    "last_name": "انوشی",
+    "national_id": "",
+    "gender": "",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-08T12:56:33.812Z",
+    "updated_at": "2026-06-08T12:56:33.813Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$aPbfaxxNXYMlh8sMrkcs7v$xrB7o8OPfmaN+p3tZciuZmVOkrF+WcSvQXkD1Hst50A=",
+    "last_login": "2026-06-10T11:55:10.292Z",
+    "email": "vahdat@qiyasi.local",
+    "phone_number": "09111111111",
+    "first_name": "وحدت",
+    "last_name": "نوری",
+    "national_id": "4271594555",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-08T18:58:17.296Z",
+    "updated_at": "2026-06-08T19:03:01.482Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$SuyIgToShP90wc0790bSUI$EwnmeLU8xZccKDyefka3FKbkidRm9eyWtMk4fmTKaiA=",
+    "last_login": "2026-06-13T18:28:45.247Z",
+    "email": "mobin@email.com",
+    "phone_number": "",
+    "first_name": "مبین",
+    "last_name": "انوشی",
+    "national_id": "۴۲۷۱۵۹۴۵۵۵",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": true,
+    "is_superuser": true,
+    "created_at": "2026-06-08T19:05:21.678Z",
+    "updated_at": "2026-06-09T07:26:32.488Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$6gv6x9kEqkI0rxFqeL2UbG$BCR2Vtxx0/a/43Qm73qblLKjmLCWsTspCpHjdOieAb4=",
+    "last_login": "2026-06-13T16:06:42.029Z",
+    "email": "mobin@qiyasi.local",
+    "phone_number": "09123456789",
+    "first_name": "مبین",
+    "last_name": "انوشی",
+    "national_id": "4284332813",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-10T11:57:17.274Z",
+    "updated_at": "2026-06-10T12:20:55.269Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HJETZ01U2aGDTlk2gY7Pa5$fQP6j6+p2PhkiFb3t9IW9FU9hbZyY7pbWV/vhJgUHOc=",
+    "last_login": "2026-06-14T06:02:57.293Z",
+    "email": "kalantari@qiyasi.local",
+    "phone_number": "09125888888",
+    "first_name": "ابوذر",
+    "last_name": "کلانتری",
+    "national_id": "4284332813",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-13T08:55:17.149Z",
+    "updated_at": "2026-06-13T08:55:54.235Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$HgdhhqbBdkoBBtKu3aZC9Y$orTcZlOk6LM7Yk76EUvLr1rJUum6LGZzcwA+xUj8rq4=",
+    "last_login": "2026-06-14T16:00:05.217Z",
+    "email": "aboozar@qiyasi.local",
+    "phone_number": "09126410648",
+    "first_name": "ابوذر",
+    "last_name": "کلانتری",
+    "national_id": "4284332813",
+    "gender": "MALE",
+    "profile_image_url": "",
+    "user_type": "NORMAL",
+    "is_active": true,
+    "is_staff": false,
+    "is_superuser": false,
+    "created_at": "2026-06-14T15:59:34.796Z",
+    "updated_at": "2026-06-14T16:03:20.100Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.verification",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "vahdat@qiyasi.local"
+    ],
+    "code": "1111",
+    "is_verified": true,
+    "verification_type": "PHONE",
+    "extra_data": {},
+    "expires_at": "2026-06-08T19:08:17.312Z",
+    "created_at": "2026-06-08T18:58:17.312Z",
+    "updated_at": "2026-06-08T18:59:28.112Z"
+  }
+},
+{
+  "model": "accounts.verification",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "code": "1111",
+    "is_verified": true,
+    "verification_type": "PHONE",
+    "extra_data": {},
+    "expires_at": "2026-06-10T12:07:17.293Z",
+    "created_at": "2026-06-10T11:57:17.294Z",
+    "updated_at": "2026-06-10T11:57:20.221Z"
+  }
+},
+{
+  "model": "accounts.verification",
+  "pk": 3,
+  "fields": {
+    "user": [
+      "kalantari@qiyasi.local"
+    ],
+    "code": "1111",
+    "is_verified": true,
+    "verification_type": "PHONE",
+    "extra_data": {},
+    "expires_at": "2026-06-13T09:05:17.174Z",
+    "created_at": "2026-06-13T08:55:17.174Z",
+    "updated_at": "2026-06-13T08:55:21.652Z"
+  }
+},
+{
+  "model": "accounts.verification",
+  "pk": 4,
+  "fields": {
+    "user": [
+      "aboozar@qiyasi.local"
+    ],
+    "code": "1111",
+    "is_verified": true,
+    "verification_type": "PHONE",
+    "extra_data": {},
+    "expires_at": "2026-06-14T16:09:34.828Z",
+    "created_at": "2026-06-14T15:59:34.828Z",
+    "updated_at": "2026-06-14T15:59:41.970Z"
+  }
+},
+{
+  "model": "hospital.address",
+  "pk": "191db48a-314e-48af-8686-6b9f30407b8e",
+  "fields": {
+    "created_at": "2026-06-06T11:21:36.908Z",
+    "updated_at": "2026-06-06T11:21:36.908Z",
+    "street": "صفا",
+    "city": "زنجان",
+    "state": "زنجان",
+    "postal_code": "۴۲۰۳۴۶۰۰۱",
+    "country": "ایران",
+    "detail": "خصوصی",
+    "latitude": null,
+    "longitude": null
+  }
+},
+{
+  "model": "hospital.address",
+  "pk": "ab333f45-48d6-423b-84da-67254cd860ad",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.724Z",
+    "updated_at": "2026-06-06T15:14:30.724Z",
+    "street": "خیابان نمونه",
+    "city": "تهران",
+    "state": "تهران",
+    "postal_code": "1234567890",
+    "country": "ایران",
+    "detail": "پلاک ۱",
+    "latitude": null,
+    "longitude": null
+  }
+},
+{
+  "model": "hospital.address",
+  "pk": "eff7c6dd-dcad-471e-b094-91338c13a4d1",
+  "fields": {
+    "created_at": "2026-06-06T13:14:57.480Z",
+    "updated_at": "2026-06-06T13:14:57.480Z",
+    "street": "",
+    "city": "تهران",
+    "state": "تهران",
+    "postal_code": "",
+    "country": "ایران",
+    "detail": "",
+    "latitude": null,
+    "longitude": null
+  }
+},
+{
+  "model": "hospital.hospital",
+  "pk": "2ad327cc-055a-4b4b-b0a5-3125776ef87a",
+  "fields": {
+    "created_at": "2026-06-06T13:14:57.506Z",
+    "updated_at": "2026-06-06T13:14:57.506Z",
+    "title": "بیمارستان قیاسی",
+    "visit_reserve_fee": "0.00",
+    "logo_url": "",
+    "domain_url": "",
+    "address": "eff7c6dd-dcad-471e-b094-91338c13a4d1",
+    "website": "",
+    "phone_number": ""
+  }
+},
+{
+  "model": "hospital.hospital",
+  "pk": "822edb9e-5874-4f31-966f-3da58c3d5e12",
+  "fields": {
+    "created_at": "2026-06-06T11:21:36.944Z",
+    "updated_at": "2026-06-06T11:21:36.944Z",
+    "title": "شفیعه",
+    "visit_reserve_fee": "200000.00",
+    "logo_url": "",
+    "domain_url": "",
+    "address": "191db48a-314e-48af-8686-6b9f30407b8e",
+    "website": "",
+    "phone_number": "۰۲۴۳۳۵۴۲۵۶۵"
+  }
+},
+{
+  "model": "appointments.specialist",
+  "pk": "1c8fa0bf-c6a5-4342-aca8-db10dc1288f3",
+  "fields": {
+    "created_at": "2026-06-06T14:18:04.463Z",
+    "updated_at": "2026-06-06T14:18:04.463Z",
+    "speciality": "جراحی"
+  }
+},
+{
+  "model": "appointments.specialist",
+  "pk": "36f18256-c130-40cf-85b8-56ef7e013ae8",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.760Z",
+    "updated_at": "2026-06-06T15:14:30.760Z",
+    "speciality": "پوست و مو"
+  }
+},
+{
+  "model": "appointments.specialist",
+  "pk": "60c9897d-0c25-49e8-b9fd-f97ae1aa7683",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.792Z",
+    "updated_at": "2026-06-06T15:14:30.792Z",
+    "speciality": "اطفال"
+  }
+},
+{
+  "model": "appointments.specialist",
+  "pk": "cda5e858-3c70-49ad-836b-a283d47cb754",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.776Z",
+    "updated_at": "2026-06-06T15:14:30.776Z",
+    "speciality": "داخلی"
+  }
+},
+{
+  "model": "appointments.specialist",
+  "pk": "ebd9e116-c961-4624-a963-d70ec0c44e08",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.743Z",
+    "updated_at": "2026-06-06T15:14:30.743Z",
+    "speciality": "قلب و عروق"
+  }
+},
+{
+  "model": "appointments.clinic",
+  "pk": "054448ba-979e-4425-8abe-0d4a87cf9aa0",
+  "fields": {
+    "created_at": "2026-06-06T11:22:01.237Z",
+    "updated_at": "2026-06-06T11:22:01.237Z",
+    "title": "عزیزی",
+    "hospital": "822edb9e-5874-4f31-966f-3da58c3d5e12"
+  }
+},
+{
+  "model": "appointments.clinic",
+  "pk": "5bd8f2bc-08e9-4ec9-8c6f-90bba0a9fbe6",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.825Z",
+    "updated_at": "2026-06-06T15:14:30.825Z",
+    "title": "کلینیک ۲",
+    "hospital": "2ad327cc-055a-4b4b-b0a5-3125776ef87a"
+  }
+},
+{
+  "model": "appointments.clinic",
+  "pk": "63c0092c-7792-4437-8a62-7c5d44f18ea7",
+  "fields": {
+    "created_at": "2026-06-06T15:14:30.809Z",
+    "updated_at": "2026-06-06T15:14:30.809Z",
+    "title": "کلینیک ۱",
+    "hospital": "2ad327cc-055a-4b4b-b0a5-3125776ef87a"
+  }
+},
+{
+  "model": "appointments.specialistclinic",
+  "pk": "4fba94ae-c2aa-4aa2-a728-28b40d89eb35",
+  "fields": {
+    "created_at": "2026-06-06T15:14:31.201Z",
+    "updated_at": "2026-06-06T15:14:31.201Z",
+    "specialist": "ebd9e116-c961-4624-a963-d70ec0c44e08",
+    "clinic": "63c0092c-7792-4437-8a62-7c5d44f18ea7"
+  }
+},
+{
+  "model": "appointments.specialistclinic",
+  "pk": "973ace4c-155c-45d5-ad11-acfdd3aa77cd",
+  "fields": {
+    "created_at": "2026-06-06T15:29:59.373Z",
+    "updated_at": "2026-06-06T15:29:59.373Z",
+    "specialist": "60c9897d-0c25-49e8-b9fd-f97ae1aa7683",
+    "clinic": "63c0092c-7792-4437-8a62-7c5d44f18ea7"
+  }
+},
+{
+  "model": "appointments.specialistclinic",
+  "pk": "eb101816-89cb-413d-9502-133e46a1abad",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.012Z",
+    "updated_at": "2026-06-06T15:14:32.012Z",
+    "specialist": "cda5e858-3c70-49ad-836b-a283d47cb754",
+    "clinic": "5bd8f2bc-08e9-4ec9-8c6f-90bba0a9fbe6"
+  }
+},
+{
+  "model": "appointments.specialistclinic",
+  "pk": "f1285695-34fa-4755-9a0d-563a03893a73",
+  "fields": {
+    "created_at": "2026-06-06T14:18:23.873Z",
+    "updated_at": "2026-06-06T14:18:23.873Z",
+    "specialist": "1c8fa0bf-c6a5-4342-aca8-db10dc1288f3",
+    "clinic": "054448ba-979e-4425-8abe-0d4a87cf9aa0"
+  }
+},
+{
+  "model": "appointments.specialistclinic",
+  "pk": "f3a25df0-8a1f-4c67-bc84-d38d4060a51d",
+  "fields": {
+    "created_at": "2026-06-06T15:14:31.594Z",
+    "updated_at": "2026-06-06T15:14:31.594Z",
+    "specialist": "36f18256-c130-40cf-85b8-56ef7e013ae8",
+    "clinic": "63c0092c-7792-4437-8a62-7c5d44f18ea7"
+  }
+},
+{
+  "model": "appointments.drspecialist",
+  "pk": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+  "fields": {
+    "created_at": "2026-06-06T15:29:59.389Z",
+    "updated_at": "2026-06-06T15:29:59.389Z",
+    "doctor": [
+      "mobin3@email.com"
+    ],
+    "specialist_clinic": "973ace4c-155c-45d5-ad11-acfdd3aa77cd",
+    "average_rate": 0.0,
+    "rate_count": 0,
+    "rate_sum": 0,
+    "comment_count": 0,
+    "visit_length": 15
+  }
+},
+{
+  "model": "appointments.drspecialist",
+  "pk": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.029Z",
+    "updated_at": "2026-06-06T15:14:32.029Z",
+    "doctor": [
+      "doctor3@test.com"
+    ],
+    "specialist_clinic": "eb101816-89cb-413d-9502-133e46a1abad",
+    "average_rate": 0.0,
+    "rate_count": 0,
+    "rate_sum": 0,
+    "comment_count": 0,
+    "visit_length": 15
+  }
+},
+{
+  "model": "appointments.drspecialist",
+  "pk": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+  "fields": {
+    "created_at": "2026-06-06T15:14:31.619Z",
+    "updated_at": "2026-06-06T15:14:31.619Z",
+    "doctor": [
+      "doctor2@test.com"
+    ],
+    "specialist_clinic": "f3a25df0-8a1f-4c67-bc84-d38d4060a51d",
+    "average_rate": 0.0,
+    "rate_count": 0,
+    "rate_sum": 0,
+    "comment_count": 0,
+    "visit_length": 15
+  }
+},
+{
+  "model": "appointments.drspecialist",
+  "pk": "aecb1607-5665-4f31-93c9-e540c92b2459",
+  "fields": {
+    "created_at": "2026-06-06T14:18:23.899Z",
+    "updated_at": "2026-06-06T14:18:23.899Z",
+    "doctor": [
+      "mobin2@email.com"
+    ],
+    "specialist_clinic": "f1285695-34fa-4755-9a0d-563a03893a73",
+    "average_rate": 0.0,
+    "rate_count": 0,
+    "rate_sum": 0,
+    "comment_count": 0,
+    "visit_length": 15
+  }
+},
+{
+  "model": "appointments.drspecialist",
+  "pk": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+  "fields": {
+    "created_at": "2026-06-06T15:14:31.219Z",
+    "updated_at": "2026-06-06T15:14:31.219Z",
+    "doctor": [
+      "doctor1@test.com"
+    ],
+    "specialist_clinic": "4fba94ae-c2aa-4aa2-a728-28b40d89eb35",
+    "average_rate": 0.0,
+    "rate_count": 0,
+    "rate_sum": 0,
+    "comment_count": 0,
+    "visit_length": 15
+  }
+},
+{
+  "model": "appointments.dravailability",
+  "pk": "04dd04fb-1391-4936-94e4-fbe7279a9232",
+  "fields": {
+    "created_at": "2026-06-06T14:19:37.107Z",
+    "updated_at": "2026-06-06T14:19:37.107Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "date": "2026-06-13",
+    "week_day": "SATURDAY",
+    "start_hour": "9",
+    "end_hour": "17",
+    "remained_capacity": 4,
+    "visit_type": "PHYSICAL"
+  }
+},
+{
+  "model": "appointments.dravailability",
+  "pk": "1516976f-e79d-43df-9949-41c0b2a3ba20",
+  "fields": {
+    "created_at": "2026-06-06T15:31:21.379Z",
+    "updated_at": "2026-06-06T15:31:21.379Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "date": "2026-06-06",
+    "week_day": "SATURDAY",
+    "start_hour": "9",
+    "end_hour": "17",
+    "remained_capacity": 10,
+    "visit_type": "PHYSICAL"
+  }
+},
+{
+  "model": "appointments.dravailability",
+  "pk": "1ae7c497-aeac-4bb2-90a6-0c28b2dec4c6",
+  "fields": {
+    "created_at": "2026-06-08T06:38:04.785Z",
+    "updated_at": "2026-06-08T06:38:04.785Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "date": "2026-06-08",
+    "week_day": "MONDAY",
+    "start_hour": "10",
+    "end_hour": "16",
+    "remained_capacity": 4,
+    "visit_type": "PHYSICAL"
+  }
+},
+{
+  "model": "appointments.dravailability",
+  "pk": "30b32a4a-dd98-4dcc-96df-dcc444d95f49",
+  "fields": {
+    "created_at": "2026-06-08T06:33:19.038Z",
+    "updated_at": "2026-06-08T06:33:19.038Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "date": "2026-06-08",
+    "week_day": "MONDAY",
+    "start_hour": "9",
+    "end_hour": "17",
+    "remained_capacity": 0,
+    "visit_type": "PHYSICAL"
+  }
+},
+{
+  "model": "appointments.dravailability",
+  "pk": "9b037fd1-fe59-4045-94d3-05b8ec7bb7ed",
+  "fields": {
+    "created_at": "2026-06-08T19:10:11.901Z",
+    "updated_at": "2026-06-08T19:10:11.901Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "date": "2026-06-09",
+    "week_day": "TUESDAY",
+    "start_hour": "9",
+    "end_hour": "13",
+    "remained_capacity": 3,
+    "visit_type": "PHYSICAL"
+  }
+},
+{
+  "model": "appointments.dravailability",
+  "pk": "b3a35327-3910-4b21-9b56-4e67bb03726a",
+  "fields": {
+    "created_at": "2026-06-13T16:09:20.639Z",
+    "updated_at": "2026-06-13T16:09:20.639Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "date": "2026-06-13",
+    "week_day": "SATURDAY",
+    "start_hour": "8",
+    "end_hour": "22",
+    "remained_capacity": 20,
+    "visit_type": "PHYSICAL"
+  }
+},
+{
+  "model": "appointments.drtiming",
+  "pk": "94411c0c-5ab4-454b-b8c0-4f03543baca4",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.286Z",
+    "updated_at": "2026-06-14T10:13:12.593Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "week_day": "SATURDAY",
+    "start_hour": "08:00",
+    "end_hour": "10:00",
+    "visit_duration_minutes": 15,
+    "weeks_ahead": 2,
+    "last_generated_date": "2026-06-27",
+    "timeslots_created": true,
+    "is_used": true
+  }
+},
+{
+  "model": "appointments.drtiming",
+  "pk": "db6b627d-307f-4180-920a-9bbb6670b6fc",
+  "fields": {
+    "created_at": "2026-06-06T14:19:09.073Z",
+    "updated_at": "2026-06-06T14:19:09.073Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "week_day": "SATURDAY",
+    "start_hour": "9",
+    "end_hour": "17",
+    "visit_duration_minutes": 15,
+    "weeks_ahead": 2,
+    "last_generated_date": "2026-06-27",
+    "timeslots_created": true,
+    "is_used": true
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0030d902-58da-487b-bb97-d5fe7d0dc3d3",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.077Z",
+    "updated_at": "2026-06-13T17:07:55.077Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "16:17:00",
+    "end_hour": "17:03:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "00645b60-2647-493d-b603-960d15de07bf",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.051Z",
+    "updated_at": "2026-06-13T17:07:55.051Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "15:31:00",
+    "end_hour": "16:17:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "00e51457-6c2f-4469-ada1-5be1753a3e4a",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.424Z",
+    "updated_at": "2026-06-06T15:14:32.424Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-11",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "01aeef39-882f-4f0e-94be-a5f0e852d129",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.606Z",
+    "updated_at": "2026-06-13T17:07:54.606Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "15:31:00",
+    "end_hour": "16:17:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "030ff3c1-f4e3-45ea-8545-98437bc6080b",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.125Z",
+    "updated_at": "2026-06-13T17:07:55.125Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:35:00",
+    "end_hour": "19:21:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0321cb97-7d2a-45fb-9249-5a84827775f7",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.653Z",
+    "updated_at": "2026-06-14T10:13:13.653Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:15:00",
+    "end_hour": "15:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "052ed984-5ef7-4003-a847-0f7df7814568",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.490Z",
+    "updated_at": "2026-06-06T15:14:32.490Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-12",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "070ad0de-4bee-44c2-a198-ed29a126b7da",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.568Z",
+    "updated_at": "2026-06-06T15:14:32.568Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-07",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0763d454-f108-47d6-9647-d46d88de39ef",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.553Z",
+    "updated_at": "2026-06-14T10:13:13.553Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:00:00",
+    "end_hour": "14:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0768ad5f-e674-4748-9317-21de2f33c72c",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.826Z",
+    "updated_at": "2026-06-14T10:13:12.826Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:30:00",
+    "end_hour": "11:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "096b8394-dc8c-4c90-a3cb-7a61197f7cfe",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.407Z",
+    "updated_at": "2026-06-14T10:13:13.407Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:00:00",
+    "end_hour": "12:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0a1ec0a9-fa40-4c04-b01f-6a2dda01c741",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.863Z",
+    "updated_at": "2026-06-13T18:19:02.833Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "22:53:00",
+    "end_hour": "23:40:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "RESERVED",
+    "patient_name": "۲۲",
+    "patient_phone_number": "۲۲۲",
+    "patient_identity": "۲۲",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0ac1badc-92d8-4814-b9f0-3a15a048d413",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.627Z",
+    "updated_at": "2026-06-13T17:08:33.627Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:16:00",
+    "end_hour": "15:03:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0ac330e5-c6d9-42fc-a899-a0247d25865a",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.257Z",
+    "updated_at": "2026-06-06T15:14:32.257Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-13",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0ac8ba33-6109-4b53-8447-ebd54d65fcf3",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.933Z",
+    "updated_at": "2026-06-13T17:08:33.933Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:34:00",
+    "end_hour": "10:21:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "0c2b6129-eb6f-40a2-aa07-3bbc6112a0ea",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.107Z",
+    "updated_at": "2026-06-06T15:14:32.107Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-08",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1030b49d-2118-48df-8a61-18d500e229ef",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.619Z",
+    "updated_at": "2026-06-08T19:02:08.842Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": [
+      "vahdat@qiyasi.local"
+    ],
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-09",
+    "status": "RESERVED",
+    "patient_name": "وحدت",
+    "patient_phone_number": "۰۹۲۱۵۲۳۶۵۲۱",
+    "patient_identity": "۴۲۷۱۵۹۴۵۸۸",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "10676ead-048e-4125-ae89-5a5a2473b4e7",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.101Z",
+    "updated_at": "2026-06-14T10:13:13.101Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:30:00",
+    "end_hour": "15:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "12f6ba95-c807-4dad-b050-e8be844b1cf8",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.522Z",
+    "updated_at": "2026-06-14T10:11:49.522Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:30:00",
+    "end_hour": "09:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "13a8c5c7-7d73-42ee-af2a-97d97cfe0cb8",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.273Z",
+    "updated_at": "2026-06-06T15:14:32.274Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-13",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "13aef3c9-dc84-4a15-a65e-af756e4c8aed",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.056Z",
+    "updated_at": "2026-06-06T15:14:32.056Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-07",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "15065a02-1a30-48ae-8d19-f291c6fabcba",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.584Z",
+    "updated_at": "2026-06-06T15:14:32.584Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-08",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "15348f58-99dd-4e7d-b194-8a92fd1b549d",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.682Z",
+    "updated_at": "2026-06-13T17:07:54.682Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:49:00",
+    "end_hour": "18:35:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1543dc33-2438-49a0-90f1-eab4ec6c6b7a",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.321Z",
+    "updated_at": "2026-06-13T17:08:34.321Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "22:53:00",
+    "end_hour": "23:40:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "159d707c-8f97-439d-b4fa-928ed5873e39",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.146Z",
+    "updated_at": "2026-06-13T17:08:34.146Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "16:37:00",
+    "end_hour": "17:24:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "160b199e-9dcb-4dd5-a557-a1f1ebd53f52",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.637Z",
+    "updated_at": "2026-06-14T06:06:17.637Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:45:00",
+    "end_hour": "15:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "169a1b6d-0ad0-4731-a48a-83e7d1266816",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.397Z",
+    "updated_at": "2026-06-13T18:12:48.103Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "08:37:00",
+    "end_hour": "09:23:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "CANCEL_BY_DOCTOR",
+    "patient_name": "مهدی",
+    "patient_phone_number": "۰۹۱۲۷۴۳۴۹۱۳",
+    "patient_identity": "۴۲۷۱۵۹۴۵۵۵",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "184b2711-358e-459c-978a-1f696e161c0d",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.673Z",
+    "updated_at": "2026-06-14T10:13:12.673Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:30:00",
+    "end_hour": "09:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1a40fd2d-32c4-4beb-814e-d3d5a44dc181",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.487Z",
+    "updated_at": "2026-06-13T17:08:33.487Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:34:00",
+    "end_hour": "10:21:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1a6bd9b3-752d-4728-bb37-2612a2d1339b",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.833Z",
+    "updated_at": "2026-06-13T18:16:45.023Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "23:11:00",
+    "end_hour": "23:57:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "RESERVED",
+    "patient_name": "۳۴۳۴",
+    "patient_phone_number": "۳۳۲",
+    "patient_identity": "۳۳",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1acd9694-0a41-4a9f-a24c-99db980328cc",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.936Z",
+    "updated_at": "2026-06-14T10:13:12.936Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:00:00",
+    "end_hour": "13:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1b2f5795-f571-4ee1-b510-4b35875afa2f",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.462Z",
+    "updated_at": "2026-06-06T15:14:32.462Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-12",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1d72f694-f762-4290-8a81-422a6ccb6514",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.303Z",
+    "updated_at": "2026-06-14T10:11:49.303Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:15:00",
+    "end_hour": "08:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1ee18482-75f0-47f1-97e4-05d06fb09186",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.152Z",
+    "updated_at": "2026-06-14T10:13:13.152Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:15:00",
+    "end_hour": "16:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1f824080-4151-4bca-81d7-d1abd0fc6b6e",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.207Z",
+    "updated_at": "2026-06-06T15:14:32.207Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-11",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "1fedd1bb-43ee-410f-b622-865c756e24c7",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.689Z",
+    "updated_at": "2026-06-13T17:08:33.689Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "16:37:00",
+    "end_hour": "17:24:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "21af4be6-b121-4bd3-9833-86e8b6c1dcc2",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.069Z",
+    "updated_at": "2026-06-14T10:13:13.069Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:00:00",
+    "end_hour": "15:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "21d2b442-d465-46e6-aeda-feb5a511afbf",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.187Z",
+    "updated_at": "2026-06-13T17:08:34.187Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:11:00",
+    "end_hour": "18:58:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "21f52695-be04-4519-8f43-32119a082a20",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.763Z",
+    "updated_at": "2026-06-06T15:14:32.763Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-13",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "28edc2f2-596b-4b9a-b40e-8864ba3974b9",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.550Z",
+    "updated_at": "2026-06-06T15:28:08.199Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": [
+      "a@b.co"
+    ],
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-07",
+    "status": "RESERVED",
+    "patient_name": "علی",
+    "patient_phone_number": "۰۹۱۲۵۲۵۲۵۲۵",
+    "patient_identity": "۴۲۷۱۵۹۴۸۸۸",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "29b45510-f999-4112-ab9c-b4dd73d1a9a2",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.678Z",
+    "updated_at": "2026-06-14T06:06:17.678Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:30:00",
+    "end_hour": "13:45:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "2a96f2e8-316d-44a1-a951-58346e40f6d9",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.844Z",
+    "updated_at": "2026-06-14T10:13:12.844Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:45:00",
+    "end_hour": "12:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "2d45d6b6-2247-4033-b087-262246b287ca",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.464Z",
+    "updated_at": "2026-06-13T17:07:54.464Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "10:09:00",
+    "end_hour": "10:55:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "2e07a3c6-432c-4d09-b5dd-971a97a4545c",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.408Z",
+    "updated_at": "2026-06-13T18:20:32.408Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:00:00",
+    "end_hour": "18:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "2fa8f61a-0f00-4dde-a997-45d7734ffca6",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.739Z",
+    "updated_at": "2026-06-14T10:13:12.739Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:30:00",
+    "end_hour": "10:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "2fbc42b8-055a-467b-8979-9f7bb52091ea",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.229Z",
+    "updated_at": "2026-06-13T17:08:34.229Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "19:45:00",
+    "end_hour": "20:32:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3275dc78-d927-4bbd-8bf5-5bb71ace2f0d",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.169Z",
+    "updated_at": "2026-06-14T10:13:13.169Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:30:00",
+    "end_hour": "16:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "335f76ba-2bb0-45f2-9144-ee998c48c4c0",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.573Z",
+    "updated_at": "2026-06-13T17:07:54.573Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:59:00",
+    "end_hour": "14:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "347ece4d-cb90-4e00-8106-f7e16c4bceae",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.109Z",
+    "updated_at": "2026-06-13T17:07:55.109Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:49:00",
+    "end_hour": "18:35:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "35aa8ce2-8466-4901-b35e-4acd94f17176",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.554Z",
+    "updated_at": "2026-06-13T17:08:33.554Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "11:55:00",
+    "end_hour": "12:42:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "36b92015-f282-4f82-8ec2-84f2c2c53409",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.446Z",
+    "updated_at": "2026-06-06T15:14:32.446Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-11",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "385b68cb-1983-450a-a180-49879dd31934",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.255Z",
+    "updated_at": "2026-06-13T17:08:34.255Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "20:32:00",
+    "end_hour": "21:19:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3baaa285-37fa-4b35-bc20-69ce5c195eac",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.585Z",
+    "updated_at": "2026-06-13T17:08:33.585Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "12:42:00",
+    "end_hour": "13:29:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3beffab5-e5f8-4bfe-b944-5ec2f05eb342",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.547Z",
+    "updated_at": "2026-06-13T17:07:54.547Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:13:00",
+    "end_hour": "13:59:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3c12cc02-9a23-45b7-85fa-a1949d0c2612",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.308Z",
+    "updated_at": "2026-06-13T18:20:59.009Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "16:00:00",
+    "end_hour": "16:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "RESERVED",
+    "patient_name": "مبیننن",
+    "patient_phone_number": "۲۳۱۲۳۱",
+    "patient_identity": "4271594555",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3c507916-c9d8-4b4d-93b1-0406d9ab7a91",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.119Z",
+    "updated_at": "2026-06-14T10:13:13.119Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:45:00",
+    "end_hour": "16:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3f04a2ed-1556-4522-bdb5-0ec29e990084",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.005Z",
+    "updated_at": "2026-06-13T17:08:34.005Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "11:55:00",
+    "end_hour": "12:42:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "3fb379e7-074b-44b2-b010-b9cd65b1062d",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.627Z",
+    "updated_at": "2026-06-14T06:06:17.627Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:30:00",
+    "end_hour": "14:45:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "412a0e7f-8f3d-4bcb-bca9-e82ee4fa05d2",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.473Z",
+    "updated_at": "2026-06-14T10:11:49.473Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:45:00",
+    "end_hour": "09:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "423dc778-1abe-43c3-9f22-86e55049024c",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.723Z",
+    "updated_at": "2026-06-14T10:13:12.723Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:15:00",
+    "end_hour": "10:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "42bd31cf-c30e-4cbc-a371-674c09701a2a",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.553Z",
+    "updated_at": "2026-06-14T06:06:17.553Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:00:00",
+    "end_hour": "13:15:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "42be1e9b-8c0b-4fcf-8bf7-f047549b52a0",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.791Z",
+    "updated_at": "2026-06-14T10:13:12.791Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:15:00",
+    "end_hour": "11:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4302876b-7fe2-4343-b9d3-29da40758145",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.719Z",
+    "updated_at": "2026-06-14T10:13:13.719Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:00:00",
+    "end_hour": "16:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4374f7a3-67ad-4ddf-afcc-b3000d02c883",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.989Z",
+    "updated_at": "2026-06-13T17:08:33.989Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "11:08:00",
+    "end_hour": "11:55:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "43d9472f-4a28-4437-a2c9-4576f0aa839a",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.529Z",
+    "updated_at": "2026-06-13T17:08:33.529Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "11:08:00",
+    "end_hour": "11:55:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4450fe68-764f-4d41-870a-baffcb3ef89d",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.523Z",
+    "updated_at": "2026-06-06T15:14:32.523Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-13",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "447d6238-722f-49ad-bec2-b13066fe67f5",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.746Z",
+    "updated_at": "2026-06-06T15:14:32.746Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-12",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "459b494f-2d35-4b56-a2ff-0b6d553a0cbc",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.457Z",
+    "updated_at": "2026-06-14T10:13:13.458Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:45:00",
+    "end_hour": "13:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "46ae5542-3f61-474f-9140-2082e0b50f34",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.946Z",
+    "updated_at": "2026-06-13T17:07:54.946Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "11:41:00",
+    "end_hour": "12:27:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "47c955c2-b243-4499-9df0-f09def00746d",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.268Z",
+    "updated_at": "2026-06-14T10:13:13.268Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "47dada0a-3921-4a3a-8825-3d84e843f6de",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.218Z",
+    "updated_at": "2026-06-14T10:13:13.218Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:15:00",
+    "end_hour": "09:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "48c7dbac-84dc-4d7f-9540-de80858f510f",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.357Z",
+    "updated_at": "2026-06-06T15:14:32.357Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-09",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "490528e4-9802-45d3-a5a6-2d97b25dfec4",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.052Z",
+    "updated_at": "2026-06-14T10:13:13.052Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:45:00",
+    "end_hour": "15:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "49583ecd-a5fd-43b2-b1e8-efcdc3c186a9",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.849Z",
+    "updated_at": "2026-06-13T17:07:54.849Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:37:00",
+    "end_hour": "09:23:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "49de6cda-cbfd-424b-8e02-b16f8bf91dd6",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.540Z",
+    "updated_at": "2026-06-14T10:11:49.540Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:45:00",
+    "end_hour": "10:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4c16bccd-7dba-46de-8afb-87da2f1ba3f7",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.433Z",
+    "updated_at": "2026-06-13T17:10:18.456Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "08:00:00",
+    "end_hour": "08:47:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "VISITED",
+    "patient_name": "مبین انوشی",
+    "patient_phone_number": "۵۴۴۵۴۵۴۵۴۵",
+    "patient_identity": "۴۲۷۱۵۹۴۵۵۵",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4cd7fe04-6809-48a8-b948-2f848baed05e",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.837Z",
+    "updated_at": "2026-06-13T17:08:33.837Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "22:06:00",
+    "end_hour": "22:53:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4cf9d90b-3f98-4dae-a6d1-efe6e377f794",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.240Z",
+    "updated_at": "2026-06-06T15:14:32.240Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-12",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4e611995-7a7e-4124-b932-518753352fbb",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.031Z",
+    "updated_at": "2026-06-13T17:08:34.031Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "12:42:00",
+    "end_hour": "13:29:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4f4c584e-9761-42a9-bb45-6787eff880ad",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.676Z",
+    "updated_at": "2026-06-06T15:14:32.677Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-10",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "4f653807-b890-47dd-adf5-b629b83ed1e2",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.707Z",
+    "updated_at": "2026-06-13T17:07:54.707Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:35:00",
+    "end_hour": "19:21:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "513eac38-8231-4b9b-8362-f12958a15e02",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.729Z",
+    "updated_at": "2026-06-14T06:06:17.729Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:30:00",
+    "end_hour": "14:45:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "51545ead-6079-43dc-835b-399a7054b2e1",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.380Z",
+    "updated_at": "2026-06-14T10:11:49.380Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:15:00",
+    "end_hour": "09:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "52ae42de-bd3e-4b34-9c80-badd62a4d479",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.167Z",
+    "updated_at": "2026-06-13T17:07:55.167Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "20:07:00",
+    "end_hour": "20:53:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "535f5645-fcf4-42c3-8379-ef9de985ecfb",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.904Z",
+    "updated_at": "2026-06-13T17:08:33.904Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:47:00",
+    "end_hour": "09:34:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "53e9e0c8-9aad-4a03-9319-91f99d419fb5",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.157Z",
+    "updated_at": "2026-06-06T15:14:32.157Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-10",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "54d3781d-3e11-4b94-96ca-9a11bfe6a96a",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.567Z",
+    "updated_at": "2026-06-14T06:06:17.567Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:15:00",
+    "end_hour": "13:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "55306c97-9b8c-4dcb-95c2-eeb1fcc44865",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.391Z",
+    "updated_at": "2026-06-14T10:13:13.391Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:45:00",
+    "end_hour": "12:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "56379b60-7231-48eb-ade7-00b42ad39b05",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.424Z",
+    "updated_at": "2026-06-14T10:13:13.424Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:15:00",
+    "end_hour": "12:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "593cfd6e-06d1-4ef3-b372-17c54f46d513",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.987Z",
+    "updated_at": "2026-06-14T10:13:12.987Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:45:00",
+    "end_hour": "14:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "5947587b-9e85-450f-a85d-d732711763af",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.085Z",
+    "updated_at": "2026-06-14T10:13:13.085Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:15:00",
+    "end_hour": "15:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "5a835a89-c7be-4d30-a4f3-f281219be74c",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.335Z",
+    "updated_at": "2026-06-13T18:21:15.505Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "16:30:00",
+    "end_hour": "17:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "RESERVED",
+    "patient_name": "۲۱۳۲۳۱",
+    "patient_phone_number": "۲۳۱۲۳۱۲۱",
+    "patient_identity": "۲۱۳۳۲۱",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "5c8520c1-abd5-4ae8-a15b-fafc3bebba9c",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.019Z",
+    "updated_at": "2026-06-14T10:13:13.019Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:15:00",
+    "end_hour": "14:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "5d050cb1-2cff-451c-be80-bd4eb4a5187b",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.489Z",
+    "updated_at": "2026-06-14T10:11:49.489Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "5ee4e64b-5906-40f3-9468-1eec1fb34b1e",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.337Z",
+    "updated_at": "2026-06-14T10:11:49.337Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:45:00",
+    "end_hour": "09:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "6004a050-7017-43bd-8ec0-0293b98d97ec",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.423Z",
+    "updated_at": "2026-06-14T10:11:49.423Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:45:00",
+    "end_hour": "10:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "61b5c1a8-8840-443b-a66b-a6ff1dc96a77",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.191Z",
+    "updated_at": "2026-06-13T17:07:55.191Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "20:53:00",
+    "end_hour": "21:39:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "64da6bbc-5e73-4a6b-89ff-094199f6850d",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.035Z",
+    "updated_at": "2026-06-13T17:07:55.035Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:45:00",
+    "end_hour": "15:31:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "652101c8-81c2-482b-8a7d-e57d51da9f47",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.340Z",
+    "updated_at": "2026-06-14T10:13:13.340Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:00:00",
+    "end_hour": "11:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "6a1e33b2-e6b0-46f4-83f7-81683e84e3a9",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.657Z",
+    "updated_at": "2026-06-14T10:13:12.657Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:15:00",
+    "end_hour": "09:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "6b5324db-f6f1-49dd-9d06-a18bdea28e5e",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.373Z",
+    "updated_at": "2026-06-14T10:13:13.373Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:30:00",
+    "end_hour": "11:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "70a604ef-7b17-421a-943b-ae165f91a699",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.971Z",
+    "updated_at": "2026-06-13T17:07:54.971Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "12:27:00",
+    "end_hour": "13:13:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "70a7658f-fcf1-4fcf-b6c0-c0000ba006fc",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.643Z",
+    "updated_at": "2026-06-13T17:08:33.643Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "15:03:00",
+    "end_hour": "15:50:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "71962883-20bb-4cb1-8136-a6d86352acd7",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.718Z",
+    "updated_at": "2026-06-14T06:06:17.718Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:15:00",
+    "end_hour": "14:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "729474a2-ea80-4aab-b427-9c76574b409b",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.216Z",
+    "updated_at": "2026-06-13T17:07:55.216Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "21:39:00",
+    "end_hour": "22:25:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "72ea3a4f-71f0-44e9-84f3-4c04921bef3f",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.589Z",
+    "updated_at": "2026-06-13T17:07:54.589Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:45:00",
+    "end_hour": "15:31:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "73911e94-023a-4a04-a23c-8701255f602d",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.705Z",
+    "updated_at": "2026-06-13T17:08:33.705Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:24:00",
+    "end_hour": "18:11:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "75163f18-371f-4a5d-8b7b-4190ab2a8ac5",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.513Z",
+    "updated_at": "2026-06-13T17:08:33.513Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "10:21:00",
+    "end_hour": "11:08:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "751f922d-56ad-46d7-b272-40be336103d1",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.886Z",
+    "updated_at": "2026-06-14T10:13:12.886Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:15:00",
+    "end_hour": "12:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7529b642-68a2-4e6f-b0ab-c970732ddfa1",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.780Z",
+    "updated_at": "2026-06-13T18:12:55.668Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-13",
+    "status": "CANCEL",
+    "patient_name": "علی",
+    "patient_phone_number": "۰۹۹۹۹۹۹۹۹۹۹۹۹۹۹",
+    "patient_identity": "۴۵۵۵۵۵۵۵۵۵۵۵۵۵۵۵",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7639c898-8b94-4e3b-ac1e-9720b8913bd8",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.737Z",
+    "updated_at": "2026-06-13T17:08:33.737Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:58:00",
+    "end_hour": "19:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "77d7bb7c-4c26-4019-bfbc-962f4466982a",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.307Z",
+    "updated_at": "2026-06-14T10:13:13.307Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:30:00",
+    "end_hour": "10:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "78684dde-0368-44d1-985f-18f484036aed",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.090Z",
+    "updated_at": "2026-06-06T15:14:32.090Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-08",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "78a6790b-9b7c-432f-87a3-49ce4a5e6092",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.036Z",
+    "updated_at": "2026-06-14T10:13:13.036Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:30:00",
+    "end_hour": "14:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7b064476-b6cc-4a9f-a957-7a6261c5843f",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.570Z",
+    "updated_at": "2026-06-14T10:13:13.570Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:15:00",
+    "end_hour": "14:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7c33e867-55c3-4c02-90d0-43410bf19a6b",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.627Z",
+    "updated_at": "2026-06-14T10:13:13.627Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:00:00",
+    "end_hour": "15:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7d8416d1-fb65-44fe-a24a-a8ba38595ee5",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.759Z",
+    "updated_at": "2026-06-13T17:07:54.759Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "20:07:00",
+    "end_hour": "20:53:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7daa16ef-815b-4160-b3a5-a0ea73268cef",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.185Z",
+    "updated_at": "2026-06-14T10:13:13.185Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:45:00",
+    "end_hour": "17:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7dd594b9-61ad-441f-a67d-860226f7051e",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.712Z",
+    "updated_at": "2026-06-06T15:14:32.712Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-11",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7e0bff6d-7da0-4637-b451-283eeeba7ba9",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.582Z",
+    "updated_at": "2026-06-14T06:06:17.582Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:30:00",
+    "end_hour": "13:45:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7eae79d1-ada5-47e4-9f67-5052e98de27e",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.757Z",
+    "updated_at": "2026-06-14T10:13:12.757Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:45:00",
+    "end_hour": "11:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7ec8a22d-5116-45eb-96cb-4d3768123c98",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.520Z",
+    "updated_at": "2026-06-14T10:13:13.520Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:30:00",
+    "end_hour": "13:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "7ff7a0bd-971d-405e-807e-f1873329197c",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.481Z",
+    "updated_at": "2026-06-14T10:13:13.481Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:00:00",
+    "end_hour": "13:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "80d167f6-29eb-41b3-8984-5554dfbecde5",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.537Z",
+    "updated_at": "2026-06-14T10:13:13.537Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:45:00",
+    "end_hour": "14:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "82fcdd93-15b7-4af9-b18a-24233b58bb33",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.374Z",
+    "updated_at": "2026-06-06T15:14:32.374Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-09",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "8367c9c0-e7df-4f7d-8b3f-e2d5dbb50a22",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.505Z",
+    "updated_at": "2026-06-14T10:11:49.505Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:15:00",
+    "end_hour": "09:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "83c84237-e136-4780-88cc-842ec74afb09",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.093Z",
+    "updated_at": "2026-06-13T17:07:55.093Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:03:00",
+    "end_hour": "17:49:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "84712b62-d63f-48fc-a771-79625db5017f",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.903Z",
+    "updated_at": "2026-06-14T10:13:12.903Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:30:00",
+    "end_hour": "12:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "84a580c6-89f6-4f2f-8ae4-604b9bac1ef2",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.869Z",
+    "updated_at": "2026-06-14T10:13:12.869Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:00:00",
+    "end_hour": "12:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "860072f8-fe95-451c-9fc5-39489cdd287c",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.812Z",
+    "updated_at": "2026-06-13T17:08:33.812Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "21:19:00",
+    "end_hour": "22:06:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "8c45c220-5e9f-48a9-a5c0-44ed1e143d93",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.324Z",
+    "updated_at": "2026-06-14T10:13:13.324Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:45:00",
+    "end_hour": "11:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9080cc1a-0fd3-40e8-93ba-42d28fc2b1c9",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.673Z",
+    "updated_at": "2026-06-13T17:08:33.673Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "15:50:00",
+    "end_hour": "16:37:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "90a1ef99-7135-4cf4-86d7-77f31cb1a1a2",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.652Z",
+    "updated_at": "2026-06-14T06:06:17.652Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:00:00",
+    "end_hour": "13:15:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "91d0a389-1b5a-4bbf-9eb0-993c9e9e40ef",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.988Z",
+    "updated_at": "2026-06-13T17:07:54.988Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:13:00",
+    "end_hour": "13:59:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "920cdccd-19ea-4c4f-addd-8ce470316684",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.284Z",
+    "updated_at": "2026-06-14T10:13:13.284Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:15:00",
+    "end_hour": "10:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "93cd7257-89f2-422f-8d96-ade18a5496b9",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.013Z",
+    "updated_at": "2026-06-13T17:07:55.013Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:59:00",
+    "end_hour": "14:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9502a172-4302-4f67-b9c5-2440de48a752",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.308Z",
+    "updated_at": "2026-06-06T15:14:32.308Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-07",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "95e14b9f-c1ef-4c23-b01a-1608d6544f48",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.305Z",
+    "updated_at": "2026-06-13T17:08:34.305Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "22:06:00",
+    "end_hour": "22:53:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "977fcd04-1e1e-4a30-9964-f9544bf1bf68",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.817Z",
+    "updated_at": "2026-06-13T17:07:54.817Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "22:25:00",
+    "end_hour": "23:11:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "99b88863-c4b5-4260-a446-ddb4f1e877f9",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.471Z",
+    "updated_at": "2026-06-13T19:48:00.638Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "08:47:00",
+    "end_hour": "09:34:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "VISITED",
+    "patient_name": "مبین انوشی",
+    "patient_phone_number": "۱۱۲۲۱۱۲",
+    "patient_identity": "۱۲۲۱۲۱",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9a44a694-41e7-4dfc-ba7f-e12a04da8265",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.774Z",
+    "updated_at": "2026-06-14T10:13:12.774Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:00:00",
+    "end_hour": "11:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9b43caab-01c3-4ad7-8d62-140e060adbb7",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.432Z",
+    "updated_at": "2026-06-13T18:15:52.739Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": [
+      "kalantari@qiyasi.local"
+    ],
+    "start_hour": "09:23:00",
+    "end_hour": "10:09:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "RESERVED",
+    "patient_name": "مهدی",
+    "patient_phone_number": "۰۹۱۲۷۴۳۴۹۱۳",
+    "patient_identity": "۴۲۷۱۵۹۴۵۵۵",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9b7bdc25-f106-48b5-a33b-d2c50a802c3a",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.056Z",
+    "updated_at": "2026-06-13T17:08:34.056Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:29:00",
+    "end_hour": "14:16:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9c23020f-9599-41bd-a5bd-b36216a945c8",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.761Z",
+    "updated_at": "2026-06-13T17:08:33.761Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "19:45:00",
+    "end_hour": "20:32:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9caec31f-23bb-4611-96a5-d86ac1f83302",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.171Z",
+    "updated_at": "2026-06-13T17:08:34.171Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:24:00",
+    "end_hour": "18:11:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9e55681a-b9f4-4c13-ae27-0233889b778d",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.601Z",
+    "updated_at": "2026-06-08T12:57:23.376Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": [
+      "mobin4@email.com"
+    ],
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-08",
+    "status": "RESERVED",
+    "patient_name": "علی",
+    "patient_phone_number": "۰۹۱۲۲۲۲۲۲۲۲",
+    "patient_identity": "۴۲۴۷۱۰۲۲۲",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "9fadf4cc-e1d9-41db-afac-b64b48af3e96",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.391Z",
+    "updated_at": "2026-06-06T15:14:32.391Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-10",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a27deafa-a3ee-4207-ba1d-70ad1647b973",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.356Z",
+    "updated_at": "2026-06-14T10:13:13.356Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "11:15:00",
+    "end_hour": "11:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a2e8a356-c0a3-4c80-b28f-4c287f06c125",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.640Z",
+    "updated_at": "2026-06-06T15:14:32.640Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-09",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a460e575-1477-4839-8b85-81f3e06ad692",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.631Z",
+    "updated_at": "2026-06-13T17:07:54.631Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "16:17:00",
+    "end_hour": "17:03:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a54981a5-0dd3-4d80-bb3f-d1cdec0e90c8",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.095Z",
+    "updated_at": "2026-06-13T17:08:34.095Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "15:03:00",
+    "end_hour": "15:50:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a88f7d32-b890-4777-afa2-09f6c44db6d8",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.120Z",
+    "updated_at": "2026-06-13T17:08:34.120Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "15:50:00",
+    "end_hour": "16:37:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a8b97abd-3bfb-4990-985a-e980e932f279",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.669Z",
+    "updated_at": "2026-06-14T10:13:13.669Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:30:00",
+    "end_hour": "15:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a8e87260-dc10-4ae7-90e2-48b2a86161f0",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.593Z",
+    "updated_at": "2026-06-14T06:06:17.593Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:45:00",
+    "end_hour": "14:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "a954ce98-bd57-467b-8f4a-ecf5f452ef1f",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.235Z",
+    "updated_at": "2026-06-14T10:13:13.235Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:30:00",
+    "end_hour": "09:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ae358082-1b33-4804-9720-190b0d183253",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.733Z",
+    "updated_at": "2026-06-13T17:07:54.733Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "19:21:00",
+    "end_hour": "20:07:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b013268a-af8c-49ec-a9f6-70f2e87ed600",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.769Z",
+    "updated_at": "2026-06-14T10:13:13.769Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:45:00",
+    "end_hour": "17:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b04f99fb-ae2d-4076-b05d-b61e6d22da9b",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.736Z",
+    "updated_at": "2026-06-14T10:13:13.736Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:15:00",
+    "end_hour": "16:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b239006d-5620-44cd-8fd5-05fa7d49bee3",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.141Z",
+    "updated_at": "2026-06-13T17:07:55.141Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "19:21:00",
+    "end_hour": "20:07:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b2e9174a-044e-489f-8ecf-e81813f7705f",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.280Z",
+    "updated_at": "2026-06-13T17:08:34.280Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "21:19:00",
+    "end_hour": "22:06:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b34835cb-82b7-4e28-b744-67be78daa291",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.586Z",
+    "updated_at": "2026-06-14T10:13:13.586Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:30:00",
+    "end_hour": "14:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b3da6fe2-2d31-4fae-91e0-cd15f6f9ebe7",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.507Z",
+    "updated_at": "2026-06-06T15:14:32.507Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-13",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b420caa4-3a1c-4693-a115-79c22c85b957",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.268Z",
+    "updated_at": "2026-06-13T17:07:55.268Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "23:11:00",
+    "end_hour": "23:57:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b48930d9-d85a-45d9-a202-eaf730e9c491",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.397Z",
+    "updated_at": "2026-06-14T10:11:49.397Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:30:00",
+    "end_hour": "09:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b4b6d56d-c30e-45f1-af74-366ccd5e1035",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.963Z",
+    "updated_at": "2026-06-13T17:08:33.963Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "10:21:00",
+    "end_hour": "11:08:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b53f5592-288e-41b0-b355-e400b026bfa2",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.602Z",
+    "updated_at": "2026-06-14T10:13:13.602Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:45:00",
+    "end_hour": "15:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b8292060-bbc6-441c-8b1b-be4271de8a29",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.657Z",
+    "updated_at": "2026-06-13T17:07:54.657Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:03:00",
+    "end_hour": "17:49:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b8659415-77e6-4509-a80e-fb97fe9742f7",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.695Z",
+    "updated_at": "2026-06-14T10:13:13.695Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "15:45:00",
+    "end_hour": "16:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "b9c97bfb-4afc-4442-b4cb-6b0148cc696d",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.690Z",
+    "updated_at": "2026-06-14T10:13:12.690Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:45:00",
+    "end_hour": "10:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ba5994d8-c8e5-466b-98a9-bc5d34f3ef7b",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.440Z",
+    "updated_at": "2026-06-14T10:11:49.440Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:15:00",
+    "end_hour": "08:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ba70391c-5ea6-44e4-808f-c8164a6e158b",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.888Z",
+    "updated_at": "2026-06-13T17:08:33.888Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:00:00",
+    "end_hour": "08:47:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "bae0226d-04c4-4cc1-9972-ba120748811f",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.700Z",
+    "updated_at": "2026-06-14T06:06:17.700Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:00:00",
+    "end_hour": "14:15:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "bbe25780-db42-4672-a3ed-dfc8879b3b36",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.740Z",
+    "updated_at": "2026-06-14T06:06:17.740Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:45:00",
+    "end_hour": "15:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "bdb7f4c7-26f5-465e-9f4d-12e2cb3fe904",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.441Z",
+    "updated_at": "2026-06-14T10:13:13.441Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:30:00",
+    "end_hour": "12:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "bdbf57d4-1574-4837-ac6d-173e6a4db504",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.424Z",
+    "updated_at": "2026-06-13T18:20:32.424Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:30:00",
+    "end_hour": "19:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "beae89e1-141d-4a3a-956f-1a318b64b83f",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.920Z",
+    "updated_at": "2026-06-14T10:13:12.920Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "12:45:00",
+    "end_hour": "13:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "c11d769b-1117-4293-8af0-73a61cd5615c",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.694Z",
+    "updated_at": "2026-06-06T15:14:32.694Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-11",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "c357d655-0b27-4280-8ac5-524f203f38ca",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.123Z",
+    "updated_at": "2026-06-06T15:14:32.123Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-09",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "c5b79a9c-95e7-47cd-81a1-049e04986d31",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.140Z",
+    "updated_at": "2026-06-06T15:14:32.140Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-09",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "c79e2c65-c9ac-4557-b0c9-5891898bbf7f",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.213Z",
+    "updated_at": "2026-06-13T17:08:34.213Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:58:00",
+    "end_hour": "19:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "cc033e58-d3fe-4db3-ae43-0aa96983c8b3",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.341Z",
+    "updated_at": "2026-06-06T15:14:32.341Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-08",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "cca5a406-0cec-4822-8cf9-13a286a4da62",
+  "fields": {
+    "created_at": "2026-06-13T17:07:55.243Z",
+    "updated_at": "2026-06-13T17:07:55.243Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "22:25:00",
+    "end_hour": "23:11:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "cce28631-65f5-41e2-96cf-fd02dc4aee06",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.489Z",
+    "updated_at": "2026-06-13T17:07:54.489Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "10:55:00",
+    "end_hour": "11:41:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "cea0b01f-4cee-444f-b424-57680860c311",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.531Z",
+    "updated_at": "2026-06-13T17:07:54.531Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "12:27:00",
+    "end_hour": "13:13:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "cf66201f-27ee-4954-a29e-6db5015d38dc",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.663Z",
+    "updated_at": "2026-06-14T06:06:17.663Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:15:00",
+    "end_hour": "13:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "cfed2d32-2bb7-4771-ba81-37563db57753",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.223Z",
+    "updated_at": "2026-06-06T15:14:32.223Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-12",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d179799f-331d-4332-9f92-4b3693afb797",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.456Z",
+    "updated_at": "2026-06-14T10:11:49.456Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:30:00",
+    "end_hour": "08:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d2d3f094-3d83-47e9-9350-421b3a466048",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.190Z",
+    "updated_at": "2026-06-06T15:14:32.190Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-11",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d3e149e6-c22a-4e3d-9fb2-8a3b83d456a2",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.970Z",
+    "updated_at": "2026-06-14T10:13:12.970Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:30:00",
+    "end_hour": "13:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d498ef01-28ba-4351-b5eb-1405c6168925",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.801Z",
+    "updated_at": "2026-06-13T17:07:54.801Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "21:39:00",
+    "end_hour": "22:25:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d54949d2-11e2-4bd5-973f-2cfbb00e0279",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.324Z",
+    "updated_at": "2026-06-06T15:14:32.324Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-08",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d6489d0d-9505-4458-a716-86e4a2398c86",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.611Z",
+    "updated_at": "2026-06-13T17:08:33.611Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:29:00",
+    "end_hour": "14:16:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "d8979a57-365e-4ce8-be3d-ef4101beaabc",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.721Z",
+    "updated_at": "2026-06-13T17:08:33.721Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "18:11:00",
+    "end_hour": "18:58:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "dc6a8dbc-0ab7-4137-9f49-dd304dac5aef",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.382Z",
+    "updated_at": "2026-06-13T18:20:32.382Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:30:00",
+    "end_hour": "18:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "de875410-b1e5-4e05-8c09-41ba4ab8d268",
+  "fields": {
+    "created_at": "2026-06-13T17:08:33.787Z",
+    "updated_at": "2026-06-13T17:08:33.787Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "20:32:00",
+    "end_hour": "21:19:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "de9e2afc-dc29-4df0-8113-43d1ed3c5294",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.073Z",
+    "updated_at": "2026-06-06T15:14:32.073Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-07",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "dff07035-661a-4ab0-b098-ba6dd1025d36",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.605Z",
+    "updated_at": "2026-06-14T06:06:17.605Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:00:00",
+    "end_hour": "14:15:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e02b6db3-a52a-415e-a1b7-26a6af53f504",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.640Z",
+    "updated_at": "2026-06-14T10:13:12.640Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e04808b2-420d-4767-9cf7-0eb509fe95bb",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.874Z",
+    "updated_at": "2026-06-13T17:07:54.874Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:23:00",
+    "end_hour": "10:09:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e07ea088-fcd5-4e87-8790-179d2a34d5f4",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.320Z",
+    "updated_at": "2026-06-14T10:11:49.320Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "08:30:00",
+    "end_hour": "08:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e098f5d0-b258-4a32-9128-63a6b54a9340",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.503Z",
+    "updated_at": "2026-06-14T10:13:13.503Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:15:00",
+    "end_hour": "13:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e1cb8883-23da-4de7-a61c-33adf7dd88d7",
+  "fields": {
+    "created_at": "2026-06-13T17:08:34.079Z",
+    "updated_at": "2026-06-13T17:08:34.079Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:16:00",
+    "end_hour": "15:03:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e44276e6-75f8-4844-9f47-778f25458814",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.366Z",
+    "updated_at": "2026-06-13T18:20:32.366Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "17:00:00",
+    "end_hour": "17:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e4c85a1a-3943-404a-b019-dc765bf56101",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.953Z",
+    "updated_at": "2026-06-14T10:13:12.953Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "13:15:00",
+    "end_hour": "13:30:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "e64705d3-88f4-459a-b798-35dc80fe9f7c",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.899Z",
+    "updated_at": "2026-06-13T17:07:54.899Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "10:09:00",
+    "end_hour": "10:55:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ece6078a-cdd0-48f2-bcb8-e9752dd6808f",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.658Z",
+    "updated_at": "2026-06-06T15:14:32.658Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-10",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ed269127-b685-4d44-a7ee-47948829d936",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.136Z",
+    "updated_at": "2026-06-14T10:13:13.136Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:00:00",
+    "end_hour": "16:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ef1b614f-c7f7-4f56-9de2-7e2988e73cda",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.505Z",
+    "updated_at": "2026-06-13T17:07:54.505Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "11:41:00",
+    "end_hour": "12:27:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ef7040a2-524e-42b6-a408-67647eba727e",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.474Z",
+    "updated_at": "2026-06-13T18:20:32.474Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "19:30:00",
+    "end_hour": "20:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "efc23136-6ff4-4fc3-ae81-b3a9a77c47c4",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.729Z",
+    "updated_at": "2026-06-06T15:14:32.729Z",
+    "dr_specialist": "2f44d114-8f58-42bd-bf84-eb5874481cb1",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-12",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f03128ef-a330-4741-914c-6dd1d4f71a50",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.003Z",
+    "updated_at": "2026-06-14T10:13:13.003Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "14:00:00",
+    "end_hour": "14:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f08948e6-475a-4e9b-83a1-2e96b4104f24",
+  "fields": {
+    "created_at": "2026-06-13T18:20:32.449Z",
+    "updated_at": "2026-06-13T18:20:32.449Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "19:00:00",
+    "end_hour": "19:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-14",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f15bf803-f103-4525-aecb-96da392d028c",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.252Z",
+    "updated_at": "2026-06-14T10:13:13.252Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:45:00",
+    "end_hour": "10:00:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f17b931c-54aa-4521-a2c7-0677c8b568d8",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.174Z",
+    "updated_at": "2026-06-06T15:14:32.174Z",
+    "dr_specialist": "b2675d09-d9ba-470f-b02b-bfa449940e67",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-10",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f2925fb6-9c65-4d20-9a4a-404e87494634",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.407Z",
+    "updated_at": "2026-06-06T15:14:32.407Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-10",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f52766d0-6731-4820-bb88-e816eaec185a",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.784Z",
+    "updated_at": "2026-06-13T17:07:54.784Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "20:53:00",
+    "end_hour": "21:39:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f685e39f-fa13-47cf-836e-c3c31de262b7",
+  "fields": {
+    "created_at": "2026-06-14T10:13:12.706Z",
+    "updated_at": "2026-06-14T10:13:12.706Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "10:00:00",
+    "end_hour": "10:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f775ccc8-862a-4e64-9043-1f6534e9c257",
+  "fields": {
+    "created_at": "2026-06-06T15:14:32.291Z",
+    "updated_at": "2026-06-06T15:14:32.291Z",
+    "dr_specialist": "a938d9db-0bdc-46b3-8b4d-ebac9ef12c5b",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "MONDAY",
+    "date": "2026-06-07",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f8b205cf-2ee2-4222-8b99-560b6211d0d8",
+  "fields": {
+    "created_at": "2026-06-13T17:07:54.915Z",
+    "updated_at": "2026-06-13T17:07:54.915Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "10:55:00",
+    "end_hour": "11:41:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "f99a5047-3d17-4be7-8ac6-153f83349ed0",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.616Z",
+    "updated_at": "2026-06-14T06:06:17.616Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "14:15:00",
+    "end_hour": "14:30:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-21",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "fa4873bb-b042-46fc-aba0-f29fe489edfc",
+  "fields": {
+    "created_at": "2026-06-14T06:06:17.689Z",
+    "updated_at": "2026-06-14T06:06:17.689Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "13:45:00",
+    "end_hour": "14:00:00",
+    "week_day": "SUNDAY",
+    "date": "2026-06-28",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "fc657504-c3a3-4ecb-80c2-ab509d91d436",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.201Z",
+    "updated_at": "2026-06-14T10:13:13.201Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "fce7b03c-3c3f-46ae-8cf2-e6e0bddd3a0a",
+  "fields": {
+    "created_at": "2026-06-14T10:13:13.753Z",
+    "updated_at": "2026-06-14T10:13:13.753Z",
+    "dr_specialist": "aecb1607-5665-4f31-93c9-e540c92b2459",
+    "creator": null,
+    "start_hour": "16:30:00",
+    "end_hour": "16:45:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-27",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.drvisittimeslots",
+  "pk": "ff340833-0881-4843-9be6-0a0f0671ad74",
+  "fields": {
+    "created_at": "2026-06-14T10:11:49.354Z",
+    "updated_at": "2026-06-14T10:11:49.354Z",
+    "dr_specialist": "2c52d6d2-b39b-4e0a-bb43-feb70bc00c0f",
+    "creator": null,
+    "start_hour": "09:00:00",
+    "end_hour": "09:15:00",
+    "week_day": "SATURDAY",
+    "date": "2026-06-20",
+    "status": "AVAILABLE",
+    "patient_name": "",
+    "patient_phone_number": "",
+    "patient_identity": "",
+    "patient_gender": "",
+    "paid_money": "0.00"
+  }
+},
+{
+  "model": "appointments.pollquestions",
+  "pk": "bbea1af7-c473-4548-a50b-5014a3762114",
+  "fields": {
+    "created_at": "2026-06-08T06:39:53.869Z",
+    "updated_at": "2026-06-08T06:39:53.869Z",
+    "hospital": "2ad327cc-055a-4b4b-b0a5-3125776ef87a",
+    "question": "salam"
+  }
+},
+{
+  "model": "appointments.nobatcancelhistory",
+  "pk": "8a735c1a-3db5-4bea-9c93-cf6949e54527",
+  "fields": {
+    "created_at": "2026-06-13T18:12:48.128Z",
+    "updated_at": "2026-06-13T18:12:48.128Z",
+    "dr_visit_time_slot": "169a1b6d-0ad0-4731-a48a-83e7d1266816",
+    "cancel_time": "2026-06-13T18:12:48.128Z"
+  }
+},
+{
+  "model": "wallet.wallet",
+  "pk": "bf3a5f7d-65cb-4674-9058-d2f435087f43",
+  "fields": {
+    "created_at": "2026-06-06T14:57:49.681Z",
+    "updated_at": "2026-06-06T14:57:49.681Z",
+    "owner": [
+      "a@b.co"
+    ],
+    "payment_status": "ACCEPTED",
+    "amount": "2000000.00",
+    "coefficient": 1,
+    "date_of_payment": "2026-06-06T14:57:43Z",
+    "paid_money_pic_url": "",
+    "transaction_type": "",
+    "extra_info": "",
+    "res_num": "",
+    "ref_num": "",
+    "trace_code": "",
+    "transaction_bank_response_id": null,
+    "verifying_transaction_id": null,
+    "ref_type": "",
+    "ref_id": null,
+    "hashed": "",
+    "description": ""
+  }
+},
+{
+  "model": "his_sync.patientbedridden",
+  "pk": "9d32b04b-b5a9-4cca-bd3d-5aa1f6a3ba03",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.770Z",
+    "updated_at": "2026-06-14T16:55:40.770Z",
+    "national_number": "0011111111",
+    "his_id": "BED1",
+    "code": "C1",
+    "document_code": "DC1",
+    "bed_code": "B101",
+    "referral_date": "1403/03/10",
+    "referral_code": "RF1",
+    "referral_time": "08:00",
+    "disease_code": "DIS1",
+    "release_date": "1403/03/20",
+    "must_pay": "500000.00",
+    "insurance_share_rate": "300000.00",
+    "sum_free_patient_rate": null,
+    "insurance_supplementary_share_rate": null,
+    "patient_share_rate": "200000.00"
+  }
+},
+{
+  "model": "his_sync.patientdrug",
+  "pk": "b19198e5-abf1-4869-b6e6-ad7208c13175",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.718Z",
+    "updated_at": "2026-06-14T16:55:40.718Z",
+    "document_id": "DID1",
+    "referral_document_id": "RD1",
+    "root_document_id": "ROOT1",
+    "document_code": "DC1",
+    "inventory_id": "INV1",
+    "document_answer_date": "1403/03/15",
+    "document_answer_time": "11:00",
+    "referral_code": "RF1",
+    "inquiry_code": "IQ1",
+    "part_name": "Pharmacy",
+    "drug_definition_id": "DD1",
+    "insurance_name": "Social",
+    "drug_complete_name": "Amoxicillin 500mg",
+    "patient_share_rate": null,
+    "standard_code": "STD1",
+    "drug_answer_quantity": "2.00",
+    "drug_rate": "15000.00",
+    "drug_total_rate": "30000.00",
+    "drug_patient_rate": "5000.00",
+    "sum_insurance_rate": "25000.00",
+    "sum_patient_rate": "5000.00",
+    "inventory_name": "Central Pharmacy"
+  }
+},
+{
+  "model": "his_sync.patientgivenservice",
+  "pk": "61991062-87f0-4e2b-b314-1ec36c5188a6",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.735Z",
+    "updated_at": "2026-06-14T16:55:40.735Z",
+    "patient": null,
+    "reception_id": "R1",
+    "global_reception_id": 3001,
+    "service_id": "SVC1",
+    "service_name": "CBC",
+    "service_parent_id": "P1",
+    "section_id": "SEC1",
+    "answer": "Normal",
+    "answer_date": "1403/03/15",
+    "range_id": "RNG1",
+    "normal_range": "4.5-11",
+    "unit_name": "K/uL",
+    "calculated_free_rate": "0.00",
+    "calculated_insurance_rate": "25000.00",
+    "calculated_service_rate": "30000.00",
+    "insurance_name": "Social",
+    "insurance_supplementary_name": "Sup",
+    "pacs_code": ""
+  }
+},
+{
+  "model": "his_sync.patientmarcopacs",
+  "pk": "939e8f84-3c54-4cae-8b3c-92b7aff3a06a",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.752Z",
+    "updated_at": "2026-06-14T16:55:40.752Z",
+    "pacs_code": "PC1",
+    "reception_id": 2001,
+    "reception_code": "PAC1",
+    "national_no": "0011111111",
+    "first_name": "Ali",
+    "last_name": "Mohammadi",
+    "full_name": "Ali Mohammadi",
+    "sex": "M",
+    "birth_date": "1370/05/15",
+    "mobile_number": "09121234567",
+    "reception_date": "1403/03/15",
+    "reception_time": "09:00",
+    "patient_type": "insurance",
+    "referral_code": "RF1",
+    "pacs_url": "http://pacs.example.com/view/001"
+  }
+},
+{
+  "model": "his_sync.patientreception",
+  "pk": "5c3216a8-0083-41c0-bd11-23628722675a",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.821Z",
+    "updated_at": "2026-06-14T16:55:40.821Z",
+    "reception_id": "R3",
+    "reception_code": 103,
+    "reception_date": "",
+    "reception_time": "",
+    "national_no": ""
+  }
+},
+{
+  "model": "his_sync.patientreception",
+  "pk": "6980f193-6f32-4897-aae5-42546974255f",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.665Z",
+    "updated_at": "2026-06-14T16:55:40.699Z",
+    "reception_id": "R1",
+    "reception_code": 999,
+    "reception_date": "1403/04/01",
+    "reception_time": "11:00",
+    "national_no": "0011111111"
+  }
+},
+{
+  "model": "his_sync.patientreception",
+  "pk": "81c5ab73-0681-4d7e-ba4c-586d3c4ee625",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.682Z",
+    "updated_at": "2026-06-14T16:55:40.682Z",
+    "reception_id": "R2",
+    "reception_code": 102,
+    "reception_date": "1403/03/16",
+    "reception_time": "10:00",
+    "national_no": "0022222222"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "0215e56d-8223-4afb-93b6-5760ea717d83",
+  "fields": {
+    "created_at": "2026-06-09T07:26:53.047Z",
+    "updated_at": "2026-06-09T07:26:53.047Z",
+    "user": [
+      "mobin@email.com"
+    ],
+    "national_id": "۴۲۷۱۵۹۴۵۵۵",
+    "status": "PENDING",
+    "requested_at": "2026-06-09T07:26:53.047Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "04b56577-9c6a-4b86-a2a4-01467e61946b",
+  "fields": {
+    "created_at": "2026-06-10T11:58:28.029Z",
+    "updated_at": "2026-06-10T11:58:28.071Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:28.029Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "1174cd1c-08fb-4ac2-a9cf-b77db6b15dfd",
+  "fields": {
+    "created_at": "2026-06-10T11:58:29.821Z",
+    "updated_at": "2026-06-10T11:58:29.884Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:29.821Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "1f4af5ff-3b0a-4e9f-bf99-58c4f33ee38b",
+  "fields": {
+    "created_at": "2026-06-10T11:58:14.932Z",
+    "updated_at": "2026-06-10T11:58:14.974Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:14.932Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "3e5fe9ce-5a04-4047-8366-2bfa9d394881",
+  "fields": {
+    "created_at": "2026-06-10T11:58:26.177Z",
+    "updated_at": "2026-06-10T11:58:26.251Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:26.177Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "47a99b47-10d0-4d55-a5d3-0f4c98a8f4f0",
+  "fields": {
+    "created_at": "2026-06-08T19:24:52.984Z",
+    "updated_at": "2026-06-08T19:24:52.984Z",
+    "user": [
+      "vahdat@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "PENDING",
+    "requested_at": "2026-06-08T19:24:52.984Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "50599c91-95bc-49a7-a32b-08d1c3a1e009",
+  "fields": {
+    "created_at": "2026-06-13T08:56:22.450Z",
+    "updated_at": "2026-06-13T08:56:55.295Z",
+    "user": [
+      "kalantari@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-13T08:56:22.450Z",
+    "completed_at": "2026-06-13T08:56:55.295Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "51b61b14-e52f-4f9d-9505-1ece38a130f1",
+  "fields": {
+    "created_at": "2026-06-10T11:58:08.156Z",
+    "updated_at": "2026-06-10T11:58:08.226Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:08.156Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "6cad2d4c-3350-4549-9fd7-88afff254e22",
+  "fields": {
+    "created_at": "2026-06-10T11:58:31.229Z",
+    "updated_at": "2026-06-10T11:58:32.328Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:31.229Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "70580283-384b-4d9a-acda-3189a6351361",
+  "fields": {
+    "created_at": "2026-06-13T08:56:07.684Z",
+    "updated_at": "2026-06-13T08:56:18.940Z",
+    "user": [
+      "kalantari@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "FAILED",
+    "requested_at": "2026-06-13T08:56:07.684Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "70f60819-9c22-4b30-b84a-9c591bef9523",
+  "fields": {
+    "created_at": "2026-06-10T12:20:58.189Z",
+    "updated_at": "2026-06-10T12:20:58.760Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-10T12:20:58.189Z",
+    "completed_at": "2026-06-10T12:20:58.760Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "7503410c-c162-49cd-962c-ad18a4128b2c",
+  "fields": {
+    "created_at": "2026-06-10T12:19:01.600Z",
+    "updated_at": "2026-06-10T12:19:02.674Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-10T12:19:01.600Z",
+    "completed_at": "2026-06-10T12:19:02.674Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "8a9fa9e4-7395-45e3-a7ea-876235817831",
+  "fields": {
+    "created_at": "2026-06-14T16:04:16.859Z",
+    "updated_at": "2026-06-14T16:04:16.909Z",
+    "user": [
+      "aboozar@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "FAILED",
+    "requested_at": "2026-06-14T16:04:16.859Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "8b0aef9d-d402-45b5-9d39-0833191acc66",
+  "fields": {
+    "created_at": "2026-06-10T11:58:30.428Z",
+    "updated_at": "2026-06-10T11:58:30.487Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:30.428Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "9acf338a-db5b-4d36-9e6c-53f65bae5ba7",
+  "fields": {
+    "created_at": "2026-06-13T15:58:59.357Z",
+    "updated_at": "2026-06-13T15:59:03.468Z",
+    "user": [
+      "kalantari@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-13T15:58:59.357Z",
+    "completed_at": "2026-06-13T15:59:03.468Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "9ff8e133-69ad-4aee-9df4-d9ef17815ab0",
+  "fields": {
+    "created_at": "2026-06-10T11:58:11.476Z",
+    "updated_at": "2026-06-10T11:58:11.524Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:11.476Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "a3926390-0d68-41fd-87e4-e29b4c8da51c",
+  "fields": {
+    "created_at": "2026-06-10T11:58:00.680Z",
+    "updated_at": "2026-06-10T11:58:01.719Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:00.680Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "a39932c5-8ad6-4aab-9216-3418dd2e2b1d",
+  "fields": {
+    "created_at": "2026-06-10T11:58:12.107Z",
+    "updated_at": "2026-06-10T11:58:12.168Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:12.107Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "c3a63a94-fcc2-41a8-8ad0-148cddc798b4",
+  "fields": {
+    "created_at": "2026-06-10T12:28:37.209Z",
+    "updated_at": "2026-06-10T12:28:37.209Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "PROCESSING",
+    "requested_at": "2026-06-10T12:28:37.209Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "c4977631-7ded-4f4c-9d36-9847790f9aa8",
+  "fields": {
+    "created_at": "2026-06-10T11:58:10.512Z",
+    "updated_at": "2026-06-10T11:58:10.572Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:10.512Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "c7f8c0a5-6950-4b77-97fb-161a0150b1bd",
+  "fields": {
+    "created_at": "2026-06-13T14:02:40.945Z",
+    "updated_at": "2026-06-13T14:02:42.171Z",
+    "user": [
+      "kalantari@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-13T14:02:40.946Z",
+    "completed_at": "2026-06-13T14:02:42.170Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "c8352984-9787-45b1-b4b3-696ea9d3aa76",
+  "fields": {
+    "created_at": "2026-06-13T14:05:36.447Z",
+    "updated_at": "2026-06-13T14:05:37.206Z",
+    "user": [
+      "kalantari@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-13T14:05:36.447Z",
+    "completed_at": "2026-06-13T14:05:37.206Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "d9c101bd-9b28-4e20-8d32-6b5419b3a602",
+  "fields": {
+    "created_at": "2026-06-14T16:05:11.564Z",
+    "updated_at": "2026-06-14T16:05:19.952Z",
+    "user": [
+      "aboozar@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-14T16:05:11.564Z",
+    "completed_at": "2026-06-14T16:05:19.952Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "da0946ff-2ffd-43e4-bb15-2c723f3e0b9d",
+  "fields": {
+    "created_at": "2026-06-10T12:12:07.021Z",
+    "updated_at": "2026-06-10T12:12:18.586Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-10T12:12:07.021Z",
+    "completed_at": "2026-06-10T12:12:18.586Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "e7714554-ff60-4db8-a5c1-e4d194c0f672",
+  "fields": {
+    "created_at": "2026-06-14T16:04:32.828Z",
+    "updated_at": "2026-06-14T16:05:04.878Z",
+    "user": [
+      "aboozar@qiyasi.local"
+    ],
+    "national_id": "4284332813",
+    "status": "COMPLETED",
+    "requested_at": "2026-06-14T16:04:32.828Z",
+    "completed_at": "2026-06-14T16:05:04.878Z"
+  }
+},
+{
+  "model": "his_sync.hissyncrequest",
+  "pk": "faec8bae-7545-40c6-939f-465ccc7fc5fe",
+  "fields": {
+    "created_at": "2026-06-10T11:58:28.928Z",
+    "updated_at": "2026-06-10T11:58:28.984Z",
+    "user": [
+      "mobin@qiyasi.local"
+    ],
+    "national_id": "4271594555",
+    "status": "FAILED",
+    "requested_at": "2026-06-10T11:58:28.928Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "his_sync.servicetypes",
+  "pk": "56dd3e06-ebcc-467f-b450-1c9ccf9d3149",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.802Z",
+    "updated_at": "2026-06-14T16:55:40.802Z",
+    "service_id": 1002,
+    "service_code": 5002,
+    "title": "X-Ray",
+    "service_parent": "Imaging"
+  }
+},
+{
+  "model": "his_sync.servicetypes",
+  "pk": "f3464209-1126-410c-8bbf-717aa52ec2a8",
+  "fields": {
+    "created_at": "2026-06-14T16:55:40.787Z",
+    "updated_at": "2026-06-14T16:55:40.787Z",
+    "service_id": 1001,
+    "service_code": 5001,
+    "title": "Blood Test",
+    "service_parent": "Lab"
+  }
+},
+{
+  "model": "accounts.role",
+  "pk": 1,
+  "fields": {
+    "name": "patient",
+    "description": "",
+    "created_at": "2026-06-05T09:16:39.239Z",
+    "updated_at": "2026-06-05T09:16:39.239Z",
+    "users": [
+      [
+        "ali@email.com"
+      ],
+      [
+        "patient@test.com"
+      ],
+      [
+        "mobin4@email.com"
+      ],
+      [
+        "vahdat@qiyasi.local"
+      ],
+      [
+        "mobin@qiyasi.local"
+      ],
+      [
+        "kalantari@qiyasi.local"
+      ],
+      [
+        "aboozar@qiyasi.local"
+      ]
+    ]
+  }
+},
+{
+  "model": "accounts.role",
+  "pk": 2,
+  "fields": {
+    "name": "doctor",
+    "description": "",
+    "created_at": "2026-06-06T11:16:59.953Z",
+    "updated_at": "2026-06-06T11:16:59.953Z",
+    "users": [
+      [
+        "mobin2@email.com"
+      ],
+      [
+        "doctor1@test.com"
+      ],
+      [
+        "doctor2@test.com"
+      ],
+      [
+        "doctor3@test.com"
+      ],
+      [
+        "mobin3@email.com"
+      ]
+    ]
+  }
+},
+{
+  "model": "accounts.role",
+  "pk": 3,
+  "fields": {
+    "name": "secretary",
+    "description": "",
+    "created_at": "2026-06-06T11:16:59.988Z",
+    "updated_at": "2026-06-06T11:16:59.988Z",
+    "users": []
+  }
+},
+{
+  "model": "accounts.role",
+  "pk": 4,
+  "fields": {
+    "name": "admin",
+    "description": "",
+    "created_at": "2026-06-06T11:17:00.004Z",
+    "updated_at": "2026-06-06T11:17:00.004Z",
+    "users": []
+  }
+}
+]

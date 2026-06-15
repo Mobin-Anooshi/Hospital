@@ -4,39 +4,45 @@
 
 {% block content %}
 <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h2>بیمارستان‌ها</h2>
-        <a href="{% url 'panel:hospital_add' %}" class="btn btn-success">افزودن بیمارستان</a>
+    <div class="card-header-row">
+        <h2>🏨 بیمارستان‌ها</h2>
+        <a href="{% url 'panel:hospital_add' %}" class="btn btn-success">+ افزودن بیمارستان</a>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th>نام</th>
-                <th>تلفن</th>
-                <th>آدرس</th>
-                <th>هزینه ویزیت</th>
-                <th>عملیات</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for hospital in hospitals %}
-            <tr>
-                <td>{{ hospital.title }}</td>
-                <td>{{ hospital.phone_number|default:"—" }}</td>
-                <td>{{ hospital.address|default:"—" }}</td>
-                <td>{{ hospital.visit_reserve_fee }}</td>
-                <td class="actions">
-                    <a href="{% url 'panel:hospital_edit' hospital.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
-                    <form method="post" action="{% url 'panel:hospital_delete' hospital.pk %}" style="display:inline;" onsubmit="return confirm('آیا مطمئن هستید؟');">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-danger btn-sm">حذف</button>
-                    </form>
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="5">هیچ بیمارستانی یافت نشد.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>نام</th>
+                    <th>تلفن</th>
+                    <th>آدرس</th>
+                    <th>هزینه ویزیت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hospital in hospitals %}
+                <tr>
+                    <td><strong>{{ hospital.title }}</strong></td>
+                    <td>{{ hospital.phone_number|default:"—" }}</td>
+                    <td>{{ hospital.address|default:"—" }}</td>
+                    <td>{{ hospital.visit_reserve_fee }}</td>
+                    <td class="actions">
+                        <a href="{% url 'panel:hospital_edit' hospital.pk %}" class="btn btn-warning btn-sm">ویرایش</a>
+                        <form method="post" action="{% url 'panel:hospital_delete' hospital.pk %}" style="display:inline;" onsubmit="return confirm('آیا مطمئن هستید؟');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:1.5rem;">هیچ بیمارستانی یافت نشد.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
+
+<style>
+.card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+</style>
 {% endblock %}

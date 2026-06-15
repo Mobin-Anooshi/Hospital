@@ -5,6 +5,8 @@ from common.models import TimeStampedModel, UUIDModel
 
 
 class Wallet(UUIDModel, TimeStampedModel):
+    """Wallet transaction record (visit payment, charge, refund, etc.)."""
+
     class PaymentStatus(models.TextChoices):
         ACCEPTED = "ACCEPTED", "Accepted"
         REJECTED = "REJECTED", "Rejected"

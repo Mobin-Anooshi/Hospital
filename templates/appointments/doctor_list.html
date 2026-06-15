@@ -1,27 +1,40 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}پزشکان — بیمارستان قیاسی{% endblock %}
+{% block title %}پزشکان — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h2>لیست پزشکان</h2>
-    <form method="get" class="filters">
-        <select name="specialty" onchange="this.form.submit()">
-            <option value="">همه تخصص‌ها</option>
-            {% for s in specialists %}
-            <option value="{{ s.id }}" {% if request.GET.specialty == s.id|stringformat:"s" %}selected{% endif %}>{{ s.speciality }}</option>
-            {% endfor %}
-        </select>
-        <a href="{% url 'appointments:doctor_list' %}" class="btn btn-outline btn-sm">پاک کردن فیلتر</a>
+<!-- Search & Filter bar -->
+<div class="card filter-card">
+    <form method="get" class="search-form">
+        <div class="search-row">
+            <input type="text" name="search" value="{{ request.GET.search }}"
+                   placeholder="جستجوی پزشک یا تخصص..." class="search-input">
+            <select name="specialty" class="filter-select">
+                <option value="">همه تخصص‌ها</option>
+                {% for s in specialists %}
+                <option value="{{ s.id }}" {% if request.GET.specialty == s.id|stringformat:"s" %}selected{% endif %}>
+                    {{ s.speciality }}
+                </option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">🔍 جستجو</button>
+            {% if request.GET.search or request.GET.specialty %}
+            <a href="{% url 'appointments:doctor_list' %}" class="btn btn-outline btn-sm">× پاک کردن</a>
+            {% endif %}
+        </div>
     </form>
 </div>
 
+<!-- Doctor cards grid -->
 <div class="doctor-grid">
     {% for ds in doctors %}
     <div class="doctor-card">
         <div class="doctor-card-header">
-            <div class="doctor-avatar">👨‍⚕️</div>
-            <h3 class="doctor-name">دکتر {{ ds.doctor.get_full_name|default:ds.doctor.email }}</h3>
+            <div class="doctor-avatar">
+                {{ ds.doctor.first_name.0|default:"👨‍⚕️" }}{{ ds.doctor.last_name.0|default:"" }}
+            </div>
+            <h3 class="doctor-name">دکتر {{ ds.doctor|display_name }}</h3>
             <span class="specialty-badge">{{ ds.specialist_clinic.specialist.speciality }}</span>
         </div>
         <div class="doctor-card-body">
@@ -33,55 +46,64 @@
                 <span class="info-icon">⭐</span>
                 <span class="rating">{{ ds.average_rate|floatformat:1 }} از ۵</span>
             </div>
+            <div class="doctor-info-row">
+                <span class="info-icon">⏱</span>
+                <span>{{ ds.visit_length }} دقیقه ویزیت</span>
+            </div>
         </div>
-        <a href="{% url 'appointments:doctor_detail' ds.pk %}" class="btn btn-success doctor-card-btn">مشاهده و رزرو</a>
+        <a href="{% url 'appointments:doctor_detail' ds.pk %}" class="btn btn-success doctor-card-btn">مشاهده و رزرو نوبت</a>
     </div>
     {% empty %}
     <div class="empty-state" style="grid-column: 1 / -1;">
+        <div class="empty-icon">🔍</div>
         <p>هیچ پزشکی یافت نشد.</p>
     </div>
     {% endfor %}
 </div>
 
 <style>
+.filter-card { padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+.search-form { width: 100%; }
+.search-row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.search-input { flex: 1; min-width: 200px; padding: 0.6rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: 'Vazirmatn', 'Tahoma', sans-serif; font-size: 0.95rem; }
+.filter-select { padding: 0.6rem 0.85rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: 'Vazirmatn', 'Tahoma', sans-serif; background: #fff; min-width: 160px; }
+
 .doctor-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
 }
-@media (max-width: 900px) {
-    .doctor-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 560px) {
-    .doctor-grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 900px) { .doctor-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .doctor-grid { grid-template-columns: 1fr; } }
+
 .doctor-card {
     background: var(--card-bg);
-    border-radius: 12px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     border: 1px solid var(--border);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
-    transition: transform 0.15s, box-shadow 0.15s;
+    transition: var(--transition);
 }
 .doctor-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
 }
-.doctor-card-header {
-    text-align: center;
-    margin-bottom: 1rem;
-}
+.doctor-card-header { text-align: center; margin-bottom: 1rem; }
 .doctor-avatar {
-    font-size: 2.5rem;
-    margin-bottom: 0.5rem;
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 auto 0.75rem;
 }
-.doctor-name {
-    font-size: 1.05rem;
-    color: var(--primary);
-    margin-bottom: 0.4rem;
-}
+.doctor-name { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.4rem; font-weight: 600; }
 .specialty-badge {
     display: inline-block;
     background: #e8f4fd;
@@ -91,31 +113,19 @@
     font-size: 0.8rem;
     font-weight: 500;
 }
-.doctor-card-body {
-    flex: 1;
-    margin-bottom: 1rem;
-}
+.doctor-card-body { flex: 1; margin-bottom: 1rem; }
 .doctor-info-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.35rem 0;
     font-size: 0.85rem;
-    color: var(--text-light);
+    color: var(--text-muted);
 }
 .info-icon { font-size: 1rem; }
 .rating { color: #f39c12; font-weight: 600; }
-.doctor-card-btn {
-    width: 100%;
-    text-align: center;
-    padding: 0.65rem;
-    font-size: 0.9rem;
-}
-.empty-state {
-    text-align: center;
-    padding: 3rem;
-    color: var(--text-light);
-    font-size: 1rem;
-}
+.doctor-card-btn { width: 100%; text-align: center; padding: 0.65rem; font-size: 0.9rem; }
+.empty-state { text-align: center; padding: 3rem; color: var(--text-muted); }
+.empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
 </style>
 {% endblock %}

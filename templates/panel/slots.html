@@ -1,10 +1,11 @@
 {% extends "panel/base_panel.html" %}
+{% load shamsi_tags %}
 
 {% block title %}نوبت‌ها{% endblock %}
 
 {% block content %}
 <div class="card">
-    <h2 style="margin-bottom: 1rem;">نوبت‌ها</h2>
+    <h2 style="margin-bottom: 1rem;">📅 نوبت‌ها</h2>
     <form method="get" class="filters">
         <div>
             <label>تاریخ</label>
@@ -14,11 +15,11 @@
             <label>وضعیت</label>
             <select name="status">
                 <option value="">همه</option>
-                <option value="RESERVED" {% if request.GET.status == 'RESERVED' %}selected{% endif %}}>رزرو شده</option>
-                <option value="AVAILABLE" {% if request.GET.status == 'AVAILABLE' %}selected{% endif %}}>موجود</option>
-                <option value="CANCEL" {% if request.GET.status == 'CANCEL' %}selected{% endif %}}>لغو شده</option>
-                <option value="CANCEL_BY_DOCTOR" {% if request.GET.status == 'CANCEL_BY_DOCTOR' %}selected{% endif %}}>لغو توسط پزشک</option>
-                <option value="VISITED" {% if request.GET.status == 'VISITED' %}selected{% endif %}}>ویزیت شده</option>
+                <option value="RESERVED" {% if request.GET.status == 'RESERVED' %}selected{% endif %}>رزرو شده</option>
+                <option value="AVAILABLE" {% if request.GET.status == 'AVAILABLE' %}selected{% endif %}>موجود</option>
+                <option value="CANCEL" {% if request.GET.status == 'CANCEL' %}selected{% endif %}>لغو شده</option>
+                <option value="CANCEL_BY_DOCTOR" {% if request.GET.status == 'CANCEL_BY_DOCTOR' %}selected{% endif %}>لغو توسط پزشک</option>
+                <option value="VISITED" {% if request.GET.status == 'VISITED' %}selected{% endif %}>ویزیت شده</option>
             </select>
         </div>
         <div>
@@ -26,38 +27,51 @@
             <select name="doctor">
                 <option value="">همه</option>
                 {% for d in doctors %}
-                <option value="{{ d.pk }}" {% if request.GET.doctor == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.doctor.get_full_name|default:d.doctor.email }}</option>
+                <option value="{{ d.pk }}" {% if request.GET.doctor == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.doctor|display_name }}</option>
                 {% endfor %}
             </select>
         </div>
         <button type="submit" class="btn btn-primary btn-sm">فیلتر</button>
-        <a href="{% url 'panel:slots' %}" class="btn btn-warning btn-sm">پاک کردن</a>
+        <a href="{% url 'panel:slots' %}" class="btn btn-outline btn-sm">پاک کردن</a>
     </form>
-    <table>
-        <thead>
-            <tr>
-                <th>پزشک</th>
-                <th>تاریخ</th>
-                <th>ساعت شروع</th>
-                <th>ساعت پایان</th>
-                <th>نام بیمار</th>
-                <th>وضعیت</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for slot in slots %}
-            <tr>
-                <td>{{ slot.dr_specialist.doctor.get_full_name|default:slot.dr_specialist.doctor.email }}</td>
-                <td>{{ slot.date }}</td>
-                <td>{{ slot.start_hour|time:"H:i" }}</td>
-                <td>{{ slot.end_hour|time:"H:i" }}</td>
-                <td>{{ slot.patient_name|default:"—" }}</td>
-                <td>{{ slot.get_status_display }}</td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6">نوبتی یافت نشد.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>پزشک</th>
+                    <th>تاریخ</th>
+                    <th>ساعت شروع</th>
+                    <th>ساعت پایان</th>
+                    <th>نام بیمار</th>
+                    <th>وضعیت</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for slot in slots %}
+                <tr>
+                    <td>{{ slot.dr_specialist.doctor|display_name }}</td>
+                    <td>{{ slot.date|to_shamsi_date }}</td>
+                    <td>{{ slot.start_hour|time:"H:i" }}</td>
+                    <td>{{ slot.end_hour|time:"H:i" }}</td>
+                    <td>{{ slot.patient_name|default:"—" }}</td>
+                    <td>
+                        <span class="badge
+                            {% if slot.status == 'AVAILABLE' %}badge-available
+                            {% elif slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}badge-reserved
+                            {% elif slot.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                            {% elif slot.status == 'VISITED' %}badge-visited
+                            {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                            {% elif slot.status == 'ABSENT' %}badge-absent
+                            {% endif %}">
+                            {{ slot.status|visit_status_persian }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:1.5rem;">نوبتی یافت نشد.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 {% endblock %}

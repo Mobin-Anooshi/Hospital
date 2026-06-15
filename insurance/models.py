@@ -5,6 +5,8 @@ from common.models import TimeStampedModel, UUIDModel
 
 
 class InsuranceType(UUIDModel, TimeStampedModel):
+    """Lookup table of insurance types (e.g. Tamin Ejtemaei, Darmani)."""
+
     title = models.CharField(max_length=255, unique=True)
 
     class Meta:
@@ -17,6 +19,8 @@ class InsuranceType(UUIDModel, TimeStampedModel):
 
 
 class BaseInsurance(UUIDModel, TimeStampedModel):
+    """A patient's insurance policy."""
+
     class InsuranceStatus(models.TextChoices):
         ACTIVE = "ACTIVE", "Active"
         DE_ACTIVE = "DE_ACTIVE", "De Active"

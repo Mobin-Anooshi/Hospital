@@ -1,44 +1,91 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}بیمه — بیمارستان قیاسی{% endblock %}
+{% block title %}بیمه — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
 <div class="card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h2>بیمه‌های من</h2>
-        <a href="{% url 'insurance:add' %}" class="btn btn-success">افزودن بیمه</a>
+    <div class="card-header-row">
+        <h2>🛡️ بیمه‌های من</h2>
+        <a href="{% url 'insurance:add' %}" class="btn btn-success">+ افزودن بیمه</a>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th>نوع</th>
-                <th>شماره</th>
-                <th>فرانشیز</th>
-                <th>تاریخ شروع</th>
-                <th>تاریخ پایان</th>
-                <th>وضعیت</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for ins in insurances %}
-            <tr>
-                <td>{{ ins.insurance_type.title }}</td>
-                <td>{{ ins.insurance_number }}</td>
-                <td>{{ ins.franchise }}</td>
-                <td>{{ ins.start_date|default:"—" }}</td>
-                <td>{{ ins.end_date|default:"—" }}</td>
-                <td>
-                    {% if ins.status == 'ACTIVE' %}
-                    <span class="badge badge-success">{{ ins.get_status_display }}</span>
-                    {% else %}
-                    <span class="badge badge-danger">{{ ins.get_status_display }}</span>
-                    {% endif %}
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6">هیچ بیمه‌ای ثبت نشده است. <a href="{% url 'insurance:add' %}">افزودن بیمه</a>.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+    {% if insurances %}
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نوع</th>
+                        <th>شماره</th>
+                        <th>فرانشیز</th>
+                        <th>تاریخ شروع</th>
+                        <th>تاریخ پایان</th>
+                        <th>وضعیت</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ins in insurances %}
+                    <tr>
+                        <td><strong>{{ ins.insurance_type.title }}</strong></td>
+                        <td>{{ ins.insurance_number }}</td>
+                        <td>{{ ins.franchise }}</td>
+                        <td>{{ ins.start_date|default:"—" }}</td>
+                        <td>{{ ins.end_date|default:"—" }}</td>
+                        <td>
+                            <span class="badge {% if ins.status == 'ACTIVE' %}badge-visited{% else %}badge-cancelled{% endif %}">
+                                {{ ins.status|visit_status_persian }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="hide-desktop">
+        {% for ins in insurances %}
+        <div class="insurance-card">
+            <div class="insurance-info">
+                <strong>{{ ins.insurance_type.title }}</strong>
+                <span class="insurance-meta">شماره: {{ ins.insurance_number }} · فرانشیز: {{ ins.franchise }}</span>
+                <span class="insurance-meta">{{ ins.start_date|default:"—" }} — {{ ins.end_date|default:"—" }}</span>
+            </div>
+            <span class="badge {% if ins.status == 'ACTIVE' %}badge-visited{% else %}badge-cancelled{% endif %}">
+                {{ ins.status|visit_status_persian }}
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-msg">هیچ بیمه‌ای ثبت نشده است. <a href="{% url 'insurance:add' %}">افزودن بیمه</a></p>
+    {% endif %}
 </div>
+
+<style>
+/* ============================================================
+   Insurance List
+   ============================================================ */
+.card-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+
+.insurance-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.insurance-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.insurance-meta { font-size: 0.82rem; color: var(--text-muted); }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1.5rem; }
+
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
+</style>
 {% endblock %}

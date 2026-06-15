@@ -1,48 +1,163 @@
 {% extends "base.html" %}
 
-{% block title %}بیمارستان قیاسی{% endblock %}
+{% block title %}بیمارستان غیاثی — سامانه نوبت‌دهی آنلاین{% endblock %}
 
 {% block content %}
-<div style="text-align: center; padding: 3rem 1rem;">
-    <h1 style="font-size: 2.5rem; color: #2c3e50; margin-bottom: 1rem;">به سامانه نوبت‌دهی بیمارستان قیاسی خوش آمدید</h1>
-    <p style="font-size: 1.1rem; color: #7f8c8d; margin-bottom: 2rem;">رزرو آنلاین نوبت از پزشکان متخصص و فوق‌تخصص</p>
-    <a href="{% url 'appointments:doctor_list' %}" class="btn btn-primary" style="padding: 0.75rem 2rem; font-size: 1.1rem;">جستجوی پزشکان</a>
-    <a href="{% url 'accounts:register' %}" class="btn btn-success" style="padding: 0.75rem 2rem; font-size: 1.1rem; margin-right: 1rem;">ثبت‌نام</a>
-</div>
-
-<div class="card" style="margin-top: 2rem;">
-    <h2 style="text-align: center; margin-bottom: 1.5rem;">امکانات سامانه</h2>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
-        <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏥</div>
-            <h3>بیمارستان‌ها</h3>
-            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">مشاهده لیست بیمارستان‌ها و کلینیک‌های وابسته</p>
-        </div>
-        <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">👨‍⚕️</div>
-            <h3>پزشکان</h3>
-            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">جستجو در میان پزشکان متخصص و فوق‌تخصص</p>
-        </div>
-        <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📅</div>
-            <h3>نوبت‌دهی آنلاین</h3>
-            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">رزرو نوبت به‌صورت آنلاین و بدون نیاز به مراجعه حضوری</p>
-        </div>
-        <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">💳</div>
-            <h3>کیف پول الکترونیکی</h3>
-            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">پرداخت آسان هزینه ویزیت از طریق کیف پول</p>
-        </div>
-        <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🛡️</div>
-            <h3>بیمه</h3>
-            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">ثبت و مدیریت اطلاعات بیمه‌ای</p>
-        </div>
-        <div style="text-align: center; padding: 1.5rem;">
-            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
-            <h3>نظرسنجی</h3>
-            <p style="color: #888; font-size: 0.9rem; margin-top: 0.5rem;">ثبت نظر و ارزیابی پزشکان پس از ویزیت</p>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-icon">🏥</div>
+        <h1>بیمارستان خیریه غیاثی</h1>
+        <p class="hero-tagline">سامانه نوبت‌دهی آنلاین — رزرو آسان، درمان سریع</p>
+        <p class="hero-desc">با سامانه نوبت‌دهی بیمارستان غیاثی، به‌راحتی از میان پزشکان متخصص و فوق‌تخصص نوبت بگیرید. سوابق پزشکی خود را مشاهده کنید و نوبت‌هایتان را مدیریت کنید.</p>
+        <div class="hero-actions">
+            {% if not user.is_authenticated %}
+            <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-lg">ورود به حساب</a>
+            <a href="{% url 'accounts:register' %}" class="btn btn-success btn-lg">ثبت‌نام</a>
+            {% else %}
+            <a href="{% url 'accounts:home' %}" class="btn btn-primary btn-lg">ورود به پنل</a>
+            {% endif %}
         </div>
     </div>
-</div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <h2 class="section-title">امکانات سامانه</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📅</div>
+            <h3>رزرو آنلاین نوبت</h3>
+            <p>رزرو نوبت به‌صورت آنلاین و بدون نیاز به مراجعه حضوری. در هر ساعت از شبانه‌روز.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👨‍⚕️</div>
+            <h3>پزشکان متخصص</h3>
+            <p>جستجو در میان پزشکان متخصص و فوق‌تخصص. مشاهده اطلاعات، امتیاز و نظرات بیماران.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📋</div>
+            <h3>سوابق پزشکی</h3>
+            <p>مشاهده سوابق پزشکی شامل پذیرش‌ها، داروها، خدمات دریافتی و تصویربرداری.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💳</div>
+            <h3>کیف پول الکترونیکی</h3>
+            <p>پرداخت آسان هزینه ویزیت از طریق کیف پول. شارژ کیف پول و مدیریت تراکنش‌ها.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>مدیریت بیمه</h3>
+            <p>ثبت و مدیریت اطلاعات بیمه‌ای. مشاهده انواع بیمه و فرانشیز.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⭐</div>
+            <h3>نظرسنجی و ارزیابی</h3>
+            <p>ثبت نظر و ارزیابی پزشکان پس از ویزیت. کمک به بهبود کیفیت خدمات.</p>
+        </div>
+    </div>
+</section>
+
+<style>
+/* ============================================================
+   Landing Page — Hero Section
+   ============================================================ */
+.hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    border-radius: var(--radius);
+    padding: 4rem 2rem;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 2.5rem;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -30%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero-icon { font-size: 4rem; margin-bottom: 1rem; }
+.hero h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.5px;
+}
+.hero-tagline {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+.hero-desc {
+    font-size: 1rem;
+    opacity: 0.8;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+}
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.hero-actions .btn { min-width: 160px; }
+
+@media (max-width: 768px) {
+    .hero { padding: 2.5rem 1.25rem; }
+    .hero h1 { font-size: 2rem; }
+    .hero-tagline { font-size: 1.05rem; }
+    .hero-icon { font-size: 3rem; }
+}
+
+/* ============================================================
+   Features Section
+   ============================================================ */
+.section-title {
+    text-align: center;
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 2rem;
+    font-weight: 700;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+@media (max-width: 900px) {
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+    .features-grid { grid-template-columns: 1fr; }
+}
+.feature-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+}
+.feature-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.feature-card h3 {
+    color: var(--primary);
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+.feature-card p {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+</style>
 {% endblock %}

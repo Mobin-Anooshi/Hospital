@@ -1,37 +1,108 @@
 {% extends "base.html" %}
 
-{% block title %}ثبت‌نام — بیمارستان قیاسی{% endblock %}
+{% block title %}ثبت‌نام — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
-<div class="card auth-card">
-    <div class="auth-header">
-        <div class="auth-icon">📱</div>
-        <h2>ثبت‌نام</h2>
-        <p style="color:var(--text-light);font-size:0.85rem;">شماره موبایل خود را وارد کنید</p>
-    </div>
-    <form method="post">
-        {% csrf_token %}
-        <label for="id_phone_number">شماره موبایل</label>
-        {{ form.phone_number }}
-        {% if form.phone_number.errors %}<p class="field-error">{{ form.phone_number.errors.0 }}</p>{% endif %}
-        {% if form.non_field_errors %}
-        <div style="color:#e74c3c;margin-bottom:1rem;">
-            {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <!-- Step indicator -->
+        <div class="step-indicator">
+            <div class="step active">
+                <span class="step-num">۱</span>
+                <span class="step-label">شماره موبایل</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-num">۲</span>
+                <span class="step-label">کد تایید</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step">
+                <span class="step-num">۳</span>
+                <span class="step-label">تکمیل اطلاعات</span>
+            </div>
         </div>
-        {% endif %}
-        <button type="submit" class="btn btn-primary auth-btn">دریافت کد تایید</button>
-    </form>
-    <p class="auth-link">قبلاً ثبت‌نام کرده‌اید؟ <a href="{% url 'accounts:login' %}">ورود</a></p>
+
+        <div class="auth-header">
+            <div class="auth-icon">📱</div>
+            <h2>ثبت‌نام</h2>
+            <p class="auth-subtitle">شماره موبایل خود را وارد کنید</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="auth-errors">
+                {% for err in form.non_field_errors %}<p class="error">{{ err }}</p>{% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="input-group">
+                <label for="id_phone_number">📞 شماره موبایل</label>
+                {{ form.phone_number }}
+                {% if form.phone_number.errors %}<p class="field-error">{{ form.phone_number.errors.0 }}</p>{% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block auth-btn">دریافت کد تایید</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="{% url 'accounts:login' %}">قبلاً ثبت‌نام کرده‌اید؟ <strong>ورود</strong></a>
+        </div>
+    </div>
 </div>
 
 <style>
-.auth-card { max-width: 420px; margin: 3rem auto; text-align: center; padding: 2rem; }
+/* ============================================================
+   Step Indicator
+   ============================================================ */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    opacity: 0.4;
+}
+.step.active { opacity: 1; }
+.step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.step.active .step-num {
+    background: var(--primary);
+    color: #fff;
+}
+.step-label { font-size: 0.72rem; color: var(--text-muted); }
+.step.active .step-label { color: var(--primary); font-weight: 600; }
+.step-line { width: 40px; height: 2px; background: var(--border); margin-bottom: 1.2rem; }
+
+/* Auth card reuse */
+.auth-wrapper { display: flex; justify-content: center; align-items: flex-start; min-height: calc(100vh - 200px); padding: 2rem 0; }
+.auth-card { max-width: 420px; width: 100%; padding: 2.25rem; text-align: center; }
 .auth-header { margin-bottom: 1.5rem; }
 .auth-icon { font-size: 3rem; margin-bottom: 0.5rem; }
-.auth-header h2 { color: var(--primary); margin-bottom: 0.25rem; }
-.auth-btn { width: 100%; padding: 0.7rem; font-size: 1rem; margin-top: 0.5rem; }
-.auth-link { margin-top: 1.25rem; font-size: 0.9rem; color: var(--text-light); }
-.auth-link a { color: var(--accent); font-weight: 600; }
-.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; text-align: right; }
+.auth-header h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 0.3rem; }
+.auth-subtitle { color: var(--text-muted); font-size: 0.85rem; }
+.auth-btn { width: 100%; padding: 0.75rem; font-size: 1.05rem; margin-top: 0.5rem; }
+.auth-footer { margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
+.auth-footer a { color: var(--primary-light); }
+.auth-errors { margin-bottom: 1rem; }
+.auth-errors .error { color: var(--danger); font-size: 0.85rem; }
 </style>
 {% endblock %}

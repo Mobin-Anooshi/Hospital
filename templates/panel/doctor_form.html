@@ -4,43 +4,43 @@
 
 {% block content %}
 <div class="card" style="max-width: 550px;">
-    <h2>افزودن دکتر</h2>
+    <h2>➕ افزودن دکتر</h2>
     <form method="post">
         {% csrf_token %}
 
-        <label for="{{ form.email.id_for_label }}">ایمیل</label>
+        <label for="{{ form.email.id_for_label }}">ایمیل <span class="required-star">*</span></label>
         {{ form.email }}
-        {% if form.email.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.email.errors.0 }}</p>{% endif %}
+        {% if form.email.errors %}<p class="field-error">{{ form.email.errors.0 }}</p>{% endif %}
 
         <label for="{{ form.first_name.id_for_label }}">نام</label>
         {{ form.first_name }}
-        {% if form.first_name.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.first_name.errors.0 }}</p>{% endif %}
+        {% if form.first_name.errors %}<p class="field-error">{{ form.first_name.errors.0 }}</p>{% endif %}
 
         <label for="{{ form.last_name.id_for_label }}">نام خانوادگی</label>
         {{ form.last_name }}
-        {% if form.last_name.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.last_name.errors.0 }}</p>{% endif %}
+        {% if form.last_name.errors %}<p class="field-error">{{ form.last_name.errors.0 }}</p>{% endif %}
 
         <label for="{{ form.phone_number.id_for_label }}">شماره تلفن</label>
         {{ form.phone_number }}
-        {% if form.phone_number.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.phone_number.errors.0 }}</p>{% endif %}
+        {% if form.phone_number.errors %}<p class="field-error">{{ form.phone_number.errors.0 }}</p>{% endif %}
 
-        <label for="{{ form.password.id_for_label }}">رمز عبور</label>
+        <label for="{{ form.password.id_for_label }}">رمز عبور <span class="required-star">*</span></label>
         {{ form.password }}
-        {% if form.password.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.password.errors.0 }}</p>{% endif %}
+        {% if form.password.errors %}<p class="field-error">{{ form.password.errors.0 }}</p>{% endif %}
 
-        <label for="{{ form.specialist.id_for_label }}">تخصص</label>
+        <label for="{{ form.specialist.id_for_label }}">تخصص <span class="required-star">*</span></label>
         {{ form.specialist }}
-        {% if form.specialist.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.specialist.errors.0 }}</p>{% endif %}
+        {% if form.specialist.errors %}<p class="field-error">{{ form.specialist.errors.0 }}</p>{% endif %}
 
-        <label for="{{ form.clinic.id_for_label }}">کلینیک</label>
+        <label for="{{ form.clinic.id_for_label }}">کلینیک <span class="required-star">*</span></label>
         {{ form.clinic }}
-        {% if form.clinic.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.clinic.errors.0 }}</p>{% endif %}
+        {% if form.clinic.errors %}<p class="field-error">{{ form.clinic.errors.0 }}</p>{% endif %}
 
         <label for="{{ form.visit_length.id_for_label }}">مدت ویزیت (دقیقه)</label>
         {{ form.visit_length }}
-        {% if form.visit_length.errors %}<p style="color:#e74c3c;font-size:0.8rem;">{{ form.visit_length.errors.0 }}</p>{% endif %}
+        {% if form.visit_length.errors %}<p class="field-error">{{ form.visit_length.errors.0 }}</p>{% endif %}
 
-        <button type="submit" class="btn btn-primary" style="width:100%; margin-top: 0.5rem;">ذخیره</button>
+        <button type="submit" class="btn btn-success" style="width:100%; margin-top: 0.5rem;">ذخیره</button>
     </form>
 </div>
 {% endblock %}

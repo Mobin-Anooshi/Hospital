@@ -135,19 +135,17 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ["first_name", "last_name", "national_id", "gender", "user_type"]
+        fields = ["first_name", "last_name", "national_id", "gender"]
         labels = {
             "first_name": "نام",
             "last_name": "نام خانوادگی",
             "national_id": "کد ملی",
             "gender": "جنسیت",
-            "user_type": "نوع کاربر",
         }
         widgets = {
             "first_name": forms.TextInput(attrs={"class": "form-control"}),
             "last_name": forms.TextInput(attrs={"class": "form-control"}),
             "gender": forms.Select(attrs={"class": "form-control"}),
-            "user_type": forms.Select(attrs={"class": "form-control"}),
         }
 
     def clean_national_id(self):

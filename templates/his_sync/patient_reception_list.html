@@ -1,4 +1,5 @@
 {% extends "his_sync/base_his.html" %}
+{% load shamsi_tags %}
 
 {% block title %}پذیرش‌های HIS{% endblock %}
 
@@ -32,10 +33,10 @@
             <tr>
                 <td>{{ r.reception_id }}</td>
                 <td>{{ r.reception_code|default:"—" }}</td>
-                <td>{{ r.reception_date|default:"—" }}</td>
+                <td>{{ r.reception_date|to_shamsi_date|default:"—" }}</td>
                 <td>{{ r.reception_time|default:"—" }}</td>
                 <td>{{ r.national_no|default:"—" }}</td>
-                <td>{{ r.created_at|date:"Y/m/d H:i" }}</td>
+                <td>{{ r.created_at|to_shamsi }}</td>
             </tr>
             {% empty %}
             <tr><td colspan="6">رکوردی یافت نشد.</td></tr>

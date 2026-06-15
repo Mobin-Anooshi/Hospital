@@ -1,79 +1,166 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}داشبورد پزشک — بیمارستان قیاسی{% endblock %}
+{% block title %}داشبورد پزشک — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h2>داشبورد پزشک</h2>
-    <div style="display: flex; gap: 0.75rem; margin: 1rem 0; flex-wrap: wrap;">
-        <a href="{% url 'appointments:doctor_timings' %}" class="btn btn-primary">⏰ مدیریت زمان‌بندی</a>
-        <a href="{% url 'appointments:doctor_availability' %}" class="btn btn-primary">📊 مدیریت ظرفیت</a>
-        <a href="{% url 'appointments:doctor_secretaries' %}" class="btn btn-primary">👩‍💼 مدیریت منشی‌ها</a>
-        <a href="{% url 'appointments:doctor_reports' %}" class="btn btn-success">📈 گزارشات</a>
-        <a href="{% url 'appointments:doctor_patient_history' %}" class="btn" style="background:#8e44ad;color:white;">🔍 سوابق بیمار</a>
+<!-- Stats -->
+<div class="stats-row">
+    <div class="stat-card stat-upcoming">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">{{ today_slots|length }}</div>
+        <div class="stat-label">نوبت‌های امروز</div>
+    </div>
+    <div class="stat-card stat-visited">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value">{{ visited_count|default:0 }}</div>
+        <div class="stat-label">ویزیت شده</div>
+    </div>
+    <div class="stat-card stat-cancelled">
+        <div class="stat-icon">⏰</div>
+        <div class="stat-value">{{ pending_count|default:0 }}</div>
+        <div class="stat-label">در انتظار</div>
     </div>
 </div>
 
-<!-- Section A: امروز -->
-<div class="card">
-    <h3>🗓 امروز — {{ today }}</h3>
-    <table>
-        <thead>
-            <tr>
-                <th>ساعت</th>
-                <th>نام بیمار</th>
-                <th>شماره تماس</th>
-                <th>کد ملی</th>
-                <th>وضعیت</th>
-                <th>عملیات</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for slot in today_slots %}
-            <tr>
-                <td>{{ slot.start_hour|time:"H:i" }} - {{ slot.end_hour|time:"H:i" }}</td>
-                <td>{{ slot.patient_name|default:"—" }}</td>
-                <td>{{ slot.patient_phone_number|default:"—" }}</td>
-                <td>{{ slot.patient_identity|default:"—" }}</td>
-                <td>
-                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}
-                    <span class="badge" style="background:#2980b9;color:white;">رزرو شده</span>
-                    {% elif slot.status == 'WAITING_FOR_VISIT' %}
-                    <span class="badge" style="background:#e67e22;color:white;">در انتظار ویزیت</span>
-                    {% elif slot.status == 'VISITED' %}
-                    <span class="badge" style="background:#27ae60;color:white;">ویزیت شده</span>
-                    {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}
-                    <span class="badge" style="background:#e74c3c;color:white;">لغو شده</span>
-                    {% elif slot.status == 'ABSENT' %}
-                    <span class="badge" style="background:#95a5a6;color:white;">غیبت</span>
-                    {% else %}
-                    <span class="badge badge-warning">{{ slot.get_status_display }}</span>
-                    {% endif %}
-                </td>
-                <td>
-                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
-                    <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-sm" style="background:#27ae60;color:white;">✓ ویزیت</button>
-                    </form>
-                    <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو</button>
-                    </form>
-                    <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-sm" style="background:#f39c12;color:white;">تعویق</a>
-                    {% endif %}
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:1.5rem;">نوبت رزرو شده‌ای برای امروز وجود ندارد.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+{# Visit room button — prominent CTA #}
+<a href="{% url 'appointments:doctor_visit_room' %}" class="visit-room-btn">
+    <span class="visit-room-icon">🏥</span>
+    <span>ورود به اتاق ویزیت</span>
+    <span class="visit-room-arrow">←</span>
+</a>
+
+<!-- Quick links -->
+<div class="actions-grid">
+    <a href="{% url 'appointments:doctor_timings' %}" class="action-card">
+        <div class="action-icon">🕐</div>
+        <h3>تایمینگ</h3>
+        <p>تعیین ساعات حضور در مطب</p>
+        <span class="action-arrow">←</span>
+    </a>
+    <a href="{% url 'appointments:doctor_availability' %}" class="action-card">
+        <div class="action-icon">📊</div>
+        <h3>ظرفیت نوبت‌دهی</h3>
+        <p>تنظیم حداکثر تعداد نوبت</p>
+        <span class="action-arrow">←</span>
+    </a>
+    <a href="{% url 'appointments:doctor_reports' %}" class="action-card">
+        <div class="action-icon">📈</div>
+        <h3>گزارش‌ها</h3>
+        <p>آمار و عملکرد ماهانه</p>
+        <span class="action-arrow">←</span>
+    </a>
+    <a href="{% url 'appointments:doctor_secretaries' %}" class="action-card accent-purple">
+        <div class="action-icon">👥</div>
+        <h3>منشی‌ها</h3>
+        <p>مدیریت منشی‌های مطب</p>
+        <span class="action-arrow">←</span>
+    </a>
 </div>
 
-<!-- Section B: همه نوبت‌ها -->
+<!-- Today's slots -->
 <div class="card">
-    <h3>📋 همه نوبت‌ها</h3>
+    <h2>🕐 نوبت‌های امروز — {{ today }}</h2>
+    {% if today_slots %}
+    <!-- Desktop table -->
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ساعت</th>
+                        <th>بیمار</th>
+                        <th>شماره تماس</th>
+                        <th>کد ملی</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for slot in today_slots %}
+                    <tr>
+                        <td>{{ slot.start_hour|time:"H:i" }} — {{ slot.end_hour|time:"H:i" }}</td>
+                        <td>{{ slot.patient_name|default:"—" }}</td>
+                        <td>{{ slot.patient_phone_number|default:"—" }}</td>
+                        <td>{{ slot.patient_identity|default:"—" }}</td>
+                        <td>
+                            <span class="badge
+                                {% if slot.status == 'AVAILABLE' %}badge-available
+                                {% elif slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}badge-reserved
+                                {% elif slot.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                                {% elif slot.status == 'VISITED' %}badge-visited
+                                {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                                {% elif slot.status == 'ABSENT' %}badge-absent
+                                {% endif %}">
+                                {{ slot.status|visit_status_persian }}
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
+                            <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm">✓ ویزیت</button>
+                            </form>
+                            <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('مطمئنید؟')">لغو</button>
+                            </form>
+                            <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-warning btn-sm">تعویق</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="hide-desktop">
+        {% for slot in today_slots %}
+        <div class="appt-card">
+            <div class="appt-card-top">
+                <div class="appt-doc">
+                    <span class="appt-avatar">🕐</span>
+                    <div>
+                        <strong>{{ slot.start_hour|time:"H:i" }} — {{ slot.end_hour|time:"H:i" }}</strong>
+                        <div class="appt-spec">{{ slot.patient_name|default:"بدون بیمار" }} · {{ slot.patient_phone_number|default:"—" }}</div>
+                    </div>
+                </div>
+                <span class="badge
+                    {% if slot.status == 'AVAILABLE' %}badge-available
+                    {% elif slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}badge-reserved
+                    {% elif slot.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                    {% elif slot.status == 'VISITED' %}badge-visited
+                    {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                    {% elif slot.status == 'ABSENT' %}badge-absent
+                    {% endif %}">
+                    {{ slot.status|visit_status_persian }}
+                </span>
+            </div>
+            {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
+            <div class="appt-card-bottom">
+                <span class="appt-datetime">🆔 {{ slot.patient_identity|default:"—" }}</span>
+                <div>
+                    <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success btn-sm">ویزیت</button>
+                    </form>
+                    <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-warning btn-sm">تعویق</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-msg">نوبت رزرو شده‌ای برای امروز وجود ندارد.</p>
+    {% endif %}
+</div>
+
+<!-- All slots -->
+<div class="card">
+    <h2>📋 همه نوبت‌ها</h2>
     <form method="get" class="filters">
         <div>
             <label>تاریخ</label>
@@ -95,59 +182,168 @@
         <button type="submit" class="btn btn-primary btn-sm">فیلتر</button>
         <a href="{% url 'appointments:doctor_dashboard' %}" class="btn btn-outline btn-sm">پاک کردن</a>
     </form>
-    <table>
-        <thead>
-            <tr>
-                <th>تاریخ</th>
-                <th>ساعت</th>
-                <th>نام بیمار</th>
-                <th>شماره تماس</th>
-                <th>کد ملی</th>
-                <th>وضعیت</th>
-                <th>عملیات</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for slot in all_slots %}
-            <tr>
-                <td>{{ slot.date }}</td>
-                <td>{{ slot.start_hour|time:"H:i" }} - {{ slot.end_hour|time:"H:i" }}</td>
-                <td>{{ slot.patient_name|default:"—" }}</td>
-                <td>{{ slot.patient_phone_number|default:"—" }}</td>
-                <td>{{ slot.patient_identity|default:"—" }}</td>
-                <td>
-                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}
-                    <span class="badge" style="background:#2980b9;color:white;">رزرو شده</span>
-                    {% elif slot.status == 'WAITING_FOR_VISIT' %}
-                    <span class="badge" style="background:#e67e22;color:white;">در انتظار ویزیت</span>
-                    {% elif slot.status == 'VISITED' %}
-                    <span class="badge" style="background:#27ae60;color:white;">ویزیت شده</span>
-                    {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}
-                    <span class="badge" style="background:#e74c3c;color:white;">لغو شده</span>
-                    {% elif slot.status == 'ABSENT' %}
-                    <span class="badge" style="background:#95a5a6;color:white;">غیبت</span>
-                    {% else %}
-                    <span class="badge badge-warning">{{ slot.get_status_display }}</span>
-                    {% endif %}
-                </td>
-                <td>
-                    {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
-                    <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-sm" style="background:#27ae60;color:white;">✓ ویزیت</button>
-                    </form>
-                    <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
-                        {% csrf_token %}
-                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('آیا از لغو این نوبت مطمئن هستید؟')">لغو</button>
-                    </form>
-                    <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-sm" style="background:#f39c12;color:white;">تعویق</a>
-                    {% endif %}
-                </td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:1.5rem;">نوبت رزرو شده‌ای یافت نشد.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+
+    {% if all_slots %}
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>تاریخ</th>
+                        <th>ساعت</th>
+                        <th>بیمار</th>
+                        <th>تلفن</th>
+                        <th>کد ملی</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for slot in all_slots %}
+                    <tr>
+                        <td>{{ slot.date|to_shamsi_date }}</td>
+                        <td>{{ slot.start_hour|time:"H:i" }} — {{ slot.end_hour|time:"H:i" }}</td>
+                        <td>{{ slot.patient_name|default:"—" }}</td>
+                        <td>{{ slot.patient_phone_number|default:"—" }}</td>
+                        <td>{{ slot.patient_identity|default:"—" }}</td>
+                        <td>
+                            <span class="badge
+                                {% if slot.status == 'AVAILABLE' %}badge-available
+                                {% elif slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}badge-reserved
+                                {% elif slot.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                                {% elif slot.status == 'VISITED' %}badge-visited
+                                {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                                {% elif slot.status == 'ABSENT' %}badge-absent
+                                {% endif %}">
+                                {{ slot.status|visit_status_persian }}
+                            </span>
+                        </td>
+                        <td class="actions-cell">
+                            {% if slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' or slot.status == 'WAITING_FOR_VISIT' %}
+                            <form method="post" action="{% url 'appointments:mark_visited' slot.pk %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-success btn-sm">ویزیت</button>
+                            </form>
+                            <form method="post" action="{% url 'appointments:cancel_slot' slot.pk %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('مطمئنید؟')">لغو</button>
+                            </form>
+                            <a href="{% url 'appointments:postpone_slot' slot.pk %}" class="btn btn-warning btn-sm">تعویق</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mobile -->
+    <div class="hide-desktop">
+        {% for slot in all_slots %}
+        <div class="appt-card">
+            <div class="appt-card-top">
+                <div class="appt-doc">
+                    <span class="appt-avatar">📅</span>
+                    <div>
+                        <strong>{{ slot.date|to_shamsi_date }} — {{ slot.start_hour|time:"H:i" }}</strong>
+                        <div class="appt-spec">{{ slot.patient_name|default:"—" }} · {{ slot.patient_phone_number|default:"—" }}</div>
+                    </div>
+                </div>
+                <span class="badge
+                    {% if slot.status == 'AVAILABLE' %}badge-available
+                    {% elif slot.status == 'RESERVED' or slot.status == 'RESERVED_BY_PAY' %}badge-reserved
+                    {% elif slot.status == 'WAITING_FOR_VISIT' %}badge-waiting
+                    {% elif slot.status == 'VISITED' %}badge-visited
+                    {% elif slot.status == 'CANCEL' or slot.status == 'CANCEL_BY_DOCTOR' %}badge-cancelled
+                    {% elif slot.status == 'ABSENT' %}badge-absent
+                    {% endif %}">
+                    {{ slot.status|visit_status_persian }}
+                </span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-msg">نوبت رزرو شده‌ای یافت نشد.</p>
+    {% endif %}
 </div>
+
+<style>
+/* ============================================================
+   Doctor Dashboard
+   ============================================================ */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+@media (max-width: 560px) { .stats-row { grid-template-columns: 1fr; } }
+.stat-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+.stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.stat-upcoming { border-top: 3px solid var(--primary); }
+.stat-visited { border-top: 3px solid var(--accent); }
+.stat-cancelled { border-top: 3px solid var(--warning); }
+.stat-icon { font-size: 1.75rem; margin-bottom: 0.35rem; }
+.stat-value { font-size: 2rem; font-weight: 800; color: var(--text); }
+.stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+.actions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+@media (max-width: 560px) { .actions-grid { grid-template-columns: 1fr; } }
+.action-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-decoration: none;
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.action-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.action-card:hover .action-arrow { transform: translateX(-4px); }
+.action-icon { font-size: 1.75rem; margin-bottom: 0.2rem; }
+.action-card h3 { font-size: 1rem; color: var(--primary); font-weight: 600; }
+.action-card p { font-size: 0.82rem; color: var(--text-muted); }
+.action-arrow { position: absolute; top: 1.25rem; left: 1.25rem; font-size: 1.1rem; color: var(--text-muted); transition: var(--transition); }
+.accent-purple { border-top: 3px solid #8e44ad; }
+
+.visit-room-btn {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+    text-decoration: none; color: var(--text);
+    border: 2px solid var(--primary);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    font-size: 1.1rem; font-weight: 600;
+}
+.visit-room-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); background: var(--primary); color: #fff; }
+.visit-room-btn:hover .visit-room-arrow { transform: translateX(-4px); color: #fff; }
+.visit-room-icon { font-size: 1.75rem; }
+.visit-room-arrow { font-size: 1.25rem; color: var(--text-muted); transition: var(--transition); }
+
+.appt-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 0.75rem; transition: var(--transition); }
+.appt-card:hover { box-shadow: var(--shadow); }
+.appt-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; flex-wrap: wrap; gap: 0.5rem; }
+.appt-doc { display: flex; align-items: center; gap: 0.6rem; }
+.appt-avatar { font-size: 1.5rem; flex-shrink: 0; }
+.appt-spec { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
+.appt-card-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.appt-datetime { font-size: 0.85rem; color: var(--text-muted); }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1.5rem; }
+.actions-cell { white-space: nowrap; }
+.actions-cell form, .actions-cell a { display: inline-block; margin-left: 0.25rem; }
+
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
+</style>
 {% endblock %}

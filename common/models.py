@@ -5,6 +5,8 @@ from django.utils import timezone
 
 
 class TimeStampedModel(models.Model):
+    """Abstract base providing created_at and updated_at fields."""
+
     created_at = models.DateTimeField(auto_now_add=True, db_index=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -13,6 +15,8 @@ class TimeStampedModel(models.Model):
 
 
 class UUIDModel(models.Model):
+    """Abstract base using a UUID primary key instead of an auto integer."""
+
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
 
     class Meta:
@@ -20,6 +24,8 @@ class UUIDModel(models.Model):
 
 
 class SoftDeleteModel(models.Model):
+    """Abstract base providing soft-delete semantics."""
+
     is_deleted = models.BooleanField(default=False, db_index=True)
     deleted_at = models.DateTimeField(null=True, blank=True)
 

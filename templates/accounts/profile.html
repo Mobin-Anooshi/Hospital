@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}پروفایل — بیمارستان قیاسی{% endblock %}
+{% block title %}پروفایل — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
 <div class="profile-grid">
@@ -8,7 +9,6 @@
     <div class="card">
         <h2>👤 اطلاعات شخصی</h2>
 
-        <!-- Read-only phone -->
         <div class="profile-field">
             <label>شماره موبایل</label>
             <span class="profile-readonly">{{ user.phone_number|default:"—" }}</span>
@@ -33,17 +33,13 @@
             {{ form.gender }}
             {% if form.gender.errors %}<p class="field-error">{{ form.gender.errors.0 }}</p>{% endif %}
 
-            <label for="id_user_type">نوع کاربر</label>
-            {{ form.user_type }}
-            {% if form.user_type.errors %}<p class="field-error">{{ form.user_type.errors.0 }}</p>{% endif %}
-
             {% if form.non_field_errors %}
-            <div style="color:#e74c3c;margin-bottom:1rem;">
-                {% for err in form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+            <div class="auth-errors">
+                {% for err in form.non_field_errors %}<p class="error">{{ err }}</p>{% endfor %}
             </div>
             {% endif %}
 
-            <button type="submit" class="btn btn-success" style="width:100%;margin-top:0.5rem;">💾 ذخیره تغییرات</button>
+            <button type="submit" class="btn btn-success btn-block" style="margin-top:0.5rem;">💾 ذخیره تغییرات</button>
         </form>
     </div>
 
@@ -66,17 +62,20 @@
             {% if pw_form.new_password2.errors %}<p class="field-error">{{ pw_form.new_password2.errors.0 }}</p>{% endif %}
 
             {% if pw_form.non_field_errors %}
-            <div style="color:#e74c3c;margin-bottom:1rem;">
-                {% for err in pw_form.non_field_errors %}<p>{{ err }}</p>{% endfor %}
+            <div class="auth-errors">
+                {% for err in pw_form.non_field_errors %}<p class="error">{{ err }}</p>{% endfor %}
             </div>
             {% endif %}
 
-            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">🔑 تغییر رمز</button>
+            <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.5rem;">🔑 تغییر رمز</button>
         </form>
     </div>
 </div>
 
 <style>
+/* ============================================================
+   Profile — 2-column grid
+   ============================================================ */
 .profile-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -92,13 +91,12 @@
     display: inline-block;
     background: #f0f4f8;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     padding: 0.5rem 0.75rem;
     font-size: 0.9rem;
-    color: var(--text-light);
+    color: var(--text-muted);
     direction: ltr;
     text-align: left;
 }
-.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
 </style>
 {% endblock %}

@@ -1,40 +1,50 @@
 {% extends "panel/base_panel.html" %}
+{% load shamsi_tags %}
 
 {% block title %}داشبورد{% endblock %}
 
 {% block content %}
-<h2 style="margin-bottom: 1.25rem;">داشبورد مدیریت</h2>
+<h2 style="margin-bottom: 1.25rem;">📊 داشبورد مدیریت</h2>
 
 <div class="stats-grid">
     <div class="stat-card">
-        <div class="stat-number">{{ hospitals_count }}</div>
+        <div class="stat-number">{{ hospitals_count|to_persian_digits }}</div>
         <div class="stat-label">بیمارستان</div>
     </div>
     <div class="stat-card">
-        <div class="stat-number">{{ doctors_count }}</div>
+        <div class="stat-number">{{ doctors_count|to_persian_digits }}</div>
         <div class="stat-label">پزشک</div>
     </div>
     <div class="stat-card">
-        <div class="stat-number">{{ patients_count }}</div>
+        <div class="stat-number">{{ patients_count|to_persian_digits }}</div>
         <div class="stat-label">بیمار</div>
     </div>
     <div class="stat-card">
-        <div class="stat-number">{{ appointments_today_count }}</div>
+        <div class="stat-number">{{ appointments_today_count|to_persian_digits }}</div>
         <div class="stat-label">نوبت امروز</div>
     </div>
     <div class="stat-card">
-        <div class="stat-number">{{ available_slots_count }}</div>
+        <div class="stat-number">{{ available_slots_count|to_persian_digits }}</div>
         <div class="stat-label">زمان موجود</div>
     </div>
     <div class="stat-card">
-        <div class="stat-number">{{ cancelled_slots_count }}</div>
+        <div class="stat-number">{{ cancelled_slots_count|to_persian_digits }}</div>
         <div class="stat-label">نوبت لغوشده</div>
     </div>
 </div>
 
+<!-- Schedule extension -->
 <div class="card">
-    <h3>دسترسی سریع</h3>
-    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.75rem;">
+    <h3>🕐 مدیریت برنامه هفتگی</h3>
+    <form method="post" action="{% url 'panel:run_schedule_extension' %}" style="margin-top: 0.75rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">🔄 تمدید نوبت‌های هفتگی</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>⚡ دسترسی سریع</h3>
+    <div class="actions" style="margin-top: 0.75rem;">
         <a href="{% url 'panel:hospital_add' %}" class="btn btn-success">افزودن بیمارستان</a>
         <a href="{% url 'panel:clinic_add' %}" class="btn btn-success">افزودن کلینیک</a>
         <a href="{% url 'panel:insurance_type_add' %}" class="btn btn-success">افزودن نوع بیمه</a>

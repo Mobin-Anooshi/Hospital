@@ -1,14 +1,17 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}دکتر {{ dr_specialist.doctor.get_full_name|default:dr_specialist.doctor.email }} — بیمارستان قیاسی{% endblock %}
+{% block title %}دکتر {{ dr_specialist.doctor|display_name }} — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
-<!-- Doctor Profile Header -->
+<!-- Doctor Profile Hero -->
 <div class="card doctor-profile">
     <div class="profile-header">
-        <div class="profile-avatar">👨‍⚕️</div>
+        <div class="profile-avatar">
+            {{ dr_specialist.doctor.first_name.0|default:"👨‍⚕️" }}{{ dr_specialist.doctor.last_name.0|default:"" }}
+        </div>
         <div class="profile-info">
-            <h2>دکتر {{ dr_specialist.doctor.get_full_name|default:dr_specialist.doctor.email }}</h2>
+            <h2>دکتر {{ dr_specialist.doctor|display_name }}</h2>
             <div class="profile-meta">
                 <span class="specialty-badge">{{ dr_specialist.specialist_clinic.specialist.speciality }}</span>
                 <span class="meta-item">🏥 {{ dr_specialist.specialist_clinic.clinic.title }}</span>
@@ -17,7 +20,7 @@
             </div>
         </div>
     </div>
-    <a href="{% url 'appointments:book_slot' dr_specialist.pk %}" class="btn btn-success" style="margin-top: 1rem;">رزرو نوبت</a>
+    <a href="{% url 'appointments:book_slot' dr_specialist.pk %}" class="btn btn-success btn-lg" style="margin-top: 1rem;">رزرو نوبت</a>
 </div>
 
 <!-- Available Slots -->
@@ -28,13 +31,13 @@
         {% for date_group in date_list %}
         <div class="slot-date-group">
             <div class="slot-date-header">
-                <span class="date-day">{{ date_group.list.0.get_week_day_display }}</span>
-                <span class="date-value">{{ date_group.grouper }}</span>
+                <span class="date-day">{{ date_group.list.0.get_week_day_display|weekday_persian }}</span>
+                <span class="date-value">{{ date_group.grouper|to_shamsi_date }}</span>
             </div>
             <div class="slot-chips">
                 {% for slot in date_group.list %}
                 <a href="{% url 'appointments:book_slot' dr_specialist.pk %}" class="slot-chip available">
-                    {{ slot.start_hour }} - {{ slot.end_hour }}
+                    🕐 {{ slot.start_hour }} — {{ slot.end_hour }}
                 </a>
                 {% endfor %}
             </div>
@@ -51,7 +54,7 @@
     {% for comment in comments %}
     <div class="comment-item">
         <p class="comment-text">{{ comment.comment }}</p>
-        <span class="comment-meta">{{ comment.created_at|date:"Y-m-d" }} · ❤️ {{ comment.like_count }} پسندیدن</span>
+        <span class="comment-meta">{{ comment.created_at|to_shamsi }} · ❤️ {{ comment.like_count }} پسندیدن</span>
     </div>
     {% empty %}
     <p class="empty-slots">هنوز نظری ثبت نشده است.</p>
@@ -59,44 +62,51 @@
 </div>
 
 <style>
+/* ============================================================
+   Doctor Detail
+   ============================================================ */
 .doctor-profile { padding: 1.75rem; }
 .profile-header { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-.profile-avatar { font-size: 3rem; flex-shrink: 0; }
+.profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
 .profile-info h2 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.35rem; }
 .profile-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .specialty-badge { display: inline-block; background: #e8f4fd; color: var(--primary); padding: 0.2rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: 500; }
-.meta-item { font-size: 0.85rem; color: var(--text-light); }
+.meta-item { font-size: 0.85rem; color: var(--text-muted); }
 
 /* Slots */
 .slot-date-group { margin-bottom: 1.25rem; }
 .slot-date-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--primary); }
 .date-day { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
-.date-value { color: var(--text-light); font-size: 0.85rem; }
+.date-value { color: var(--text-muted); font-size: 0.85rem; }
 .slot-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .slot-chip {
     display: inline-block;
     padding: 0.45rem 1rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-size: 0.85rem;
     text-decoration: none;
     font-weight: 500;
-    transition: all 0.15s;
+    transition: var(--transition);
 }
-.slot-chip.available {
-    background: #e8f8f0;
-    color: var(--accent);
-    border: 1px solid #b2dfdb;
-}
-.slot-chip.available:hover {
-    background: var(--accent);
-    color: #fff;
-}
+.slot-chip.available { background: #e8f8f0; color: var(--accent); border: 1px solid #b2dfdb; }
+.slot-chip.available:hover { background: var(--accent); color: #fff; }
 
 /* Comments */
 .comment-item { padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
 .comment-item:last-child { border-bottom: none; }
 .comment-text { line-height: 1.7; margin-bottom: 0.35rem; }
-.comment-meta { font-size: 0.8rem; color: var(--text-light); }
-.empty-slots { color: var(--text-light); padding: 1rem 0; }
+.comment-meta { font-size: 0.8rem; color: var(--text-muted); }
+.empty-slots { color: var(--text-muted); padding: 1rem 0; }
 </style>
 {% endblock %}

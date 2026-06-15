@@ -1,31 +1,77 @@
 {% extends "base.html" %}
 
-{% block title %}بیمارستان‌ها — بیمارستان قیاسی{% endblock %}
+{% block title %}بیمارستان‌ها — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
 <div class="card">
-    <h2>بیمارستان‌ها</h2>
-    <table>
-        <thead>
-            <tr>
-                <th>نام</th>
-                <th>آدرس</th>
-                <th>تلفن</th>
-                <th>هزینه ویزیت</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for hospital in hospitals %}
-            <tr>
-                <td><a href="{% url 'hospital:detail' hospital.pk %}">{{ hospital.title }}</a></td>
-                <td>{{ hospital.address }}</td>
-                <td>{{ hospital.phone_number }}</td>
-                <td>{{ hospital.visit_reserve_fee }}</td>
-            </tr>
-            {% empty %}
-            <tr><td colspan="4">هیچ بیمارستانی یافت نشد.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <h2>🏥 بیمارستان‌ها</h2>
+    {% if hospitals %}
+    <div class="hide-mobile">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>نام</th>
+                        <th>آدرس</th>
+                        <th>تلفن</th>
+                        <th>هزینه ویزیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hospital in hospitals %}
+                    <tr>
+                        <td><strong>{{ hospital.title }}</strong></td>
+                        <td>{{ hospital.address }}</td>
+                        <td>{{ hospital.phone_number }}</td>
+                        <td>{{ hospital.visit_reserve_fee }}</td>
+                        <td><a href="{% url 'hospital:detail' hospital.pk %}" class="btn btn-primary btn-sm">مشاهده</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="hide-desktop">
+        {% for hospital in hospitals %}
+        <div class="hospital-card">
+            <div class="hospital-info">
+                <strong>{{ hospital.title }}</strong>
+                <span class="hospital-meta">📍 {{ hospital.address }}</span>
+                <span class="hospital-meta">📞 {{ hospital.phone_number }}</span>
+                <span class="hospital-meta">💰 {{ hospital.visit_reserve_fee }}</span>
+            </div>
+            <a href="{% url 'hospital:detail' hospital.pk %}" class="btn btn-primary btn-sm">مشاهده</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-msg">هیچ بیمارستانی یافت نشد.</p>
+    {% endif %}
 </div>
+
+<style>
+/* ============================================================
+   Hospital List
+   ============================================================ */
+.hospital-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+.hospital-info { display: flex; flex-direction: column; gap: 0.25rem; }
+.hospital-meta { font-size: 0.85rem; color: var(--text-muted); }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1.5rem; }
+
+@media (min-width: 769px) { .hide-desktop { display: none !important; } }
+@media (max-width: 768px) { .hide-mobile { display: none !important; } }
+</style>
 {% endblock %}

@@ -45,4 +45,10 @@ urlpatterns = [
     # Secretaries
     path("secretaries/", views.SecretaryListView.as_view(), name="secretary_list"),
     path("secretaries/add/", views.CreateSecretaryView.as_view(), name="secretary_add"),
+
+    # Timings
+    path("timings/", views.TimingListView.as_view(), name="timings"),
+
+    # Schedule extension
+    path("run-schedule-extension/", views.RunScheduleExtensionView.as_view(), name="run_schedule_extension"),
 ]

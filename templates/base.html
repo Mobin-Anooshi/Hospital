@@ -1,108 +1,370 @@
+{% load shamsi_tags %}
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}بیمارستان{% endblock %}</title>
+    <!-- Vazirmatn Persian font -->
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
     <style>
+        /* ============================================================
+           Design System — متغیرهای CSS
+           Color palette, typography, spacing, shadows, radii
+           ============================================================ */
         :root {
             --primary: #1a5276;
+            --primary-light: #2980b9;
             --primary-dark: #154360;
             --accent: #27ae60;
+            --accent-light: #2ecc71;
             --accent-dark: #1e8449;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
             --bg: #f0f4f8;
             --card-bg: #ffffff;
             --text: #2c3e50;
-            --text-light: #7f8c8d;
-            --border: #e2e8f0;
+            --text-muted: #7f8c8d;
+            --border: #dee2e6;
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+            --radius: 12px;
+            --radius-sm: 6px;
+            --transition: all 0.2s ease;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Vazirmatn', 'Tahoma', sans-serif; background: var(--bg); color: var(--text); direction: rtl; text-align: right; min-height: 100vh; display: flex; flex-direction: column; }
 
-        /* Navbar */
-        .navbar { background: var(--primary); padding: 0 2rem; display: flex; align-items: center; height: 64px; gap: 0.5rem; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-        .navbar a { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 0.9rem; padding: 0.5rem 0.75rem; border-radius: 6px; transition: all 0.2s; }
-        .navbar a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-        .navbar a.active { color: #fff; background: rgba(255,255,255,0.15); font-weight: 600; }
-        .navbar .brand { font-weight: 700; font-size: 1.15rem; margin-right: auto; color: #fff !important; padding: 0; background: none !important; }
-        .navbar .brand:hover { background: none !important; }
-        .navbar .user-greeting { color: rgba(255,255,255,0.7); font-size: 0.85rem; padding: 0 0.5rem; }
-        .navbar .nav-profile { background: rgba(255,255,255,0.12); font-weight: 600; }
-        .navbar .logout-btn { background: none; border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85); font-size: 0.85rem; cursor: pointer; padding: 0.4rem 0.75rem; border-radius: 6px; font-family: 'Vazirmatn', 'Tahoma', sans-serif; transition: all 0.2s; }
-        .navbar .logout-btn:hover { border-color: #e74c3c; color: #e74c3c; background: rgba(231,76,60,0.1); }
-        .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; padding: 0.5rem; }
+        /* ============================================================
+           Reset & Base
+           ============================================================ */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 14px; }
+        body {
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            direction: rtl;
+            text-align: right;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+        a { color: var(--primary-light); text-decoration: none; transition: var(--transition); }
+        a:hover { color: var(--primary); }
+
+        /* ============================================================
+           Navbar — sticky with blur
+           ============================================================ */
+        .navbar {
+            background: rgba(26, 82, 118, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            height: 64px;
+            gap: 0.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        }
+        .navbar .brand {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #fff !important;
+            margin-right: auto;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .navbar .brand:hover { opacity: 0.9; }
         .nav-links { display: flex; align-items: center; gap: 0.25rem; }
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.2s;
+        }
+        .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 60%; }
+        .nav-links a.active { color: #fff; font-weight: 600; }
+        .nav-profile { background: rgba(255,255,255,0.15) !important; font-weight: 600; }
+        .user-greeting { color: rgba(255,255,255,0.7); font-size: 0.85rem; padding: 0 0.5rem; }
+        .logout-btn {
+            background: none;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.85);
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            transition: var(--transition);
+        }
+        .logout-btn:hover { border-color: var(--danger); color: var(--danger); background: rgba(231,76,60,0.1); }
+
+        /* Hamburger — visible only on mobile */
+        .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; padding: 0.5rem; }
+
+        /* User dropdown — CSS-only */
+        .user-dropdown { position: relative; }
+        .user-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--card-bg);
+            min-width: 180px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            padding: 0.5rem 0;
+            z-index: 200;
+        }
+        .user-dropdown:hover .user-dropdown-menu { display: block; }
+        .user-dropdown-menu a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--text) !important;
+            font-size: 0.88rem;
+        }
+        .user-dropdown-menu a:hover { background: var(--bg); }
 
         /* Mobile nav */
         @media (max-width: 768px) {
             .nav-toggle { display: block; }
-            .nav-links { display: none; position: absolute; top: 64px; right: 0; left: 0; background: var(--primary); flex-direction: column; padding: 1rem; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 64px; right: 0; left: 0;
+                background: var(--primary);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            }
             .nav-links.open { display: flex; }
             .navbar { padding: 0 1rem; }
-            .navbar .user-greeting { display: none; }
+            .user-greeting { display: none; }
         }
 
-        /* Container */
-        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; flex: 1; width: 100%; }
+        /* ============================================================
+           Container
+           ============================================================ */
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem; flex: 1; width: 100%; }
 
-        /* Cards */
-        .card { background: var(--card-bg); border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); padding: 1.5rem; margin-bottom: 1rem; border: 1px solid var(--border); }
-        .card h2 { margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem; }
+        /* ============================================================
+           Cards
+           ============================================================ */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); }
+        .card h2 { margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem; font-weight: 700; }
+        .card h3 { margin-bottom: 0.75rem; color: var(--primary); font-size: 1.05rem; font-weight: 600; }
 
-        /* Messages */
+        /* ============================================================
+           Messages — toast notifications (auto-hide after 4s)
+           ============================================================ */
         .messages { list-style: none; margin-bottom: 1rem; }
-        .messages li { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 0.5rem; font-size: 0.9rem; }
-        .messages .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-        .messages .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-        .messages .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .messages li {
+            padding: 0.85rem 1.1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            animation: toast-in 0.3s ease, toast-out 0.3s ease 3.7s forwards;
+            border-right: 4px solid transparent;
+        }
+        .messages .success { background: #d5f5e3; color: #1e8449; border-right-color: var(--accent); }
+        .messages .error { background: #fadbd8; color: #922b21; border-right-color: var(--danger); }
+        .messages .warning { background: #fef9e7; color: #7d6608; border-right-color: var(--warning); }
+        .messages .info { background: #d6eaf8; color: #1a5276; border-right-color: var(--info); }
+        @keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes toast-out { to { opacity: 0; transform: translateY(-8px); } }
 
-        /* Form controls */
-        .form-control { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; margin-bottom: 0.75rem; font-family: 'Vazirmatn', 'Tahoma', sans-serif; transition: border-color 0.2s; }
-        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,82,118,0.1); }
-        label { display: block; margin-bottom: 0.3rem; font-weight: 600; font-size: 0.9rem; color: var(--text); }
+        /* ============================================================
+           Forms
+           ============================================================ */
+        .form-control {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            transition: var(--transition);
+            background: #fff;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,82,118,0.12);
+        }
+        label {
+            display: block;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+        .required-star { color: var(--danger); }
+        .field-error {
+            color: var(--danger);
+            font-size: 0.82rem;
+            margin-top: -0.5rem;
+            margin-bottom: 0.75rem;
+        }
 
-        /* Buttons */
-        .btn { display: inline-block; padding: 0.55rem 1.25rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; text-decoration: none; font-family: 'Vazirmatn', 'Tahoma', sans-serif; transition: all 0.2s; font-weight: 500; }
-        .btn-primary { background: var(--primary); color: #fff; }
-        .btn-primary:hover { background: var(--primary-dark); }
-        .btn-danger { background: #e74c3c; color: #fff; }
-        .btn-danger:hover { background: #c0392b; }
-        .btn-success { background: var(--accent); color: #fff; }
-        .btn-success:hover { background: var(--accent-dark); }
-        .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        /* ============================================================
+           Buttons
+           ============================================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.6rem 1.3rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            transition: var(--transition);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); }
+        .btn-success { background: linear-gradient(135deg, var(--accent), var(--accent-light)); color: #fff; }
+        .btn-success:hover { background: linear-gradient(135deg, var(--accent-dark), var(--accent)); }
+        .btn-danger { background: linear-gradient(135deg, #e74c3c, #c0392b); color: #fff; }
+        .btn-warning { background: linear-gradient(135deg, #f39c12, #e67e22); color: #fff; }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
+        }
         .btn-outline:hover { background: var(--primary); color: #fff; }
-        .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.82rem; }
+        .btn-sm { padding: 0.35rem 0.8rem; font-size: 0.82rem; }
+        .btn-lg { padding: 0.75rem 2rem; font-size: 1rem; }
+        .btn-block { width: 100%; }
 
-        /* Table */
+        /* ============================================================
+           Tables
+           ============================================================ */
+        .table-wrap { overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 0.75rem; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-        th { background: #f8f9fa; font-weight: 600; color: var(--primary); }
+        th, td { padding: 0.75rem 0.85rem; text-align: right; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+        th { background: #f8f9fa; font-weight: 600; color: var(--primary); white-space: nowrap; }
+        tbody tr:hover { background: #fafbfc; }
 
-        /* Filters */
-        .filters { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
-        .filters select { padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px; font-family: 'Vazirmatn', 'Tahoma', sans-serif; background: #fff; }
+        /* ============================================================
+           Status Badges — consistent across all templates
+           ============================================================ */
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+        .badge-available { background: #d5f5e3; color: #1e8449; }
+        .badge-reserved { background: #d6eaf8; color: #1a5276; }
+        .badge-visited { background: #d5f5e3; color: #1e8449; border: 1px solid var(--accent); }
+        .badge-cancelled { background: #fadbd8; color: #922b21; }
+        .badge-waiting { background: #fef9e7; color: #7d6608; }
+        .badge-absent { background: #f2f3f4; color: #566573; }
+        /* Legacy aliases */
+        .badge-success { background: #d5f5e3; color: #1e8449; }
+        .badge-warning { background: #fef9e7; color: #7d6608; }
+        .badge-danger { background: #fadbd8; color: #922b21; }
+        .badge-info { background: #d6eaf8; color: #1a5276; }
+        .badge-primary { background: #d6eaf8; color: #1a5276; }
 
-        /* Badges */
-        .badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 12px; font-size: 0.78rem; font-weight: 500; }
-        .badge-success { background: #d4edda; color: #155724; }
-        .badge-warning { background: #fff3cd; color: #856404; }
-        .badge-danger { background: #f8d7da; color: #721c24; }
-        .badge-info { background: #d1ecf1; color: #0c5460; }
-        .badge-primary { background: #cce5ff; color: #004085; }
+        /* ============================================================
+           Filters
+           ============================================================ */
+        .filters { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; align-items: flex-end; }
+        .filters select, .filters input {
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+            background: #fff;
+        }
 
-        /* Footer */
-        .footer { background: var(--primary); color: rgba(255,255,255,0.7); text-align: center; padding: 1.25rem; font-size: 0.85rem; margin-top: auto; }
-        .footer strong { color: #fff; }
+        /* ============================================================
+           Footer — 3 columns → 1 on mobile
+           ============================================================ */
+        .footer {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: rgba(255,255,255,0.8);
+            padding: 2.5rem 1.25rem;
+            margin-top: auto;
+        }
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .footer h4 { color: #fff; margin-bottom: 0.75rem; font-size: 1rem; }
+        .footer p, .footer a { color: rgba(255,255,255,0.75); font-size: 0.88rem; line-height: 1.8; }
+        .footer a:hover { color: #fff; }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+        }
+
+        /* ============================================================
+           Responsive helpers
+           ============================================================ */
+        @media (max-width: 768px) {
+            .hide-mobile { display: none !important; }
+        }
     </style>
 </head>
 <body>
+    <!-- ============================================================
+         Navbar
+         ============================================================ -->
     <nav class="navbar">
-        <a href="/" class="brand">🏥 بیمارستان قیاسی</a>
-        <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+        <a href="/" class="brand">🏥 بیمارستان غیاثی</a>
+        <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="منو">☰</button>
         <div class="nav-links" id="navLinks">
             {% if user.is_authenticated %}
-                <a href="{% url 'hospital:list' %}">بیمارستان‌ها</a>
                 <a href="{% url 'appointments:doctor_list' %}">پزشکان</a>
                 {% with roles=user.roles.all %}
                     {% for role in roles %}
@@ -113,6 +375,8 @@
                             <a href="{% url 'wallet:detail' %}">کیف پول</a>
                         {% elif role.name == 'doctor' %}
                             <a href="{% url 'appointments:doctor_dashboard' %}">داشبورد</a>
+                            <a href="{% url 'appointments:doctor_visit_room' %}">اتاق ویزیت</a>
+                            <a href="{% url 'appointments:doctor_timings' %}">برنامه هفتگی</a>
                         {% elif role.name == 'secretary' %}
                             <a href="{% url 'appointments:secretary_dashboard' %}">داشبورد</a>
                         {% endif %}
@@ -127,12 +391,18 @@
                     <a href="/admin/">مدیریت</a>
                     <a href="{% url 'panel:dashboard' %}">پنل مدیریت</a>
                 {% endif %}
-                <a href="{% url 'accounts:profile' %}" class="nav-profile">👤 پروفایل</a>
-                <span class="user-greeting">خوش آمدید، {{ user.get_full_name|default:user.email }}</span>
-                <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button type="submit" class="logout-btn">خروج</button>
-                </form>
+
+                <!-- User dropdown -->
+                <div class="user-dropdown">
+                    <a href="{% url 'accounts:profile' %}" class="nav-profile">👤 {{ user|display_name }}</a>
+                    <div class="user-dropdown-menu">
+                        <a href="{% url 'accounts:profile' %}">پروفایل</a>
+                        <form method="post" action="{% url 'accounts:logout' %}">
+                            {% csrf_token %}
+                            <button type="submit" style="width:100%;text-align:right;background:none;border:none;padding:0.5rem 1rem;cursor:pointer;font-family:inherit;font-size:0.88rem;color:var(--danger);">🚪 خروج</button>
+                        </form>
+                    </div>
+                </div>
             {% else %}
                 <a href="{% url 'accounts:login' %}">ورود</a>
                 <a href="{% url 'accounts:register' %}">ثبت‌نام</a>
@@ -140,7 +410,10 @@
         </div>
     </nav>
 
-    <div class="container">
+    <!-- ============================================================
+         Main content
+         ============================================================ -->
+    <main class="container">
         {% if messages %}
         <ul class="messages">
             {% for message in messages %}
@@ -150,10 +423,37 @@
         {% endif %}
 
         {% block content %}{% endblock %}
-    </div>
+    </main>
 
+    <!-- ============================================================
+         Footer
+         ============================================================ -->
     <footer class="footer">
-        <strong>بیمارستان قیاسی</strong> | تمام حقوق محفوظ است &copy; {{ now|default:"2026" }}
+        <div class="footer-grid">
+            <div>
+                <h4>🏥 بیمارستان خیریه غیاثی</h4>
+                <p>سامانه نوبت‌دهی آنلاین بیمارستان غیاثی. رزرو آسان، پیگیری سوابق پزشکی و مدیریت نوبت‌ها به‌صورت یکپارچه.</p>
+            </div>
+            <div>
+                <h4>دسترسی سریع</h4>
+                <p>
+                    <a href="{% url 'appointments:doctor_list' %}">لیست پزشکان</a><br>
+                    <a href="{% url 'accounts:register' %}">ثبت‌نام</a><br>
+                    <a href="{% url 'accounts:login' %}">ورود</a>
+                </p>
+            </div>
+            <div>
+                <h4>تماس با ما</h4>
+                <p>
+                    📞 تلفن: ۰۲۱-۱۲۳۴۵۶۷۸<br>
+                    📧 ایمیل: info@qiyasi.hospital<br>
+                    📍 آدرس: تهران، خیابان ولیعصر
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <strong>بیمارستان غیاثی</strong> | تمام حقوق محفوظ است &copy; {{ now|default:"2026" }}
+        </div>
     </footer>
 </body>
 </html>

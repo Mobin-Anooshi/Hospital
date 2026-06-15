@@ -8,6 +8,8 @@ from insurance.models import BaseInsurance
 
 
 class InsuranceListView(PatientRequiredMixin, ListView):
+    """List the current patient's insurance policies."""
+
     model = BaseInsurance
     template_name = "insurance/insurance_list.html"
     context_object_name = "insurances"
@@ -19,6 +21,8 @@ class InsuranceListView(PatientRequiredMixin, ListView):
 
 
 class AddInsuranceView(PatientRequiredMixin, CreateView):
+    """Add a new insurance policy for the current patient."""
+
     model = BaseInsurance
     form_class = InsuranceForm
     template_name = "insurance/insurance_form.html"

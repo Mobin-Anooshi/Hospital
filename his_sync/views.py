@@ -32,6 +32,8 @@ _Staff = StaffRequiredMixin()
 
 
 class PatientBedriddenListView(_Staff, ListView):
+    """Staff list view for PatientBedridden records."""
+
     model = PatientBedridden
     template_name = "his_sync/patient_bedridden_list.html"
     context_object_name = "records"
@@ -49,6 +51,8 @@ class PatientBedriddenListView(_Staff, ListView):
 
 
 class PatientDrugListView(_Staff, ListView):
+    """Staff list view for PatientDrug records."""
+
     model = PatientDrug
     template_name = "his_sync/patient_drug_list.html"
     context_object_name = "records"
@@ -66,6 +70,8 @@ class PatientDrugListView(_Staff, ListView):
 
 
 class PatientGivenServiceListView(_Staff, ListView):
+    """Staff list view for PatientGivenService records."""
+
     model = PatientGivenService
     template_name = "his_sync/patient_given_service_list.html"
     context_object_name = "records"
@@ -83,6 +89,8 @@ class PatientGivenServiceListView(_Staff, ListView):
 
 
 class PatientMarcoPacsListView(_Staff, ListView):
+    """Staff list view for PatientMarcoPacs records."""
+
     model = PatientMarcoPacs
     template_name = "his_sync/patient_marco_pacs_list.html"
     context_object_name = "records"
@@ -100,6 +108,8 @@ class PatientMarcoPacsListView(_Staff, ListView):
 
 
 class PatientReceptionListView(_Staff, ListView):
+    """Staff list view for PatientReception records."""
+
     model = PatientReception
     template_name = "his_sync/patient_reception_list.html"
     context_object_name = "records"
@@ -117,6 +127,8 @@ class PatientReceptionListView(_Staff, ListView):
 
 
 class ServiceTypesListView(_Staff, ListView):
+    """Staff list view for ServiceTypes."""
+
     model = ServiceTypes
     template_name = "his_sync/service_types_list.html"
     context_object_name = "records"

@@ -1,29 +1,26 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}سوابق پزشکی — بیمارستان قیاسی{% endblock %}
+{% block title %}سوابق پزشکی — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
 
 {% if not has_national_id %}
 <!-- No national_id — prompt to complete profile -->
-<div class="card" style="text-align:center;padding:2rem;">
-    <div style="font-size:2.5rem;margin-bottom:0.75rem;">⚠️</div>
+<div class="card empty-state-card">
+    <div class="empty-icon">⚠️</div>
     <h2>تکمیل پروفایل الزامی است</h2>
-    <p style="color:var(--text-light);margin:0.75rem 0 1.25rem;">
-        برای مشاهده سوابق پزشکی، ابتدا کد ملی خود را در پروفایل وارد کنید.
-    </p>
+    <p>برای مشاهده سوابق پزشکی، ابتدا کد ملی خود را در پروفایل وارد کنید.</p>
     <a href="{% url 'accounts:profile' %}" class="btn btn-primary">تکمیل پروفایل</a>
 </div>
 
 {% else %}
 <!-- Has national_id — show history -->
 <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;">
+    <div class="history-header">
         <div>
             <h2>🏥 سوابق پزشکی شما</h2>
-            <p style="color:var(--text-light);font-size:0.85rem;">
-                کد ملی: <strong>{{ national_id }}</strong>
-            </p>
+            <p class="history-meta">کد ملی: <strong>{{ national_id }}</strong></p>
         </div>
         {% if not pending_request %}
         <form method="post">
@@ -48,14 +45,14 @@
     {% for req in sync_requests %}
     <div class="sync-request">
         <span class="badge
-            {% if req.status == 'PENDING' %}badge-warning
+            {% if req.status == 'PENDING' %}badge-waiting
             {% elif req.status == 'PROCESSING' %}badge-info
-            {% elif req.status == 'COMPLETED' %}badge-success
-            {% elif req.status == 'FAILED' %}badge-danger
+            {% elif req.status == 'COMPLETED' %}badge-visited
+            {% elif req.status == 'FAILED' %}badge-cancelled
             {% endif %}">
-            {{ req.get_status_display }}
+            {{ req.status|visit_status_persian }}
         </span>
-        <span class="sync-date">{{ req.requested_at|date:"Y-m-d H:i" }}</span>
+        <span class="sync-date">{{ req.requested_at|to_shamsi }}</span>
     </div>
     {% endfor %}
 </div>
@@ -66,19 +63,21 @@
     <summary>📋 پذیرش‌ها <span class="count">({{ receptions|length }})</span></summary>
     <div class="history-content">
         {% if receptions %}
-        <table>
-            <thead><tr><th>کد پذیرش</th><th>تاریخ</th><th>ساعت</th><th>کد ملی</th></tr></thead>
-            <tbody>
-                {% for r in receptions %}
-                <tr>
-                    <td>{{ r.reception_code|default:"—" }}</td>
-                    <td>{{ r.reception_date|default:"—" }}</td>
-                    <td>{{ r.reception_time|default:"—" }}</td>
-                    <td>{{ r.national_no }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>کد پذیرش</th><th>تاریخ</th><th>ساعت</th><th>کد ملی</th></tr></thead>
+                <tbody>
+                    {% for r in receptions %}
+                    <tr>
+                        <td>{{ r.reception_code|default:"—" }}</td>
+                        <td>{{ r.reception_date|default:"—" }}</td>
+                        <td>{{ r.reception_time|default:"—" }}</td>
+                        <td>{{ r.national_no }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}<p class="empty-msg">پذیرشی یافت نشد.</p>{% endif %}
     </div>
 </details>
@@ -88,18 +87,20 @@
     <summary>💊 داروها <span class="count">({{ drugs|length }})</span></summary>
     <div class="history-content">
         {% if drugs %}
-        <table>
-            <thead><tr><th>نام دارو</th><th>کد تجویز</th><th>تاریخ پاسخ</th></tr></thead>
-            <tbody>
-                {% for d in drugs %}
-                <tr>
-                    <td>{{ d.drug_complete_name|default:"—" }}</td>
-                    <td>{{ d.referral_code|default:"—" }}</td>
-                    <td>{{ d.document_answer_date|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>نام دارو</th><th>کد تجویز</th><th>تاریخ پاسخ</th></tr></thead>
+                <tbody>
+                    {% for d in drugs %}
+                    <tr>
+                        <td>{{ d.drug_complete_name|default:"—" }}</td>
+                        <td>{{ d.referral_code|default:"—" }}</td>
+                        <td>{{ d.document_answer_date|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}<p class="empty-msg">دارویی یافت نشد.</p>{% endif %}
     </div>
 </details>
@@ -109,18 +110,20 @@
     <summary>🔬 خدمات دریافتی <span class="count">({{ services|length }})</span></summary>
     <div class="history-content">
         {% if services %}
-        <table>
-            <thead><tr><th>خدمت</th><th>پاسخ</th><th>واحد</th></tr></thead>
-            <tbody>
-                {% for s in services %}
-                <tr>
-                    <td>{{ s.service_name|default:"—" }}</td>
-                    <td>{{ s.answer|default:"—" }}</td>
-                    <td>{{ s.unit_name|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>خدمت</th><th>پاسخ</th><th>واحد</th></tr></thead>
+                <tbody>
+                    {% for s in services %}
+                    <tr>
+                        <td>{{ s.service_name|default:"—" }}</td>
+                        <td>{{ s.answer|default:"—" }}</td>
+                        <td>{{ s.unit_name|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}<p class="empty-msg">خدمتی یافت نشد.</p>{% endif %}
     </div>
 </details>
@@ -130,19 +133,21 @@
     <summary>🖼 تصویربرداری <span class="count">({{ pacs|length }})</span></summary>
     <div class="history-content">
         {% if pacs %}
-        <table>
-            <thead><tr><th>نام</th><th>کد پذیرش</th><th>تاریخ</th><th>لینک PACS</th></tr></thead>
-            <tbody>
-                {% for p in pacs %}
-                <tr>
-                    <td>{{ p.full_name|default:"—" }}</td>
-                    <td>{{ p.reception_code|default:"—" }}</td>
-                    <td>{{ p.reception_date|default:"—" }}</td>
-                    <td>{% if p.pacs_url %}<a href="{{ p.pacs_url }}" target="_blank">مشاهده</a>{% else %}—{% endif %}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>نام</th><th>کد پذیرش</th><th>تاریخ</th><th>لینک PACS</th></tr></thead>
+                <tbody>
+                    {% for p in pacs %}
+                    <tr>
+                        <td>{{ p.full_name|default:"—" }}</td>
+                        <td>{{ p.reception_code|default:"—" }}</td>
+                        <td>{{ p.reception_date|default:"—" }}</td>
+                        <td>{% if p.pacs_url %}<a href="{{ p.pacs_url }}" target="_blank">مشاهده</a>{% else %}—{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}<p class="empty-msg">تصویربرداری یافت نشد.</p>{% endif %}
     </div>
 </details>
@@ -152,19 +157,21 @@
     <summary>🛏 بستری‌ها <span class="count">({{ bedridden|length }})</span></summary>
     <div class="history-content">
         {% if bedridden %}
-        <table>
-            <thead><tr><th>کد</th><th>تاریخ ارجاع</th><th>کد تخت</th><th>تاریخ ترخیص</th></tr></thead>
-            <tbody>
-                {% for b in bedridden %}
-                <tr>
-                    <td>{{ b.code|default:"—" }}</td>
-                    <td>{{ b.referral_date|default:"—" }}</td>
-                    <td>{{ b.bed_code|default:"—" }}</td>
-                    <td>{{ b.release_date|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>کد</th><th>تاریخ ارجاع</th><th>کد تخت</th><th>تاریخ ترخیص</th></tr></thead>
+                <tbody>
+                    {% for b in bedridden %}
+                    <tr>
+                        <td>{{ b.code|default:"—" }}</td>
+                        <td>{{ b.referral_date|default:"—" }}</td>
+                        <td>{{ b.bed_code|default:"—" }}</td>
+                        <td>{{ b.release_date|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
         {% else %}<p class="empty-msg">بستری‌ای یافت نشد.</p>{% endif %}
     </div>
 </details>
@@ -172,10 +179,48 @@
 {% endif %}
 
 <style>
+/* ============================================================
+   Patient History
+   ============================================================ */
+.empty-state-card { text-align: center; padding: 2.5rem 1rem; }
+.empty-icon { font-size: 3rem; margin-bottom: 0.75rem; }
+.empty-state-card h2 { color: var(--primary); margin-bottom: 0.5rem; }
+.empty-state-card p { color: var(--text-muted); margin-bottom: 1.25rem; }
+
+.history-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+.history-meta { color: var(--text-muted); font-size: 0.85rem; }
+
+.sync-request { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.sync-date { font-size: 0.8rem; color: var(--text-muted); }
+
+.pending-banner {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background: #fef9e7;
+    border: 1px solid #f39c12;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.88rem;
+    color: #7d6608;
+}
+.pending-spinner {
+    display: inline-block;
+    width: 18px; height: 18px;
+    border: 2px solid #7d6608;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Accordion sections */
 .history-details {
     background: var(--card-bg);
-    border-radius: 10px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
     border: 1px solid var(--border);
     margin-bottom: 1rem;
     overflow: hidden;
@@ -199,35 +244,8 @@
     transition: transform 0.2s;
 }
 .history-details[open] summary::after { transform: rotate(180deg); }
-.history-details summary h3 { margin: 0; color: var(--primary); font-size: 1rem; }
-.count { font-size: 0.8rem; color: var(--text-light); font-weight: normal; }
+.count { font-size: 0.8rem; color: var(--text-muted); font-weight: normal; }
 .history-content { padding: 0 1.5rem 1rem; }
-.sync-request { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
-.sync-date { font-size: 0.8rem; color: var(--text-light); }
-.empty-msg { color: var(--text-light); text-align: center; padding: 1rem; }
-
-.pending-banner {
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    background: #fff3cd;
-    border: 1px solid #ffeeba;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.88rem;
-    color: #856404;
-}
-.pending-spinner {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
-    border: 2px solid #856404;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    flex-shrink: 0;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1rem; }
 </style>
 {% endblock %}

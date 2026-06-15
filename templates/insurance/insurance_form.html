@@ -1,33 +1,44 @@
 {% extends "base.html" %}
 
-{% block title %}افزودن بیمه — بیمارستان قیاسی{% endblock %}
+{% block title %}افزودن بیمه — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
 <div class="card" style="max-width: 500px;">
-    <h2>افزودن بیمه</h2>
+    <h2>🛡️ افزودن بیمه</h2>
     <form method="post">
         {% csrf_token %}
-        <label for="id_insurance_type">نوع بیمه</label>
+
+        <label for="id_insurance_type">نوع بیمه <span class="required-star">*</span></label>
         {{ form.insurance_type }}
-        {% if form.insurance_type.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.insurance_type.errors.0 }}</p>{% endif %}
+        {% if form.insurance_type.errors %}<p class="field-error">{{ form.insurance_type.errors.0 }}</p>{% endif %}
 
-        <label for="id_insurance_number">شماره بیمه</label>
+        <label for="id_insurance_number">شماره بیمه <span class="required-star">*</span></label>
         {{ form.insurance_number }}
-        {% if form.insurance_number.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.insurance_number.errors.0 }}</p>{% endif %}
+        {% if form.insurance_number.errors %}<p class="field-error">{{ form.insurance_number.errors.0 }}</p>{% endif %}
 
-        <label for="id_franchise">فرانشیز</label>
+        <label for="id_franchise">فرانشیز <span class="required-star">*</span></label>
         {{ form.franchise }}
-        {% if form.franchise.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.franchise.errors.0 }}</p>{% endif %}
+        {% if form.franchise.errors %}<p class="field-error">{{ form.franchise.errors.0 }}</p>{% endif %}
 
         <label for="id_start_date">تاریخ شروع</label>
         {{ form.start_date }}
-        {% if form.start_date.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.start_date.errors.0 }}</p>{% endif %}
+        {% if form.start_date.errors %}<p class="field-error">{{ form.start_date.errors.0 }}</p>{% endif %}
 
         <label for="id_end_date">تاریخ پایان</label>
         {{ form.end_date }}
-        {% if form.end_date.errors %}<p style="color: #e74c3c; font-size: 0.85rem;">{{ form.end_date.errors.0 }}</p>{% endif %}
+        {% if form.end_date.errors %}<p class="field-error">{{ form.end_date.errors.0 }}</p>{% endif %}
 
-        <button type="submit" class="btn btn-primary" style="width: 100%;">ذخیره</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-lg">ذخیره</button>
+            <a href="{% url 'insurance:list' %}" class="btn btn-outline">انصراف</a>
+        </div>
     </form>
 </div>
+
+<style>
+/* ============================================================
+   Insurance Form
+   ============================================================ */
+.form-actions { display: flex; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+</style>
 {% endblock %}

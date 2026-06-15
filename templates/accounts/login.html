@@ -1,43 +1,74 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
-{% block title %}ورود — بیمارستان قیاسی{% endblock %}
+{% block title %}ورود — بیمارستان غیاثی{% endblock %}
 
 {% block content %}
-<div class="card auth-card">
-    <div class="auth-header">
-        <div class="auth-icon">🏥</div>
-        <h2>ورود به حساب کاربری</h2>
+<div class="auth-wrapper">
+    <div class="card auth-card">
+        <div class="auth-header">
+            <div class="auth-icon">🏥</div>
+            <h2>ورود به حساب کاربری</h2>
+            <p class="auth-subtitle">به سامانه نوبت‌دهی بیمارستان غیاثی خوش آمدید</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+            <div class="auth-errors">
+                {% for error in form.non_field_errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="input-group">
+                <label for="id_username">👤 نام کاربری یا ایمیل</label>
+                {{ form.username }}
+                {% if form.username.errors %}<p class="field-error">{{ form.username.errors.0 }}</p>{% endif %}
+            </div>
+
+            <div class="input-group">
+                <label for="id_password">🔒 رمز عبور</label>
+                {{ form.password }}
+                {% if form.password.errors %}<p class="field-error">{{ form.password.errors.0 }}</p>{% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block auth-btn">ورود</button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="{% url 'accounts:register' %}">ثبت‌نام ندارید؟ <strong>ثبت‌نام</strong></a>
+        </div>
     </div>
-    <form method="post">
-        {% csrf_token %}
-        {% if form.non_field_errors %}
-        <ul class="messages" style="padding:0;list-style:none;margin-bottom:1rem;">
-            {% for error in form.non_field_errors %}
-            <li class="error">{{ error }}</li>
-            {% endfor %}
-        </ul>
-        {% endif %}
-        <label for="id_username">نام کاربری</label>
-        {{ form.username }}
-        {% if form.username.errors %}<p class="field-error">{{ form.username.errors.0 }}</p>{% endif %}
-
-        <label for="id_password">رمز عبور</label>
-        {{ form.password }}
-        {% if form.password.errors %}<p class="field-error">{{ form.password.errors.0 }}</p>{% endif %}
-
-        <button type="submit" class="btn btn-primary auth-btn">ورود</button>
-    </form>
-    <p class="auth-link">ثبت‌نام ندارید؟ <a href="{% url 'accounts:register' %}">ثبت‌نام</a></p>
 </div>
 
 <style>
-.auth-card { max-width: 420px; margin: 3rem auto; text-align: center; padding: 2rem; }
-.auth-header { margin-bottom: 1.5rem; }
-.auth-icon { font-size: 3rem; margin-bottom: 0.5rem; }
-.auth-header h2 { color: var(--primary); }
-.auth-btn { width: 100%; padding: 0.7rem; font-size: 1rem; margin-top: 0.5rem; }
-.auth-link { margin-top: 1.25rem; font-size: 0.9rem; color: var(--text-light); }
-.auth-link a { color: var(--accent); font-weight: 600; }
-.field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; text-align: right; }
+/* ============================================================
+   Auth Pages — centered card
+   ============================================================ */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: calc(100vh - 200px);
+    padding: 2rem 0;
+}
+.auth-card {
+    max-width: 420px;
+    width: 100%;
+    padding: 2.25rem;
+    text-align: center;
+}
+.auth-header { margin-bottom: 1.75rem; }
+.auth-icon { font-size: 3.5rem; margin-bottom: 0.5rem; }
+.auth-header h2 { color: var(--primary); font-size: 1.35rem; margin-bottom: 0.35rem; }
+.auth-subtitle { color: var(--text-muted); font-size: 0.88rem; }
+.auth-btn { width: 100%; padding: 0.75rem; font-size: 1.05rem; margin-top: 0.5rem; }
+.auth-footer { margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
+.auth-footer a { color: var(--primary-light); }
+.auth-errors { margin-bottom: 1rem; }
+.auth-errors .error { color: var(--danger); font-size: 0.85rem; }
 </style>
 {% endblock %}

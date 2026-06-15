@@ -4,6 +4,8 @@ from insurance.models import BaseInsurance
 
 
 class InsuranceForm(forms.ModelForm):
+    """Form for creating/editing a patient's insurance record."""
+
     class Meta:
         model = BaseInsurance
         fields = ["insurance_type", "insurance_number", "franchise", "start_date", "end_date"]

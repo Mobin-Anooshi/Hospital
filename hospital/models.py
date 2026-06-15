@@ -6,6 +6,8 @@ from common.models import TimeStampedModel, UUIDModel
 
 
 class Address(UUIDModel, TimeStampedModel):
+    """Physical address (street, city, state, postal code, country)."""
+
     street = models.CharField(max_length=100)
     city = models.CharField(max_length=50)
     state = models.CharField(max_length=50)
@@ -29,6 +31,8 @@ class Address(UUIDModel, TimeStampedModel):
 
 
 class Hospital(UUIDModel, TimeStampedModel):
+    """Hospital entity with contact info and an optional address."""
+
     title = models.CharField(max_length=255, blank=True, default="")
     visit_reserve_fee = models.DecimalField(
         max_digits=12, decimal_places=2, default=Decimal("0.00")

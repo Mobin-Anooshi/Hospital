@@ -5,6 +5,8 @@ from accounts.managers import UserManager
 
 
 class Role(models.Model):
+    """Role assigned to a user (patient, doctor, secretary, admin, etc.)."""
+
     name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True, default="")
     users = models.ManyToManyField("User", blank=True, related_name="roles", db_table="user_roles")
@@ -21,6 +23,8 @@ class Role(models.Model):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
+    """Custom user model keyed by email instead of username."""
+
     class Gender(models.TextChoices):
         MALE = "MALE", "Male"
         FEMALE = "FEMALE", "Female"
@@ -69,6 +73,8 @@ class User(AbstractBaseUser, PermissionsMixin):
 
 
 class Verification(models.Model):
+    """OTP / verification code sent via email, SMS, or phone."""
+
     class VerificationType(models.TextChoices):
         EMAIL = "EMAIL", "Email"
         SMS = "SMS", "Sms"
@@ -83,6 +89,7 @@ class Verification(models.Model):
         default=VerificationType.EMAIL,
     )
     extra_data = models.JSONField(default=dict, blank=True)
+    # Code expires at this time; the caller is responsible for setting it.
     expires_at = models.DateTimeField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

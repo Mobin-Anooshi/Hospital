@@ -1,19 +1,22 @@
 {% extends "base.html" %}
+{% load shamsi_tags %}
 
 {% block title %}سوابق بیمار — پزشک{% endblock %}
 
 {% block content %}
-<div class="card" style="background:#fff3cd;border:1px solid #ffeeba;text-align:center;padding:0.75rem 1rem;">
-    <p style="color:#856404;font-size:0.85rem;margin:0;">
+<!-- Confidentiality warning -->
+<div class="card" style="background: #fff3cd; border: 1px solid #ffeeba; text-align: center; padding: 0.75rem 1rem;">
+    <p style="color: #856404; font-size: 0.85rem; margin: 0;">
         ⚠️ این اطلاعات محرمانه است و فقط برای پزشکان قابل مشاهده می‌باشد.
     </p>
 </div>
 
+<!-- Search form -->
 <div class="card" style="max-width: 500px;">
     <h2>🔍 جستجوی سوابق بیمار</h2>
     <form method="get">
         {% csrf_token %}
-        <label for="id_national_id">کد ملی بیمار</label>
+        <label for="id_national_id">کد ملی بیمار <span class="required-star">*</span></label>
         {{ form.national_id }}
         {% if form.national_id.errors %}<p class="field-error">{{ form.national_id.errors.0 }}</p>{% endif %}
         <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem;">جستجو</button>
@@ -22,7 +25,12 @@
 
 {% if searched %}
 <div class="card">
-    <h3>نتایج جستجو — کد ملی: {{ national_id }}</h3>
+    <h3>📋 نتایج جستجو — کد ملی: {{ national_id }}</h3>
+    <form method="post" style="margin-top: 0.75rem;">
+        {% csrf_token %}
+        <input type="hidden" name="national_id" value="{{ national_id }}">
+        <button type="submit" class="btn btn-success" style="width:100%;">🔄 دریافت سوابق از HIS</button>
+    </form>
     {% if not receptions and not drugs and not services and not pacs and not bedridden %}
     <p class="empty-msg">هیچ سابقه‌ای برای این کد ملی یافت نشد.</p>
     {% endif %}
@@ -36,19 +44,21 @@
     </label>
     <input type="checkbox" id="toggle-receptions" class="toggle-checkbox" checked>
     <div class="history-content">
-        <table>
-            <thead><tr><th>کد پذیرش</th><th>تاریخ</th><th>ساعت</th><th>کد ملی</th></tr></thead>
-            <tbody>
-                {% for r in receptions %}
-                <tr>
-                    <td>{{ r.reception_code|default:"—" }}</td>
-                    <td>{{ r.reception_date|default:"—" }}</td>
-                    <td>{{ r.reception_time|default:"—" }}</td>
-                    <td>{{ r.national_no }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>کد پذیرش</th><th>تاریخ</th><th>ساعت</th><th>کد ملی</th></tr></thead>
+                <tbody>
+                    {% for r in receptions %}
+                    <tr>
+                        <td>{{ r.reception_code|default:"—" }}</td>
+                        <td>{{ r.reception_date|default:"—" }}</td>
+                        <td>{{ r.reception_time|default:"—" }}</td>
+                        <td>{{ r.national_no }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endif %}
@@ -61,18 +71,20 @@
     </label>
     <input type="checkbox" id="toggle-drugs" class="toggle-checkbox" checked>
     <div class="history-content">
-        <table>
-            <thead><tr><th>نام دارو</th><th>کد تجویز</th><th>پاسخ‌دهی</th></tr></thead>
-            <tbody>
-                {% for d in drugs %}
-                <tr>
-                    <td>{{ d.drug_complete_name|default:"—" }}</td>
-                    <td>{{ d.referral_code|default:"—" }}</td>
-                    <td>{{ d.document_answer_date|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>نام دارو</th><th>کد تجویز</th><th>پاسخ‌دهی</th></tr></thead>
+                <tbody>
+                    {% for d in drugs %}
+                    <tr>
+                        <td>{{ d.drug_complete_name|default:"—" }}</td>
+                        <td>{{ d.referral_code|default:"—" }}</td>
+                        <td>{{ d.document_answer_date|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endif %}
@@ -85,18 +97,20 @@
     </label>
     <input type="checkbox" id="toggle-services" class="toggle-checkbox" checked>
     <div class="history-content">
-        <table>
-            <thead><tr><th>خدمت</th><th>پاسخ</th><th>واحد</th></tr></thead>
-            <tbody>
-                {% for s in services %}
-                <tr>
-                    <td>{{ s.service_name|default:"—" }}</td>
-                    <td>{{ s.answer|default:"—" }}</td>
-                    <td>{{ s.unit_name|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>خدمت</th><th>پاسخ</th><th>واحد</th></tr></thead>
+                <tbody>
+                    {% for s in services %}
+                    <tr>
+                        <td>{{ s.service_name|default:"—" }}</td>
+                        <td>{{ s.answer|default:"—" }}</td>
+                        <td>{{ s.unit_name|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endif %}
@@ -109,19 +123,21 @@
     </label>
     <input type="checkbox" id="toggle-pacs" class="toggle-checkbox" checked>
     <div class="history-content">
-        <table>
-            <thead><tr><th>نام</th><th>کد پذیرش</th><th>تاریخ</th><th>لینک PACS</th></tr></thead>
-            <tbody>
-                {% for p in pacs %}
-                <tr>
-                    <td>{{ p.full_name|default:"—" }}</td>
-                    <td>{{ p.reception_code|default:"—" }}</td>
-                    <td>{{ p.reception_date|default:"—" }}</td>
-                    <td>{% if p.pacs_url %}<a href="{{ p.pacs_url }}" target="_blank">مشاهده</a>{% else %}—{% endif %}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>نام</th><th>کد پذیرش</th><th>تاریخ</th><th>لینک PACS</th></tr></thead>
+                <tbody>
+                    {% for p in pacs %}
+                    <tr>
+                        <td>{{ p.full_name|default:"—" }}</td>
+                        <td>{{ p.reception_code|default:"—" }}</td>
+                        <td>{{ p.reception_date|default:"—" }}</td>
+                        <td>{% if p.pacs_url %}<a href="{{ p.pacs_url }}" target="_blank">مشاهده</a>{% else %}—{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endif %}
@@ -134,19 +150,21 @@
     </label>
     <input type="checkbox" id="toggle-bedridden" class="toggle-checkbox" checked>
     <div class="history-content">
-        <table>
-            <thead><tr><th>کد</th><th>تاریخ ارجاع</th><th>کد تخت</th><th>تاریخ ترخیص</th></tr></thead>
-            <tbody>
-                {% for b in bedridden %}
-                <tr>
-                    <td>{{ b.code|default:"—" }}</td>
-                    <td>{{ b.referral_date|default:"—" }}</td>
-                    <td>{{ b.bed_code|default:"—" }}</td>
-                    <td>{{ b.release_date|default:"—" }}</td>
-                </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>کد</th><th>تاریخ ارجاع</th><th>کد تخت</th><th>تاریخ ترخیص</th></tr></thead>
+                <tbody>
+                    {% for b in bedridden %}
+                    <tr>
+                        <td>{{ b.code|default:"—" }}</td>
+                        <td>{{ b.referral_date|default:"—" }}</td>
+                        <td>{{ b.bed_code|default:"—" }}</td>
+                        <td>{{ b.release_date|default:"—" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 {% endif %}
@@ -154,14 +172,17 @@
 {% endif %}
 
 <style>
+/* ============================================================
+   Doctor Patient History
+   ============================================================ */
 .history-section { overflow: hidden; }
 .history-toggle { cursor: pointer; display: block; }
 .history-toggle h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0; color: var(--primary); }
-.count { font-size: 0.8rem; color: var(--text-light); font-weight: normal; }
+.count { font-size: 0.8rem; color: var(--text-muted); font-weight: normal; }
 .toggle-checkbox { display: none; }
 .history-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; margin-top: 0; }
 .toggle-checkbox:checked ~ .history-content { max-height: 2000px; margin-top: 1rem; }
 .field-error { color: #e74c3c; font-size: 0.82rem; margin-top: -0.4rem; margin-bottom: 0.75rem; }
-.empty-msg { color: var(--text-light); text-align: center; padding: 1rem; }
+.empty-msg { color: var(--text-muted); text-align: center; padding: 1rem; }
 </style>
 {% endblock %}
