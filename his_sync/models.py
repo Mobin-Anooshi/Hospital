@@ -1,12 +1,24 @@
 from django.conf import settings
 from django.db import models
 
-from common.models import TimeStampedModel, UUIDModel
+from common.models import TimeStampedModel, UUIDModel, normalize_digits
 
 
 class PatientBedridden(UUIDModel, TimeStampedModel):
     """HIS sync: patient bedridden (hospitalization) records."""
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="his_bedridden",
+        db_index=True,
+    )
     national_number = models.CharField(max_length=50, blank=True, default="")
+
+    def save(self, *args, **kwargs):
+        self.national_number = normalize_digits(self.national_number)
+        super().save(*args, **kwargs)
     his_id = models.CharField(max_length=100, unique=True)
     code = models.CharField(max_length=100, blank=True, default="")
     document_code = models.CharField(max_length=100, blank=True, default="")
@@ -30,6 +42,14 @@ class PatientBedridden(UUIDModel, TimeStampedModel):
 
 class PatientDrug(UUIDModel, TimeStampedModel):
     """HIS sync: drugs prescribed to patients during a referral."""
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="his_drugs",
+        db_index=True,
+    )
     document_id = models.CharField(max_length=100, blank=True, default="")
     referral_document_id = models.CharField(max_length=100, blank=True, default="")
     root_document_id = models.CharField(max_length=100, blank=True, default="")
@@ -59,6 +79,32 @@ class PatientDrug(UUIDModel, TimeStampedModel):
         verbose_name_plural = "Patient Drugs"
 
 
+class PatientReception(UUIDModel, TimeStampedModel):
+    """HIS sync: patient reception (check-in) records."""
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="his_receptions",
+        db_index=True,
+    )
+    reception_id = models.CharField(max_length=100, unique=True)
+    reception_code = models.BigIntegerField(null=True, blank=True)
+    reception_date = models.CharField(max_length=50, blank=True, default="")
+    reception_time = models.CharField(max_length=50, blank=True, default="")
+    national_no = models.CharField(max_length=50, blank=True, default="")
+
+    def save(self, *args, **kwargs):
+        self.national_no = normalize_digits(self.national_no)
+        super().save(*args, **kwargs)
+
+    class Meta:
+        db_table = "patient_receptions"
+        verbose_name = "Patient Reception"
+        verbose_name_plural = "Patient Receptions"
+
+
 class PatientGivenService(UUIDModel, TimeStampedModel):
     """HIS sync: services given to a patient during a reception."""
     patient = models.ForeignKey(
@@ -68,7 +114,14 @@ class PatientGivenService(UUIDModel, TimeStampedModel):
         blank=True,
         related_name="his_given_services",
     )
-    reception_id = models.CharField(max_length=100, blank=True, default="")
+    reception = models.ForeignKey(
+        PatientReception,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="given_services",
+        db_index=True,
+    )
     global_reception_id = models.BigIntegerField(null=True, blank=True)
     service_id = models.CharField(max_length=100, blank=True, default="")
     service_name = models.CharField(max_length=500, blank=True, default="")
@@ -94,10 +147,22 @@ class PatientGivenService(UUIDModel, TimeStampedModel):
 
 class PatientMarcoPacs(UUIDModel, TimeStampedModel):
     """HIS sync: PACS (medical imaging) data for patients."""
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="his_pacs",
+        db_index=True,
+    )
     pacs_code = models.CharField(max_length=100, blank=True, default="")
     reception_id = models.BigIntegerField(null=True, blank=True)
     reception_code = models.CharField(max_length=100, unique=True)
     national_no = models.CharField(max_length=50, blank=True, default="")
+
+    def save(self, *args, **kwargs):
+        self.national_no = normalize_digits(self.national_no)
+        super().save(*args, **kwargs)
     first_name = models.CharField(max_length=150, blank=True, default="")
     last_name = models.CharField(max_length=150, blank=True, default="")
     full_name = models.CharField(max_length=300, blank=True, default="")
@@ -114,20 +179,6 @@ class PatientMarcoPacs(UUIDModel, TimeStampedModel):
         db_table = "patient_marco_pacs"
         verbose_name = "Patient Marco Pacs"
         verbose_name_plural = "Patient Marco Pacs"
-
-
-class PatientReception(UUIDModel, TimeStampedModel):
-    """HIS sync: patient reception (check-in) records."""
-    reception_id = models.CharField(max_length=100, unique=True)
-    reception_code = models.BigIntegerField(null=True, blank=True)
-    reception_date = models.CharField(max_length=50, blank=True, default="")
-    reception_time = models.CharField(max_length=50, blank=True, default="")
-    national_no = models.CharField(max_length=50, blank=True, default="")
-
-    class Meta:
-        db_table = "patient_receptions"
-        verbose_name = "Patient Reception"
-        verbose_name_plural = "Patient Receptions"
 
 
 class HisSyncRequest(UUIDModel, TimeStampedModel):
@@ -164,6 +215,14 @@ class HisSyncRequest(UUIDModel, TimeStampedModel):
 
 class ServiceTypes(UUIDModel, TimeStampedModel):
     """HIS sync: service type catalogue."""
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="his_service_types",
+        db_index=True,
+    )
     service_id = models.BigIntegerField(unique=True)
     service_code = models.BigIntegerField(null=True, blank=True)
     title = models.CharField(max_length=500, blank=True, default="")

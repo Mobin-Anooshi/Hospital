@@ -344,9 +344,7 @@ class DoctorPatientHistoryView(DoctorRequiredMixin, View):
                 ).values_list("reception_id", flat=True)
             ).order_by("-created_at")[:20]
             context["services"] = PatientGivenService.objects.filter(
-                reception_id__in=PatientReception.objects.filter(
-                    national_no=national_id
-                ).values_list("reception_id", flat=True)
+                reception__national_no=national_id
             ).order_by("-created_at")[:20]
             context["pacs"] = PatientMarcoPacs.objects.filter(
                 national_no=national_id

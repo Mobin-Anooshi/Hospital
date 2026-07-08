@@ -150,6 +150,6 @@ class HISApiClient:
         shamsi_date = to_shamsi_str(last_sync_date)
 
         results["reception"] = self.get_reception_list(national_id, shamsi_date)
-        results["marcopacs"] = self.get_marcopacs_list(national_id, shamsi_date)
+        # results["marcopacs"] = self.get_marcopacs_list(national_id, shamsi_date)
 
         return results

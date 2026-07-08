@@ -18,12 +18,14 @@ External HIS server pushes patient records here via POST + X-API-Key header.
 
 پاسخ:
     {"created": N, "updated": M, "errors": [...]}
+
+نام فیلدهای ورودی: سرور HIS خارجی از نام‌های PascalCase/camelCase استفاده می‌کند
+(مطابق @JsonProperty در DTOهای Java). اینجا آن‌ها به snake_case مدل Django نگاشت می‌شوند.
 """
 import json
 import logging
-from datetime import datetime as gdatetime
 
-import jdatetime
+from django.db import models
 from django.views import View
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -38,30 +40,141 @@ from his_sync.models import (
 logger = logging.getLogger(__name__)
 
 
-def parse_shamsi_to_gregorian(value):
-    """
-    تبدیل رشته تاریخ شمسی (مثلاً '1403/03/15' یا '1403/03/15 10:30:00')
-    به آبجکت date یا datetime میلادی.
-    اگر تبدیل ممکن نباشد، مقدار اصلی را برمی‌گرداند.
-    """
-    if not value or not isinstance(value, str):
-        return value
-    value = value.strip()
-    try:
-        if ' ' in value:
-            date_part, time_part = value.split(' ', 1)
-            y, m, d = map(int, date_part.split('/'))
-            jdt = jdatetime.datetime(y, m, d)
-            gdt = jdt.togregorian()
-            h, mi, *s = map(int, time_part.split(':'))
-            sec = s[0] if s else 0
-            return gdt.replace(hour=h, minute=mi, second=sec)
-        else:
-            y, m, d = map(int, value.split('/'))
-            jd = jdatetime.date(y, m, d)
-            return jd.togregorian()
-    except (ValueError, AttributeError):
-        return value
+# ---------------------------------------------------------------------------
+# Field-name mapping: JSON key (from HIS) → Django model field name
+# ---------------------------------------------------------------------------
+
+SERVICE_TYPES_MAP = {
+    "ServiceId": "service_id",
+    "ServiceCode": "service_code",
+    "ServiceName": "title",
+    "ServiceParentId": "service_parent",
+}
+
+PATIENT_RECEPTION_MAP = {
+    "ReceptionID": "reception_id",
+    "ReceptionCode": "reception_code",
+    "ReceptionDate": "reception_date",
+    "ReceptionTime": "reception_time",
+    "NationalNo": "national_no",
+}
+
+PATIENT_GIVEN_SERVICE_MAP = {
+    "ReceptionID": "_reception_id",
+    "GlobalReceptionId": "global_reception_id",
+    "ServiceId": "service_id",
+    "ServiceName": "service_name",
+    "ServiceParentId": "service_parent_id",
+    "SectionId": "section_id",
+    "Answer": "answer",
+    "AnswerDate": "answer_date",
+    "RangeId": "range_id",
+    "NormalRange": "normal_range",
+    "UnitName": "unit_name",
+    "CalculatedFreeRate": "calculated_free_rate",
+    "CalculatedInsuranceRate": "calculated_insurance_rate",
+    "CalculatedServiceRate": "calculated_service_rate",
+    "InsuranceName": "insurance_name",
+    "InsuranceSupplementaryName": "insurance_supplementary_name",
+    "PacsCode": "pacs_code",
+}
+
+PATIENT_BEDRIDDEN_MAP = {
+    "NationalNumber": "national_number",
+    "ID": "his_id",
+    "Code": "code",
+    "DocumentCode": "document_code",
+    "BedCode": "bed_code",
+    "ReferralDate": "referral_date",
+    "ReferralCode": "referral_code",
+    "ReferralTime": "referral_time",
+    "DiseaseCode": "disease_code",
+    "ReleaseDate": "release_date",
+    "MustPay": "must_pay",
+    "InsuranceShareRate": "insurance_share_rate",
+    "SumFreePatientRate": "sum_free_patient_rate",
+    "InsuranceSupplementaryShareRate": "insurance_supplementary_share_rate",
+    "PatientShareRate": "patient_share_rate",
+}
+
+PATIENT_DRUG_MAP = {
+    "DocumentID": "document_id",
+    "ReferralDocumentID": "referral_document_id",
+    "RootDocumentID": "root_document_id",
+    "DocumentCode": "document_code",
+    "InventoryID": "inventory_id",
+    "DocumentAnswerDate": "document_answer_date",
+    "DocumentAnswerTime": "document_answer_time",
+    "ReferralCode": "referral_code",
+    "InquiryCode": "inquiry_code",
+    "PartName": "part_name",
+    "DrugDefinitionID": "drug_definition_id",
+    "InsuranceName": "insurance_name",
+    "DrugCompleteName": "drug_complete_name",
+    "PatientShareRate": "patient_share_rate",
+    "StandardCode": "standard_code",
+    "DrugAnswerQuantity": "drug_answer_quantity",
+    "DrugRate": "drug_rate",
+    "DrugTotalRate": "drug_total_rate",
+    "DrugPatientRate": "drug_patient_rate",
+    "SumInsuranceRate": "sum_insurance_rate",
+    "SumPatientRate": "sum_patient_rate",
+    "InventoryName": "inventory_name",
+}
+
+# PatientMarcopacsAddDto has no @JsonProperty, so Jackson uses camelCase field names
+PATIENT_MARCOPACS_MAP = {
+    "pacs_code": "pacs_code",
+    "pacsCode": "pacs_code",
+    "receptionID": "reception_id",
+    "receptionId": "reception_id",
+    "ReceptionID": "reception_id",
+    "reception_code": "reception_code",
+    "receptionCode": "reception_code",
+    "ReceptionCode": "reception_code",
+    "national_no": "national_no",
+    "nationalNo": "national_no",
+    "NationalNo": "national_no",
+    "first_name": "first_name",
+    "firstName": "first_name",
+    "FirstName": "first_name",
+    "last_name": "last_name",
+    "lastName": "last_name",
+    "LastName": "last_name",
+    "full_name": "full_name",
+    "fullName": "full_name",
+    "FullName": "full_name",
+    "sex": "sex",
+    "Sex": "sex",
+    "birth_date": "birth_date",
+    "birthDate": "birth_date",
+    "BirthDate": "birth_date",
+    "mobile_number": "mobile_number",
+    "mobileNumber": "mobile_number",
+    "MobileNumber": "mobile_number",
+    "reception_date": "reception_date",
+    "receptionDate": "reception_date",
+    "ReceptionDate": "reception_date",
+    "reception_time": "reception_time",
+    "receptionTime": "reception_time",
+    "ReceptionTime": "reception_time",
+    "patient_type": "patient_type",
+    "patientType": "patient_type",
+    "PatientType": "patient_type",
+    "referral_code": "referral_code",
+    "referralCode": "referral_code",
+    "ReferralCode": "referral_code",
+}
+
+
+def _remap(item, mapping):
+    """Remap dict keys from HIS JSON names to Django model field names.
+    Keys not present in the mapping are dropped silently."""
+    result = {}
+    for k, v in item.items():
+        if k in mapping:
+            result[mapping[k]] = v
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -73,10 +186,11 @@ def parse_shamsi_to_gregorian(value):
 class BasePushView(View):
     """
     کلاس پایه برای دریافت داده‌های HIS — هر زیرکلاس model و
-    unique_field را مشخص می‌کند تا از update_or_create استفاده شود.
+    unique_field و field_map را مشخص می‌کند تا از update_or_create استفاده شود.
     """
     model = None
     unique_field = None
+    field_map = {}
 
     def post(self, request):
         try:
@@ -93,12 +207,15 @@ class BasePushView(View):
 
         for idx, item in enumerate(data):
             try:
-                obj, created = self.save_item(item)
+                remapped = _remap(item, self.field_map) if self.field_map else item
+                obj, created = self.save_item(remapped)
+                print(f"create{data}")
                 if created:
                     created_count += 1
                 else:
                     updated_count += 1
             except Exception as e:
+                print(f"errore{data}")
                 logger.error(f"Error saving item {idx} for {self.model.__name__}: {e}")
                 errors.append({"index": idx, "error": str(e), "data": item})
 
@@ -108,45 +225,70 @@ class BasePushView(View):
             "errors": errors,
         })
 
+    national_no_field = None  # override in subclass if the model has a national number field
+
+    def _resolve_user(self, item):
+        """Look up the Django User by national number from the item data.
+        Returns the User instance or None if not found."""
+        from accounts.models import User
+        national_no = item.get(self.national_no_field, '') if self.national_no_field else ''
+        if not national_no:
+            return None
+        try:
+            return User.objects.filter(national_id=national_no).first()
+        except Exception:
+            return None
+
     def save_item(self, item):
+        # Remove 'id' if present to avoid clobbering the PK
+        defaults = {k: v for k, v in item.items() if k not in (self.unique_field, 'id')}
         lookup = {self.unique_field: item.get(self.unique_field)}
-        defaults = {k: v for k, v in item.items() if k != self.unique_field}
-        obj, created = self.model.objects.update_or_create(
+        # Convert None to "" for CharField/TextField to avoid NOT NULL violations
+        for field in self.model._meta.get_fields():
+            if field.name in defaults and defaults[field.name] is None:
+                if isinstance(field, (models.CharField, models.TextField)):
+                    defaults[field.name] = ""
+        # Set user FK if we can resolve it from the national number
+        user = self._resolve_user(item)
+        if user:
+            defaults['user'] = user
+        result, created = self.model.objects.update_or_create(
             **lookup, defaults=defaults
         )
-        return obj, created
+        return result, created
 
 
 # ---------------------------------------------------------------------------
 # PatientReception — unique_field: reception_id
+#  JSON keys from HIS: ReceptionID, ReceptionCode, ReceptionDate, ReceptionTime, NationalNo
 # ---------------------------------------------------------------------------
 
 class PatientReceptionPushView(BasePushView):
     model = PatientReception
     unique_field = 'reception_id'
-
-    def save_item(self, item):
-        defaults = {k: v for k, v in item.items() if k != 'reception_id'}
-        obj, created = PatientReception.objects.update_or_create(
-            reception_id=item.get('reception_id'),
-            defaults=defaults,
-        )
-        return obj, created
+    field_map = PATIENT_RECEPTION_MAP
+    national_no_field = 'national_no'
 
 
 # ---------------------------------------------------------------------------
-# PatientDrug — no single unique field; use referral_document_id + document_code composite
+# PatientDrug — composite unique: referral_document_id + document_code
+#  JSON keys from HIS: DocumentID, ReferralDocumentID, RootDocumentID, DocumentCode, ...
 # ---------------------------------------------------------------------------
 
 class PatientDrugPushView(BasePushView):
     model = PatientDrug
     unique_field = 'referral_document_id'
+    field_map = PATIENT_DRUG_MAP
 
     def save_item(self, item):
         referral_doc_id = item.get('referral_document_id', '')
         doc_code = item.get('document_code', '')
         defaults = {k: v for k, v in item.items()
-                    if k not in ('referral_document_id', 'document_code')}
+                    if k not in ('referral_document_id', 'document_code', 'id')}
+        for field in self.model._meta.get_fields():
+            if field.name in defaults and defaults[field.name] is None:
+                if isinstance(field, (models.CharField, models.TextField)):
+                    defaults[field.name] = ""
         obj, created = PatientDrug.objects.update_or_create(
             referral_document_id=referral_doc_id,
             document_code=doc_code,
@@ -156,73 +298,85 @@ class PatientDrugPushView(BasePushView):
 
 
 # ---------------------------------------------------------------------------
-# PatientGivenService — no single unique field; use reception_id + service_id composite
+# PatientGivenService — composite unique: reception_id + service_id
+#  JSON keys from HIS: ReceptionID, NationalNo, GlobalReceptionId, ServiceId, ...
 # ---------------------------------------------------------------------------
 
 class PatientGivenServicePushView(BasePushView):
     model = PatientGivenService
-    unique_field = 'reception_id'
+    unique_field = 'service_id'
+    field_map = PATIENT_GIVEN_SERVICE_MAP
+    national_no_field = '_national_no'
 
     def save_item(self, item):
-        reception_id = item.get('reception_id', '')
+        # Strip throwaway keys that are not model fields
+        raw_national_no = item.get('NationalNo', '')
+        item_with_national = dict(item)
+        item_with_national['_national_no'] = raw_national_no
+
+        reception_id_val = item.get('_reception_id', '')
         service_id = item.get('service_id', '')
         defaults = {k: v for k, v in item.items()
-                    if k not in ('reception_id', 'service_id')}
+                    if k not in ('_reception_id', 'service_id', 'id', '_national_no')}
+        for field in self.model._meta.get_fields():
+            if field.name in defaults and defaults[field.name] is None:
+                if isinstance(field, (models.CharField, models.TextField)):
+                    defaults[field.name] = ""
+        # Resolve the PatientReception FK from the reception_id string
+        reception_obj = None
+        if reception_id_val:
+            try:
+                reception_obj = PatientReception.objects.filter(
+                    reception_id=reception_id_val
+                ).first()
+            except Exception:
+                pass
+        if reception_obj:
+            defaults['reception'] = reception_obj
+        # Resolve user from national number
+        user = self._resolve_user(item_with_national)
+        if user:
+            defaults['patient'] = user
+        # Composite unique: reception + service_id
+        lookup = {'service_id': service_id}
+        if reception_obj:
+            lookup['reception'] = reception_obj
         obj, created = PatientGivenService.objects.update_or_create(
-            reception_id=reception_id,
-            service_id=service_id,
-            defaults=defaults,
+            **lookup, defaults=defaults,
         )
         return obj, created
 
 
 # ---------------------------------------------------------------------------
 # PatientMarcoPacs — unique_field: reception_code
+#  JSON keys: camelCase (Jackson default) — pacsCode, receptionID, receptionCode, ...
 # ---------------------------------------------------------------------------
 
 class PatientMarcoPacsPushView(BasePushView):
     model = PatientMarcoPacs
     unique_field = 'reception_code'
-
-    def save_item(self, item):
-        defaults = {k: v for k, v in item.items() if k != 'reception_code'}
-        obj, created = PatientMarcoPacs.objects.update_or_create(
-            reception_code=item.get('reception_code'),
-            defaults=defaults,
-        )
-        return obj, created
+    field_map = PATIENT_MARCOPACS_MAP
+    national_no_field = 'national_no'
 
 
 # ---------------------------------------------------------------------------
 # PatientBedridden — unique_field: his_id
+#  JSON keys from HIS: ID, NationalNumber, Code, DocumentCode, BedCode, ...
 # ---------------------------------------------------------------------------
 
 class PatientBedriddenPushView(BasePushView):
     model = PatientBedridden
     unique_field = 'his_id'
-
-    def save_item(self, item):
-        defaults = {k: v for k, v in item.items() if k != 'his_id'}
-        obj, created = PatientBedridden.objects.update_or_create(
-            his_id=item.get('his_id'),
-            defaults=defaults,
-        )
-        return obj, created
+    field_map = PATIENT_BEDRIDDEN_MAP
+    national_no_field = 'national_number'
 
 
 # ---------------------------------------------------------------------------
 # ServiceTypes — unique_field: service_id
+#  JSON keys from HIS: ServiceId, ServiceCode, ServiceName, ServiceParentId
 # ---------------------------------------------------------------------------
 
 class ServiceTypesPushView(BasePushView):
     model = ServiceTypes
     unique_field = 'service_id'
-
-    def save_item(self, item):
-        defaults = {k: v for k, v in item.items() if k != 'service_id'}
-        obj, created = ServiceTypes.objects.update_or_create(
-            service_id=item.get('service_id'),
-            defaults=defaults,
-        )
-        return obj, created
-
+    field_map = SERVICE_TYPES_MAP

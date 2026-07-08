@@ -30,8 +30,12 @@ class PatientDrugAdmin(admin.ModelAdmin):
 class PatientGivenServiceAdmin(admin.ModelAdmin):
     """Admin registration for PatientGivenService (services delivered)."""
 
-    list_display = ("service_name", "reception_id", "patient", "created_at")
-    search_fields = ("service_name", "reception_id")
+    list_display = ("service_name", "get_reception_id", "patient", "created_at")
+    search_fields = ("service_name", "reception__reception_id")
+
+    def get_reception_id(self, obj):
+        return obj.reception.reception_id if obj.reception else "—"
+    get_reception_id.short_description = "Reception ID"
 
 
 @admin.register(PatientMarcoPacs)

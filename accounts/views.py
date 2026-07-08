@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.paginator import Paginator
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
@@ -16,6 +17,7 @@ from accounts.forms import (
     RegisterForm,
 )
 from accounts.mixins import DoctorRequiredMixin, PatientRequiredMixin, SecretaryRequiredMixin
+from common.models import normalize_digits
 from his_sync.models import (
     HisSyncRequest,
     PatientBedridden,
@@ -67,10 +69,9 @@ class LoginView(CreateView):
         return reverse_lazy("accounts:home")
 
 
-class LogoutView(TemplateView):
+class LogoutView(View):
     def get(self, request, *args, **kwargs):
         from django.contrib.auth import logout
-        from django.shortcuts import redirect
         logout(request)
         return redirect("accounts:login")
 
@@ -135,29 +136,20 @@ class ChangePasswordView(LoginRequiredMixin, View):
 # ---------------------------------------------------------------------------
 
 class PatientHistoryView(PatientRequiredMixin, View):
+    PAGE_SIZE = 20
+
     def get(self, request, *args, **kwargs):
-        national_id = request.user.national_id
+        national_id = normalize_digits(request.user.national_id)
         context = {
             "national_id": national_id,
             "has_national_id": bool(national_id),
-            "receptions": [],
-            "drugs": [],
-            "services": [],
-            "pacs": [],
-            "bedridden": [],
-            "sync_requests": [],
-            "pending_request": False,
         }
         if national_id:
-            context.update(self._get_history_context(national_id))
-            context["sync_requests"] = request.user.his_sync_requests.order_by("-created_at")[:5]
-            context["pending_request"] = request.user.his_sync_requests.filter(
-                status=HisSyncRequest.SyncStatus.PENDING
-            ).exists()
+            context.update(self._get_history_context(request.user, request))
         return render(request, "accounts/patient_history.html", context)
 
     def post(self, request, *args, **kwargs):
-        national_id = request.user.national_id
+        national_id = normalize_digits(request.user.national_id)
         if not national_id:
             messages.error(request, "ابتدا کد ملی خود را در پروفایل وارد کنید.")
             return redirect("accounts:profile")
@@ -198,21 +190,27 @@ class PatientHistoryView(PatientRequiredMixin, View):
 
         return redirect("accounts:patient_history")
 
-    def _get_history_context(self, national_id):
+    def _paginate(self, queryset, page_param, request):
+        paginator = Paginator(queryset, self.PAGE_SIZE)
+        raw = request.GET.get(page_param, 1)
+        try:
+            page_number = int(raw)
+        except (TypeError, ValueError):
+            page_number = 1
+        return paginator.get_page(page_number)
+
+    def _get_history_context(self, user, get_params):
+        receptions_qs = PatientReception.objects.filter(user=user).order_by("-created_at")
+        drugs_qs = PatientDrug.objects.filter(user=user).order_by("-created_at")
+        services_qs = PatientGivenService.objects.filter(patient=user).select_related("reception").order_by("-created_at")
+        pacs_qs = PatientMarcoPacs.objects.filter(user=user).order_by("-created_at")
+        bedridden_qs = PatientBedridden.objects.filter(user=user).order_by("-created_at")
         return {
-            "receptions": PatientReception.objects.filter(national_no=national_id).order_by("-created_at")[:20],
-            "drugs": PatientDrug.objects.filter(
-                referral_document_id__in=PatientReception.objects.filter(
-                    national_no=national_id
-                ).values_list("reception_id", flat=True)
-            ).order_by("-created_at")[:20],
-            "services": PatientGivenService.objects.filter(
-                reception_id__in=PatientReception.objects.filter(
-                    national_no=national_id
-                ).values_list("reception_id", flat=True)
-            ).order_by("-created_at")[:20],
-            "pacs": PatientMarcoPacs.objects.filter(national_no=national_id).order_by("-created_at")[:20],
-            "bedridden": PatientBedridden.objects.filter(national_number=national_id).order_by("-created_at")[:20],
+            "receptions": self._paginate(receptions_qs, "reception_page", get_params),
+            "drugs": self._paginate(drugs_qs, "drug_page", get_params),
+            "services": self._paginate(services_qs, "service_page", get_params),
+            "pacs": self._paginate(pacs_qs, "pacs_page", get_params),
+            "bedridden": self._paginate(bedridden_qs, "bedridden_page", get_params),
         }
 
 

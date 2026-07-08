@@ -4,6 +4,17 @@ from django.db import models
 from django.utils import timezone
 
 
+def normalize_digits(value):
+    """Convert Persian/Arabic digits to ASCII digits for consistent matching."""
+    if not value or not isinstance(value, str):
+        return value
+    persian = '۰۱۲۳۴۵۶۷۸۹'
+    arabic  = '٠١٢٣٤٥٦٧٨٩'
+    ascii   = '0123456789'
+    table = str.maketrans(persian + arabic, ascii + ascii)
+    return value.translate(table)
+
+
 class TimeStampedModel(models.Model):
     """Abstract base providing created_at and updated_at fields."""
 

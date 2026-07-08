@@ -21,7 +21,7 @@
         <thead>
             <tr>
                 <th>نام خدمت</th>
-                <th>شناسه پذیرش</th>
+                <th>پذیرش</th>
                 <th>پاسخ</th>
                 <th>بازه نرمال</th>
                 <th>واحد</th>
@@ -33,7 +33,7 @@
             {% for r in records %}
             <tr>
                 <td>{{ r.service_name|default:"—" }}</td>
-                <td>{{ r.reception_id|default:"—" }}</td>
+                <td>{% if r.reception %}{{ r.reception.reception_id }}{% else %}—{% endif %}</td>
                 <td>{{ r.answer|default:"—" }}</td>
                 <td>{{ r.normal_range|default:"—" }}</td>
                 <td>{{ r.unit_name|default:"—" }}</td>

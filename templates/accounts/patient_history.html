@@ -22,47 +22,19 @@
             <h2>🏥 سوابق پزشکی شما</h2>
             <p class="history-meta">کد ملی: <strong>{{ national_id }}</strong></p>
         </div>
-        {% if not pending_request %}
         <form method="post">
             {% csrf_token %}
             <button type="submit" class="btn btn-success">📥 دریافت سوابق جدید</button>
         </form>
-        {% endif %}
     </div>
 
-    {% if pending_request %}
-    <div class="pending-banner">
-        <span class="pending-spinner"></span>
-        <span>در حال پردازش درخواست شما... لطفاً چند لحظه صبر کنید.</span>
-    </div>
-    {% endif %}
 </div>
-
-<!-- Sync request history -->
-{% if sync_requests %}
-<div class="card">
-    <h3>📋 وضعیت درخواست‌ها</h3>
-    {% for req in sync_requests %}
-    <div class="sync-request">
-        <span class="badge
-            {% if req.status == 'PENDING' %}badge-waiting
-            {% elif req.status == 'PROCESSING' %}badge-info
-            {% elif req.status == 'COMPLETED' %}badge-visited
-            {% elif req.status == 'FAILED' %}badge-cancelled
-            {% endif %}">
-            {{ req.status|visit_status_persian }}
-        </span>
-        <span class="sync-date">{{ req.requested_at|to_shamsi }}</span>
-    </div>
-    {% endfor %}
-</div>
-{% endif %}
 
 <!-- Section 1: پذیرش‌ها -->
 <details class="history-details" open>
-    <summary>📋 پذیرش‌ها <span class="count">({{ receptions|length }})</span></summary>
+    <summary>📋 پذیرش‌ها <span class="count">({{ receptions.paginator.count }})</span></summary>
     <div class="history-content">
-        {% if receptions %}
+        {% if receptions.paginator.count %}
         <div class="table-wrap">
             <table>
                 <thead><tr><th>کد پذیرش</th><th>تاریخ</th><th>ساعت</th><th>کد ملی</th></tr></thead>
@@ -78,15 +50,16 @@
                 </tbody>
             </table>
         </div>
+        {% include "accounts/_pagination.html" with page_obj=receptions param="reception_page" %}
         {% else %}<p class="empty-msg">پذیرشی یافت نشد.</p>{% endif %}
     </div>
 </details>
 
 <!-- Section 2: داروها -->
 <details class="history-details" open>
-    <summary>💊 داروها <span class="count">({{ drugs|length }})</span></summary>
+    <summary>💊 داروها <span class="count">({{ drugs.paginator.count }})</span></summary>
     <div class="history-content">
-        {% if drugs %}
+        {% if drugs.paginator.count %}
         <div class="table-wrap">
             <table>
                 <thead><tr><th>نام دارو</th><th>کد تجویز</th><th>تاریخ پاسخ</th></tr></thead>
@@ -101,15 +74,16 @@
                 </tbody>
             </table>
         </div>
+        {% include "accounts/_pagination.html" with page_obj=drugs param="drug_page" %}
         {% else %}<p class="empty-msg">دارویی یافت نشد.</p>{% endif %}
     </div>
 </details>
 
 <!-- Section 3: خدمات دریافتی -->
 <details class="history-details" open>
-    <summary>🔬 خدمات دریافتی <span class="count">({{ services|length }})</span></summary>
+    <summary>🔬 خدمات دریافتی <span class="count">({{ services.paginator.count }})</span></summary>
     <div class="history-content">
-        {% if services %}
+        {% if services.paginator.count %}
         <div class="table-wrap">
             <table>
                 <thead><tr><th>خدمت</th><th>پاسخ</th><th>واحد</th></tr></thead>
@@ -124,15 +98,16 @@
                 </tbody>
             </table>
         </div>
+        {% include "accounts/_pagination.html" with page_obj=services param="service_page" %}
         {% else %}<p class="empty-msg">خدمتی یافت نشد.</p>{% endif %}
     </div>
 </details>
 
 <!-- Section 4: تصویربرداری -->
 <details class="history-details" open>
-    <summary>🖼 تصویربرداری <span class="count">({{ pacs|length }})</span></summary>
+    <summary>🖼 تصویربرداری <span class="count">({{ pacs.paginator.count }})</span></summary>
     <div class="history-content">
-        {% if pacs %}
+        {% if pacs.paginator.count %}
         <div class="table-wrap">
             <table>
                 <thead><tr><th>نام</th><th>کد پذیرش</th><th>تاریخ</th><th>لینک PACS</th></tr></thead>
@@ -148,15 +123,16 @@
                 </tbody>
             </table>
         </div>
+        {% include "accounts/_pagination.html" with page_obj=pacs param="pacs_page" %}
         {% else %}<p class="empty-msg">تصویربرداری یافت نشد.</p>{% endif %}
     </div>
 </details>
 
 <!-- Section 5: بستری‌ها -->
 <details class="history-details" open>
-    <summary>🛏 بستری‌ها <span class="count">({{ bedridden|length }})</span></summary>
+    <summary>🛏 بستری‌ها <span class="count">({{ bedridden.paginator.count }})</span></summary>
     <div class="history-content">
-        {% if bedridden %}
+        {% if bedridden.paginator.count %}
         <div class="table-wrap">
             <table>
                 <thead><tr><th>کد</th><th>تاریخ ارجاع</th><th>کد تخت</th><th>تاریخ ترخیص</th></tr></thead>
@@ -172,6 +148,7 @@
                 </tbody>
             </table>
         </div>
+        {% include "accounts/_pagination.html" with page_obj=bedridden param="bedridden_page" %}
         {% else %}<p class="empty-msg">بستری‌ای یافت نشد.</p>{% endif %}
     </div>
 </details>
@@ -189,32 +166,6 @@
 
 .history-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
 .history-meta { color: var(--text-muted); font-size: 0.85rem; }
-
-.sync-request { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
-.sync-date { font-size: 0.8rem; color: var(--text-muted); }
-
-.pending-banner {
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    background: #fef9e7;
-    border: 1px solid #f39c12;
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.88rem;
-    color: #7d6608;
-}
-.pending-spinner {
-    display: inline-block;
-    width: 18px; height: 18px;
-    border: 2px solid #7d6608;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 0.8s linear infinite;
-    flex-shrink: 0;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
 
 /* Accordion sections */
 .history-details {
@@ -247,5 +198,52 @@
 .count { font-size: 0.8rem; color: var(--text-muted); font-weight: normal; }
 .history-content { padding: 0 1.5rem 1rem; }
 .empty-msg { color: var(--text-muted); text-align: center; padding: 1rem; }
+
+/* Pagination */
+.pagination-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.75rem 0 0.25rem;
+    flex-wrap: wrap;
+}
+.pagination-nav .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.55rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--text);
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.pagination-nav .page-link:hover:not(.disabled):not(.active) {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+.pagination-nav .page-link.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+}
+.pagination-nav .page-link.disabled {
+    color: var(--text-muted);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+.pagination-nav .page-ellipsis {
+    color: var(--text-muted);
+    min-width: 2rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
 </style>
 {% endblock %}

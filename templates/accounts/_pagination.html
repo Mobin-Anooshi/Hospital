@@ -1,0 +1,27 @@
+{% if page_obj.has_other_pages %}
+<nav class="pagination-nav" aria-label="صفحه‌بندی">
+    {% if page_obj.has_previous %}
+        <a class="page-link" href="?{{ param }}={{ page_obj.previous_page_number }}">« قبلی</a>
+    {% else %}
+        <span class="page-link disabled">« قبلی</span>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if num == page_obj.number %}
+            <span class="page-link active">{{ num }}</span>
+        {% elif num == 1 or num == page_obj.paginator.num_pages %}
+            <a class="page-link" href="?{{ param }}={{ num }}">{{ num }}</a>
+        {% elif num > page_obj.number|add:"-3" and num < page_obj.number|add:"3" %}
+            <a class="page-link" href="?{{ param }}={{ num }}">{{ num }}</a>
+        {% elif num == page_obj.number|add:"-3" or num == page_obj.number|add:"3" %}
+            <span class="page-ellipsis">…</span>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+        <a class="page-link" href="?{{ param }}={{ page_obj.next_page_number }}">بعدی »</a>
+    {% else %}
+        <span class="page-link disabled">بعدی »</span>
+    {% endif %}
+</nav>
+{% endif %}

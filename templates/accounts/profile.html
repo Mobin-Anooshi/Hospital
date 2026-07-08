@@ -29,10 +29,6 @@
             {{ form.national_id }}
             {% if form.national_id.errors %}<p class="field-error">{{ form.national_id.errors.0 }}</p>{% endif %}
 
-            <label for="id_gender">جنسیت</label>
-            {{ form.gender }}
-            {% if form.gender.errors %}<p class="field-error">{{ form.gender.errors.0 }}</p>{% endif %}
-
             {% if form.non_field_errors %}
             <div class="auth-errors">
                 {% for err in form.non_field_errors %}<p class="error">{{ err }}</p>{% endfor %}

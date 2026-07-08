@@ -294,7 +294,7 @@
     "phone_number": "",
     "first_name": "مبین",
     "last_name": "انوشی",
-    "national_id": "۴۲۷۱۵۹۴۵۵۵",
+    "national_id": "4271594555",
     "gender": "MALE",
     "profile_image_url": "",
     "user_type": "NORMAL",
@@ -302,7 +302,7 @@
     "is_staff": true,
     "is_superuser": true,
     "created_at": "2026-06-08T19:05:21.678Z",
-    "updated_at": "2026-06-09T07:26:32.488Z",
+    "updated_at": "2026-06-15T10:14:49.069Z",
     "groups": [],
     "user_permissions": []
   }
@@ -5402,11 +5402,34 @@
 },
 {
   "model": "his_sync.patientbedridden",
+  "pk": "036ca0f5-573a-4c1b-a38e-a9012a3a2854",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.506Z",
+    "updated_at": "2026-06-15T10:41:49.506Z",
+    "national_number": "4284332813",
+    "his_id": "BED1-B",
+    "code": "C1",
+    "document_code": "DC1",
+    "bed_code": "B101",
+    "referral_date": "1403/03/10",
+    "referral_code": "RF1",
+    "referral_time": "08:00",
+    "disease_code": "DIS1",
+    "release_date": "1403/03/20",
+    "must_pay": "500000.00",
+    "insurance_share_rate": "300000.00",
+    "sum_free_patient_rate": null,
+    "insurance_supplementary_share_rate": null,
+    "patient_share_rate": "200000.00"
+  }
+},
+{
+  "model": "his_sync.patientbedridden",
   "pk": "9d32b04b-b5a9-4cca-bd3d-5aa1f6a3ba03",
   "fields": {
     "created_at": "2026-06-14T16:55:40.770Z",
     "updated_at": "2026-06-14T16:55:40.770Z",
-    "national_number": "0011111111",
+    "national_number": "4271594555",
     "his_id": "BED1",
     "code": "C1",
     "document_code": "DC1",
@@ -5425,12 +5448,42 @@
 },
 {
   "model": "his_sync.patientdrug",
+  "pk": "8a6e9864-5fae-4a2d-8293-ae687cd71d97",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.457Z",
+    "updated_at": "2026-06-15T10:41:49.457Z",
+    "document_id": "DID1-B",
+    "referral_document_id": "R1-B",
+    "root_document_id": "ROOT1",
+    "document_code": "DC1-B",
+    "inventory_id": "INV1",
+    "document_answer_date": "1403/03/15",
+    "document_answer_time": "11:00",
+    "referral_code": "RF1",
+    "inquiry_code": "IQ1",
+    "part_name": "Pharmacy",
+    "drug_definition_id": "DD1",
+    "insurance_name": "Social",
+    "drug_complete_name": "Amoxicillin 500mg",
+    "patient_share_rate": null,
+    "standard_code": "STD1",
+    "drug_answer_quantity": "2.00",
+    "drug_rate": "15000.00",
+    "drug_total_rate": "30000.00",
+    "drug_patient_rate": "5000.00",
+    "sum_insurance_rate": "25000.00",
+    "sum_patient_rate": "5000.00",
+    "inventory_name": "Central Pharmacy"
+  }
+},
+{
+  "model": "his_sync.patientdrug",
   "pk": "b19198e5-abf1-4869-b6e6-ad7208c13175",
   "fields": {
     "created_at": "2026-06-14T16:55:40.718Z",
     "updated_at": "2026-06-14T16:55:40.718Z",
     "document_id": "DID1",
-    "referral_document_id": "RD1",
+    "referral_document_id": "R1",
     "root_document_id": "ROOT1",
     "document_code": "DC1",
     "inventory_id": "INV1",
@@ -5451,6 +5504,32 @@
     "sum_insurance_rate": "25000.00",
     "sum_patient_rate": "5000.00",
     "inventory_name": "Central Pharmacy"
+  }
+},
+{
+  "model": "his_sync.patientgivenservice",
+  "pk": "3064f731-c33e-48d9-b51d-489a169be5bc",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.473Z",
+    "updated_at": "2026-06-15T10:41:49.473Z",
+    "patient": null,
+    "reception_id": "R1-B",
+    "global_reception_id": 3001,
+    "service_id": "SVC1-B",
+    "service_name": "CBC",
+    "service_parent_id": "P1",
+    "section_id": "SEC1",
+    "answer": "Normal",
+    "answer_date": "1403/03/15",
+    "range_id": "RNG1",
+    "normal_range": "4.5-11",
+    "unit_name": "K/uL",
+    "calculated_free_rate": "0.00",
+    "calculated_insurance_rate": "25000.00",
+    "calculated_service_rate": "30000.00",
+    "insurance_name": "Social",
+    "insurance_supplementary_name": "Sup",
+    "pacs_code": ""
   }
 },
 {
@@ -5481,6 +5560,29 @@
 },
 {
   "model": "his_sync.patientmarcopacs",
+  "pk": "7bce1e41-da32-473e-8db9-0dcf417247a9",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.490Z",
+    "updated_at": "2026-06-15T10:41:49.490Z",
+    "pacs_code": "PC1-B",
+    "reception_id": 2001,
+    "reception_code": "PAC1-B",
+    "national_no": "4284332813",
+    "first_name": "Ali",
+    "last_name": "Mohammadi",
+    "full_name": "Ali Mohammadi",
+    "sex": "M",
+    "birth_date": "1370/05/15",
+    "mobile_number": "09121234567",
+    "reception_date": "1403/03/15",
+    "reception_time": "09:00",
+    "patient_type": "insurance",
+    "referral_code": "RF1",
+    "pacs_url": "http://pacs.example.com/view/001"
+  }
+},
+{
+  "model": "his_sync.patientmarcopacs",
   "pk": "939e8f84-3c54-4cae-8b3c-92b7aff3a06a",
   "fields": {
     "created_at": "2026-06-14T16:55:40.752Z",
@@ -5488,7 +5590,7 @@
     "pacs_code": "PC1",
     "reception_id": 2001,
     "reception_code": "PAC1",
-    "national_no": "0011111111",
+    "national_no": "4271594555",
     "first_name": "Ali",
     "last_name": "Mohammadi",
     "full_name": "Ali Mohammadi",
@@ -5504,15 +5606,54 @@
 },
 {
   "model": "his_sync.patientreception",
+  "pk": "12300944-8dd3-4974-a758-8223c9dbbdea",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.426Z",
+    "updated_at": "2026-06-15T10:41:49.426Z",
+    "reception_id": "R2-B",
+    "reception_code": 1102,
+    "reception_date": "1403/03/16",
+    "reception_time": "10:00",
+    "national_no": "4284332813"
+  }
+},
+{
+  "model": "his_sync.patientreception",
+  "pk": "23ef7f20-b583-40da-9ce4-d335862424b5",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.441Z",
+    "updated_at": "2026-06-15T10:41:49.441Z",
+    "reception_id": "R3-B",
+    "reception_code": 1103,
+    "reception_date": "1403/04/01",
+    "reception_time": "12:00",
+    "national_no": "4284332813"
+  }
+},
+{
+  "model": "his_sync.patientreception",
   "pk": "5c3216a8-0083-41c0-bd11-23628722675a",
   "fields": {
     "created_at": "2026-06-14T16:55:40.821Z",
     "updated_at": "2026-06-14T16:55:40.821Z",
     "reception_id": "R3",
     "reception_code": 103,
-    "reception_date": "",
-    "reception_time": "",
-    "national_no": ""
+    "reception_date": "1403/04/01",
+    "reception_time": "12:00",
+    "national_no": "4271594555"
+  }
+},
+{
+  "model": "his_sync.patientreception",
+  "pk": "5ea129f5-9fcf-47ce-9eb5-58321845cd82",
+  "fields": {
+    "created_at": "2026-06-15T10:41:49.401Z",
+    "updated_at": "2026-06-15T10:41:49.401Z",
+    "reception_id": "R1-B",
+    "reception_code": 1999,
+    "reception_date": "1403/04/01",
+    "reception_time": "11:00",
+    "national_no": "4284332813"
   }
 },
 {
@@ -5525,7 +5666,7 @@
     "reception_code": 999,
     "reception_date": "1403/04/01",
     "reception_time": "11:00",
-    "national_no": "0011111111"
+    "national_no": "4271594555"
   }
 },
 {
@@ -5538,7 +5679,7 @@
     "reception_code": 102,
     "reception_date": "1403/03/16",
     "reception_time": "10:00",
-    "national_no": "0022222222"
+    "national_no": "4271594555"
   }
 },
 {

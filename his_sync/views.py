@@ -78,11 +78,11 @@ class PatientGivenServiceListView(_Staff, ListView):
     paginate_by = 25
 
     def get_queryset(self):
-        qs = PatientGivenService.objects.select_related("patient").order_by("-created_at")
+        qs = PatientGivenService.objects.select_related("patient", "reception").order_by("-created_at")
         reception = self.request.GET.get("reception_id")
         service = self.request.GET.get("service_name")
         if reception:
-            qs = qs.filter(reception_id__icontains=reception)
+            qs = qs.filter(reception__reception_id__icontains=reception)
         if service:
             qs = qs.filter(service_name__icontains=service)
         return qs
@@ -208,8 +208,14 @@ class SyncByHISView(_Staff, View):
 
         elif entity == "PatientGivenService":
             for item in items:
+                reception_id_str = item.get("receptionID", "")
+                reception_obj = None
+                if reception_id_str:
+                    reception_obj = PatientReception.objects.filter(
+                        reception_id=reception_id_str
+                    ).first()
                 PatientGivenService.objects.create(
-                    reception_id=item.get("receptionID", ""),
+                    reception=reception_obj,
                     global_reception_id=item.get("globalReceptionId"),
                     service_id=item.get("serviceId", ""),
                     service_name=item.get("serviceName", ""),
